@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Link Terminal Covers - GTSWN Wiki</title>
+  <meta name="description" content="GTSWN Link Terminal Covers: void covers, energy/dynamo types, NBT-driven, loss parameters, arc furnace special case" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+
+  <!-- ============== Top fixed navigation bar ============== -->
+  <header class="site-header">
+    <nav class="nav-bar">
+      <a href="index.html" class="nav-home">← Wiki 首页 / Home</a>
+      <span class="nav-title">Link Terminal Covers / 链路终端覆盖板</span>
+      <div class="lang-switch">
+        <a href="07_covers_CN.html" class="lang-btn">CN</a>
+        <a href="07_covers_EN.html" class="lang-btn">EN</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ============== Left sidebar TOC ============== -->
+  <aside class="sidebar">
+    <nav class="toc">
+      <h3>Contents / 目录</h3>
+      <ul>
+        <li><a href="#intro">1. Introduction</a></li>
+        <li><a href="#energy-cover">2. Energy Cover</a></li>
+        <li><a href="#dynamo-cover">3. Dynamo Cover</a></li>
+        <li><a href="#loss">4. Loss Parameters</a></li>
+        <li><a href="#arc-furnace">5. Arc Furnace Special Case</a></li>
+        <li><a href="#config-view">6. Right-click Config View</a></li>
+        <li><a href="#nbt">7. NBT Fields</a></li>
+        <li><a href="#base">8. Base Class Behavior</a></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <!-- ============== Main content ============== -->
+  <main class="main-content" role="main">
+
+    <!-- ========== 1. Introduction ========== -->
+    <article id="intro">
+      <h1>1. Introduction</h1>
+      <p>
+        <strong>Link Terminal Covers</strong> are GTSWN <strong>void covers</strong> with no crafting recipe.
+        They are auto-attached by right-clicking a GT machine with the Wireless Energy Tap (see
+        <a href="06_wireless_energy_tap_EN.html">Module 06 Wireless Energy Tap</a>).
+        The covers are fully NBT-driven and support cross-save persistence.
+      </p>
+      <ul>
+        <li>Void covers, no crafting recipe</li>
+        <li>Auto-attached by right-clicking a machine with the Wireless Energy Tap</li>
+        <li>NBT-driven, cross-save persistence</li>
+        <li><strong>Bare covers (without parameters) are non-functional</strong> — parameters must be written when attached via the Tap</li>
+      </ul>
+      <blockquote>
+        <p>
+          <strong>Note:</strong> Bare covers without parameters have no effect. Only after the
+          voltage, amperage, capacity, and other parameters are written during Tap attachment
+          can the cover function properly.
+        </p>
+      </blockquote>
+    </article>
+
+    <!-- ========== 2. Energy Cover ========== -->
+    <article id="energy-cover">
+      <h1>2. Energy Cover</h1>
+      <p>
+        The <strong>Energy Cover</strong> (Link Terminal Energy Cover) acts as a
+        <strong>virtual power source</strong>, maintaining an internal capacity buffer pool
+        that draws energy from the wireless grid to power the machine:
+      </p>
+      <ul>
+        <li><strong>Capacity formula:</strong> V × A × 800 ticks</li>
+        <li><strong>Per-tick behavior:</strong> injects min(V × A, machine_needed, storedEU) EU into the machine</li>
+        <li><strong>Refill mechanism:</strong> every 600 ticks, deducts (capacity - storedEU) × (1 + downlink loss) EU from the grid to refill</li>
+        <li><strong>Immediate refill:</strong> on configure call, immediately refills the buffer from the grid</li>
+        <li><strong>Removal:</strong> when the cover is removed, remaining buffer is returned to the grid at (1 - uplink loss)</li>
+      </ul>
+      <table class="param-table">
+        <thead>
+          <tr><th>Behavior</th><th>Trigger</th><th>Energy Flow</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Inject energy</td><td>Every tick</td><td>Buffer → Machine</td></tr>
+          <tr><td>Periodic refill</td><td>Every 600 ticks</td><td>Grid → Buffer (with downlink loss)</td></tr>
+          <tr><td>Immediate refill</td><td>On configure call</td><td>Grid → Buffer (with downlink loss)</td></tr>
+          <tr><td>Removal return</td><td>Cover removal</td><td>Buffer → Grid (with uplink loss)</td></tr>
+        </tbody>
+      </table>
+    </article>
+
+    <!-- ========== 3. Dynamo Cover ========== -->
+    <article id="dynamo-cover">
+      <h1>3. Dynamo Cover</h1>
+      <p>
+        The <strong>Dynamo Cover</strong> (Link Terminal Dynamo Cover) acts as a
+        <strong>virtual wire</strong>, reading machine output into a buffer pool, then
+        uploading it to the wireless grid:
+      </p>
+      <ul>
+        <li><strong>Capacity:</strong> Long.MAX_VALUE (2<sup>63</sup> - 1, GT5U MAX Battery)</li>
+        <li><strong>Per-tick behavior:</strong> reads getOutputVoltage / getOutputAmperage; if V &gt; 0, takes min(available, V × A) EU</li>
+        <li><strong>Respects floor:</strong> respects getMinimumStoredEU() floor, will not drain the machine's internal storage</li>
+        <li><strong>Blocks output:</strong> letsEnergyOut() = false, prevents the machine from outputting to real wires (prevents double consumption)</li>
+        <li><strong>Upload:</strong> every 600 ticks, buffer is uploaded to the grid at (1 - uplink loss)</li>
+        <li><strong>Removal:</strong> when removed, remaining buffer is returned to the grid at (1 - uplink loss)</li>
+      </ul>
+      <table class="param-table">
+        <thead>
+          <tr><th>Behavior</th><th>Trigger</th><th>Energy Flow</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Read output</td><td>Every tick (when V &gt; 0)</td><td>Machine → Buffer</td></tr>
+          <tr><td>Block real wires</td><td>letsEnergyOut() = false</td><td>Prevents Machine → Real wire (anti double-consumption)</td></tr>
+          <tr><td>Periodic upload</td><td>Every 600 ticks</td><td>Buffer → Grid (with uplink loss)</td></tr>
+          <tr><td>Removal return</td><td>Cover removal</td><td>Buffer → Grid (with uplink loss)</td></tr>
+        </tbody>
+      </table>
+    </article>
+
+    <!-- ========== 4. Loss Parameters ========== -->
+    <article id="loss">
+      <h1>4. Loss Parameters</h1>
+      <p>The Link Terminal Cover loss parameters are designed <strong>asymmetrically</strong>:</p>
+      <table class="param-table">
+        <thead>
+          <tr><th>Parameter</th><th>Default</th><th>Range</th><th>Description</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Downlink Loss (DownlinkLossEU)</td>
+            <td>0.15 (15%)</td>
+            <td>[0.0, 10.0]</td>
+            <td>Energy loss when Grid → Buffer; grid deducts extra</td>
+          </tr>
+          <tr>
+            <td>Uplink Loss (UplinkLossEU)</td>
+            <td>0.0 (0%)</td>
+            <td>[0.0, 1.0]</td>
+            <td>Energy loss when Buffer → Grid; default no loss</td>
+          </tr>
+        </tbody>
+      </table>
+      <blockquote>
+        <p>
+          <strong>Asymmetric design:</strong> Downlink has loss (grid deducts an extra 15%),
+          uplink defaults to no loss (grid receives full amount). This design imposes a cost on
+          drawing power (preventing abuse) while providing lossless energy recovery
+          (encouraging energy recycling).
+        </p>
+      </blockquote>
+    </article>
+
+    <!-- ========== 5. Arc Furnace Special Case ========== -->
+    <article id="arc-furnace">
+      <h1>5. Arc Furnace Special Case</h1>
+      <p>The Arc Furnace has special amperage handling logic:</p>
+      <ul>
+        <li><strong>Single-block Arc Furnace:</strong> forced 4A</li>
+        <li><strong>Identification method:</strong> recipeMap == RecipeMaps.arcFurnaceRecipes (<strong>not class name check</strong>)</li>
+      </ul>
+      <blockquote>
+        <p>
+          <strong>Design note:</strong> Identifying via RecipeMap rather than class name ensures
+          compatibility with all machines using the arcFurnaceRecipes recipe map (including
+          third-party extensions), not just the vanilla Arc Furnace class.
+        </p>
+      </blockquote>
+    </article>
+
+    <!-- ========== 6. Right-click Config View ========== -->
+    <article id="config-view">
+      <h1>6. Right-click Config View</h1>
+      <p>Right-click the cover to view current configuration info:</p>
+      <h3>Energy Cover</h3>
+      <ul>
+        <li>Voltage tier</li>
+        <li>Amperage tier</li>
+        <li>Capacity</li>
+        <li>Current buffer</li>
+        <li>Time until next refill</li>
+      </ul>
+      <h3>Dynamo Cover</h3>
+      <ul>
+        <li>Capacity (MAX)</li>
+        <li>Current buffer</li>
+        <li>Time until next upload</li>
+      </ul>
+    </article>
+
+    <!-- ========== 7. NBT Fields ========== -->
+    <article id="nbt">
+      <h1>7. NBT Fields</h1>
+      <h3>Energy Cover NBT</h3>
+      <table class="param-table">
+        <thead>
+          <tr><th>Field</th><th>Description</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>voltage</td><td>Voltage tier</td></tr>
+          <tr><td>amperage</td><td>Amperage tier</td></tr>
+          <tr><td>capacity</td><td>Energy capacity</td></tr>
+          <tr><td>storedEU</td><td>Current buffered energy</td></tr>
+          <tr><td>ticksSinceLastRefill</td><td>Ticks since last refill</td></tr>
+          <tr><td>configured</td><td>Whether configured (cover is non-functional when false)</td></tr>
+        </tbody>
+      </table>
+      <h3>Dynamo Cover NBT</h3>
+      <table class="param-table">
+        <thead>
+          <tr><th>Field</th><th>Description</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>storedEU</td><td>Current buffered energy</td></tr>
+          <tr><td>ticksSinceLastUpload</td><td>Ticks since last upload</td></tr>
+          <tr><td>configured</td><td>Whether configured (cover is non-functional when false)</td></tr>
+        </tbody>
+      </table>
+    </article>
+
+    <!-- ========== 8. Base Class Behavior ========== -->
+    <article id="base">
+      <h1>8. Base Class Behavior</h1>
+      <p>The Energy Cover and Dynamo Cover share a common base class. The following 6 boolean methods are defined in the base class:</p>
+      <table class="param-table">
+        <thead>
+          <tr><th>Method</th><th>Return Value</th><th>Description</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>isRedstoneSensitive</td><td>false</td><td>Does not respond to redstone signals</td></tr>
+          <tr><td>allowsCopyPasteTool</td><td>false</td><td>Does not allow copy-paste tool</td></tr>
+          <tr><td>allowsTickRateAddition</td><td>false</td><td>Does not allow tick rate adjustment</td></tr>
+          <tr><td>alwaysLookConnected</td><td>true</td><td>Always displays as connected</td></tr>
+          <tr><td>getMinimumTickRate</td><td>1</td><td>Minimum tick rate is 1</td></tr>
+          <tr><td>hasCoverGUI</td><td>true</td><td>Has a cover GUI</td></tr>
+        </tbody>
+      </table>
+      <h3>onCoverRemoval Logic</h3>
+      <p>The cover removal logic is lifted to the base class for unified handling:</p>
+      <blockquote>
+        <p>
+          <strong>Return formula:</strong>
+          <code>actualAdded = storedEU × (1 - uplinkLossEU)</code>,
+          when actualAdded &gt; 0, the remaining buffer is returned to the grid.
+        </p>
+      </blockquote>
+    </article>
+
+    <!-- ========== Footer ========== -->
+    <footer class="site-footer" role="contentinfo">
+      <p>Version v1.5.13 ｜ GTNH 2.9.0 beta-2 ｜ Unofficial Mod</p>
+    </footer>
+  </main>
+
+  <!-- Back to top button -->
+  <button class="back-to-top" type="button" aria-label="Back to top">↑</button>
+
+  <!-- Common script -->
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

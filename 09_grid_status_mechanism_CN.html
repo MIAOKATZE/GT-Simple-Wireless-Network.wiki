@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>电网状态计算机制 - GTSWN Wiki</title>
+  <meta name="description" content="GTSWN 电网状态计算机制：采样窗口、BigDecimal 精度、冷启动/工作态、特殊状态、长期静默、重载处理" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+
+  <!-- ============== 顶部固定导航栏 ============== -->
+  <header class="site-header">
+    <nav class="nav-bar">
+      <a href="index.html" class="nav-home">← Wiki 首页 / Home</a>
+      <span class="nav-title">电网状态计算机制 / Grid Status Calculation Mechanism</span>
+      <div class="lang-switch">
+        <a href="09_grid_status_mechanism_CN.html" class="lang-btn">CN</a>
+        <a href="09_grid_status_mechanism_EN.html" class="lang-btn">EN</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ============== 左侧侧边栏目录 ============== -->
+  <aside class="sidebar">
+    <nav class="toc">
+      <h3>目录 / Contents</h3>
+      <ul>
+        <li><a href="#sampling">1. 采样机制</a></li>
+        <li><a href="#precision">2. BigDecimal 精度</a></li>
+        <li><a href="#logic-phases">3. 两类逻辑</a></li>
+        <li><a href="#special-status">4. 特殊状态显示</a></li>
+        <li><a href="#long-silent">5. 长期静默机制</a></li>
+        <li><a href="#reload">6. 重载处理</a></li>
+        <li><a href="#rejoin">7. HUD 重进处理</a></li>
+        <li><a href="#realtime-vs-avg">8. 实时 EU/t vs 平均 EU/t</a></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <!-- ============== 主内容区 ============== -->
+  <main class="main-content" role="main">
+
+    <!-- ========== 1. 采样机制 ========== -->
+    <article id="sampling">
+      <h1>1. 采样机制</h1>
+      <p>
+        电网状态计算依赖固定间隔的能量采样。MTE（无线能量监视器）与 HUD（便携终端）使用<strong>同步</strong>采样参数：
+      </p>
+      <ul>
+        <li><strong>检测间隔：</strong>100 ticks（5 秒），MTE 与 HUD 同步</li>
+        <li><strong>窗口时长：</strong>300 秒</li>
+        <li><strong>样本数量：</strong>61 个样本（1 个初始样本 + 60 个间隔检测样本）</li>
+        <li><strong>数据集：</strong><code>EUDataSet</code>，固定容量 61，FIFO 老化</li>
+        <li><strong>滚动窗口：</strong>新样本推入时若已满载，则移除最旧样本，维持滚动 300 秒窗口</li>
+      </ul>
+      <blockquote>
+        <p>
+          <strong>设计说明：</strong>固定容量 61 + FIFO 老化保证了窗口始终覆盖最近 300 秒，
+          无论电网运行多久内存占用恒定。
+        </p>
+      </blockquote>
+    </article>
+
+    <!-- ========== 2. BigDecimal 精度 ========== -->
+    <article id="precision">
+      <h1>2. BigDecimal 精度</h1>
+      <p>斜率（EU/t）计算使用 <code>BigDecimal</code> 精确除法，避免浮点精度损失：</p>
+      <ul>
+        <li><strong>精度：</strong>6 位小数，<code>RoundingMode.HALF_UP</code></li>
+        <li><strong>目的：</strong>避免大 EU 值（可达 10<sup>18</sup> 量级）在 double 运算中的精度损失</li>
+        <li><strong>运算：</strong>(newest.value - oldest.value) / (newest.tick - oldest.tick) 全程使用 BigDecimal</li>
+      </ul>
+      <blockquote>
+        <p>
+          <strong>精度选择：</strong>6 位小数对 EU/t 显示与红石判定绰绰有余，
+          同时 BigDecimal 运算开销在 100 tick 间隔下可忽略不计。
+        </p>
+      </blockquote>
+    </article>
+
+    <!-- ========== 3. 两类逻辑 ========== -->
+    <article id="logic-phases">
+      <h1>3. 两类逻辑</h1>
+      <p>EU/t 计算分为两个阶段，依据数据集当前容量切换：</p>
+      <table class="param-table">
+        <thead>
+          <tr><th>阶段</th><th>触发条件</th><th>计算公式</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>冷启动</td>
+            <td>Dataset size &lt; 61</td>
+            <td>(newest - oldest) / ((size - 1) × 100t)</td>
+          </tr>
+          <tr>
+            <td>工作态</td>
+            <td>Dataset size == 61</td>
+            <td>(newest - oldest) / 6000t</td>
+          </tr>
+        </tbody>
+      </table>
+      <blockquote>
+        <p>
+          <strong>数学等价：</strong>当 size == 61 时，(size - 1) × 100t = 60 × 100t = 6000t，
+          因此两个公式本质等价，统一为 <code>(newest.value - oldest.value) / (newest.tick - oldest.tick)</code>。
+          冷启动公式允许在样本不足 61 个时也能给出可用的 EU/t 估计。
+        </p>
+      </blockquote>
+    </article>
+
+    <!-- ========== 4. 特殊状态显示 ========== -->
+    <article id="special-status">
+      <h1>4. 特殊状态显示</h1>
+      <p>当电网处于特殊状态时，EU/t 显示行替换为状态文本：</p>
+      <table class="param-table">
+        <thead>
+          <tr><th>触发条件</th><th>显示文本</th><th>颜色</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>|eut| &lt; 1</td>
+            <td>0 (&lt;1EU)</td>
+            <td>灰色</td>
+          </tr>
+          <tr>
+            <td>eut == 0（所有值相同）</td>
+            <td>0 (静默)</td>
+            <td>灰色</td>
+          </tr>
+          <tr>
+            <td>静默 ≥ 300 秒</td>
+            <td>0 (长期静默)</td>
+            <td>深灰色</td>
+          </tr>
+          <tr>
+            <td>MTE 重载延迟</td>
+            <td>重载计算中，红石逻辑维持</td>
+            <td>红色</td>
+          </tr>
+          <tr>
+            <td>HUD 冷启动（size &lt; 2）</td>
+            <td>网络状态：计算中...</td>
+            <td>青色标题 + 橙色值</td>
+          </tr>
+        </tbody>
+      </table>
+    </article>
+
+    <!-- ========== 5. 长期静默机制 ========== -->
+    <article id="long-silent">
+      <h1>5. 长期静默机制</h1>
+      <p>
+        当电网持续静默（所有采样值相同）达到 <strong>300 秒（6000 ticks）</strong>时，触发长期静默机制：
+      </p>
+      <h3>触发条件</h3>
+      <ul>
+        <li>电网静默（所有采样值相同）持续 ≥ 300 秒（6000 ticks）</li>
+      </ul>
+      <h3>执行动作</h3>
+      <ol>
+        <li>状态标签从"静默"切换为"长期静默"</li>
+        <li>数据集压缩为 2 个数据点（首末），节省内存</li>
+        <li>下次采样若值不同，保留末位点作为新数据集起点（size=2，立即可计算 eut）</li>
+        <li>若值仍相同，仅更新末位点的 tick</li>
+      </ol>
+      <ul>
+        <li><code>longTermSilent</code> 标志持久化到 NBT（MTE）/ 内存（HUD）</li>
+        <li><strong>v1.3.2 修正：</strong>保留末位点避免 size=1 触发"计算中"循环</li>
+      </ul>
+      <blockquote>
+        <p>
+          <strong>v1.3.2 修正说明：</strong>此前在长期静默后首次采样到不同值时，可能将数据集重置为
+          size=1，触发"计算中..."显示循环。修正后保留末位点使 size=2，立即可计算斜率。
+        </p>
+      </blockquote>
+    </article>
+
+    <!-- ========== 6. 重载处理 ========== -->
+    <article id="reload">
+      <h1>6. 重载处理</h1>
+      <p>电网重载（chunk 重新加载、服务器重启等）按重载时长分流处理：</p>
+      <table class="param-table">
+        <thead>
+          <tr><th>重载类型</th><th>判定</th><th>处理</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>短时重载</td>
+            <td>≤ 10 秒</td>
+            <td>数据集保留，计算直接续传（≤ 3.3% 斜率误差，可接受）</td>
+          </tr>
+          <tr>
+            <td>长时重载</td>
+            <td>&gt; 10 秒</td>
+            <td>数据集清空，触发冷启动</td>
+          </tr>
+        </tbody>
+      </table>
+      <ul>
+        <li><strong>MTE 长时重载：</strong>启用 30 秒红石缓冲（<code>redstoneReloadDelay = 600t</code>）维持红石输出</li>
+        <li><strong>gap 检测：</strong>gap &gt; 200L（200 ticks）时清空数据集</li>
+      </ul>
+      <blockquote>
+        <p>
+          <strong>3.3% 误差来源：</strong>短时重载最多丢失 10 秒（100 tick）数据，相对 300 秒（6000 tick）
+          窗口约为 1.67%，斜率误差上限约 3.3%，在可接受范围内，因此短时重载不清空数据集。
+        </p>
+      </blockquote>
+    </article>
+
+    <!-- ========== 7. HUD 重进处理 ========== -->
+    <article id="rejoin">
+      <h1>7. HUD 重进处理</h1>
+      <p>便携设备（HUD）的数据集处理与 MTE 不同，因为便携设备不跨存档持久化：</p>
+      <ul>
+        <li><strong>不持久化：</strong>便携设备数据集不跨存档持久化</li>
+        <li><strong>重置时机：</strong>玩家重进/退出后数据集重置</li>
+        <li><strong>真实时间 gap 检测：</strong>使用 <code>System.currentTimeMillis()</code>，阈值 10000ms（10 秒）</li>
+        <li><strong>原因：</strong><code>getTotalWorldTime()</code> 在玩家退出时不推进，无法用世界时间检测退出</li>
+      </ul>
+      <blockquote>
+        <p>
+          <strong>设计说明：</strong>MTE 位于世界中，世界时间持续推进，可用 tick gap 检测重载；
+          而 HUD 跟随玩家，玩家退出后世界时间对该玩家不再推进，必须改用真实时间检测玩家是否离开过游戏。
+        </p>
+      </blockquote>
+    </article>
+
+    <!-- ========== 8. 实时 EU/t vs 平均 EU/t ========== -->
+    <article id="realtime-vs-avg">
+      <h1>8. 实时 EU/t vs 平均 EU/t</h1>
+      <p>系统同时计算两种 EU/t，分别用于不同场景：</p>
+      <table class="param-table">
+        <thead>
+          <tr><th>类型</th><th>计算方法</th><th>特点</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>实时 EU/t</td>
+            <td>calculateRecentEUT()，最近 2 个样本斜率</td>
+            <td>响应快但波动大</td>
+          </tr>
+          <tr>
+            <td>平均 EU/t</td>
+            <td>calculateEUT()，首末两点斜率（300 秒窗口）</td>
+            <td>平滑但延迟</td>
+          </tr>
+        </tbody>
+      </table>
+      <ul>
+        <li><strong>GUI 显示：</strong>两者均在 GUI 中显示（实时状态行 + 平均状态行）</li>
+        <li><strong>HUD 显示：</strong>HUD 也显示两行（实时 EU/t 行 + 平均 EU/t 行）</li>
+      </ul>
+      <blockquote>
+        <p>
+          <strong>使用场景：</strong>实时 EU/t 适合观察短时波动（例如机器启停）；
+          平均 EU/t 适合评估长期趋势（例如电网整体收支）。红石模式 1/2 可选锚定平均或实时 EU/t。
+        </p>
+      </blockquote>
+    </article>
+
+    <!-- ========== 页脚 ========== -->
+    <footer class="site-footer" role="contentinfo">
+      <p>版本 v1.5.13 ｜ GTNH 2.9.0 beta-2 ｜ 非官方模组</p>
+    </footer>
+  </main>
+
+  <!-- 返回顶部按钮 -->
+  <button class="back-to-top" type="button" aria-label="返回顶部">↑</button>
+
+  <!-- 公共脚本 -->
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wireless Energy Tap - GTSWN Wiki</title>
+  <meta name="description" content="GTSWN Wireless Energy Tap: portable item, connects any machine to the wireless EU network, Energy/Power modes, auto-attaches covers" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+
+  <!-- ============== Top fixed navigation bar ============== -->
+  <header class="site-header">
+    <nav class="nav-bar">
+      <a href="index.html" class="nav-home">← Wiki 首页 / Home</a>
+      <span class="nav-title">Wireless Energy Tap / 无线网络链路终端</span>
+      <div class="lang-switch">
+        <a href="06_wireless_energy_tap_CN.html" class="lang-btn">CN</a>
+        <a href="06_wireless_energy_tap_EN.html" class="lang-btn">EN</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ============== Left sidebar TOC ============== -->
+  <aside class="sidebar">
+    <nav class="toc">
+      <h3>Contents / 目录</h3>
+      <ul>
+        <li><a href="#intro">1. Introduction</a></li>
+        <li><a href="#recipe">2. Crafting Recipe</a></li>
+        <li><a href="#modes">3. Mode Switching</a></li>
+        <li><a href="#grid-highlight">4. Grid Highlight</a></li>
+        <li><a href="#params">5. Key Parameters</a></li>
+        <li><a href="#cover-attach">6. Cover Attachment</a></li>
+        <li><a href="#usage">7. Usage Guide</a></li>
+        <li><a href="#nbt">8. NBT Data</a></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <!-- ============== Main content ============== -->
+  <main class="main-content" role="main">
+
+    <!-- ========== 1. Introduction ========== -->
+    <article id="intro">
+      <h1>1. Introduction</h1>
+      <p>
+        The <strong>Wireless Energy Tap</strong> is a portable item used to
+        <strong>connect any machine to the wireless EU network</strong>. When the player
+        right-clicks a GT machine with it, the corresponding link terminal cover (energy or power)
+        is automatically attached, eliminating the need to craft covers manually. Supports
+        Energy (energy link) and Power (power link) dual-mode switching, with dynamic textures
+        reflecting the current mode.
+      </p>
+      <img src="../../images/README-Portable_Wireless_Network_Tap.jpg" alt="Wireless Energy Tap appearance" />
+      <ul>
+        <li>Portable item, connects any machine to the wireless EU network</li>
+        <li><strong>Shift + Right-click</strong> to switch Energy / Power modes</li>
+        <li>Right-click a machine to auto-attach the corresponding cover</li>
+        <li>Dynamic texture reflects current mode (Energy yellow / Power purple)</li>
+      </ul>
+      <img src="../../images/Portable_Wireless_Network_Tap_E.png" alt="Energy mode texture" />
+      <img src="../../images/Portable_Wireless_Network_Tap_P.png" alt="Power mode texture" />
+    </article>
+
+    <!-- ========== 2. Crafting Recipe ========== -->
+    <article id="recipe">
+      <h1>2. Crafting Recipe</h1>
+      <p>Craft in a crafting table using the following 3×3 matrix:</p>
+      <table>
+        <thead>
+          <tr><th>Slot</th><th>Col 1</th><th>Col 2</th><th>Col 3</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Row 1</td><td>LV Emitter</td><td>Steel Plate</td><td>LV Emitter</td></tr>
+          <tr><td>Row 2</td><td>Steel Screw</td><td>Screen Cover</td><td>Steel Screw</td></tr>
+          <tr><td>Row 3</td><td>LV Emitter</td><td>Steel Plate</td><td>LV Emitter</td></tr>
+        </tbody>
+      </table>
+      <p>Materials: LV Emitter ×4 + Steel Plate ×2 + Screen Cover ×1 + Steel Screw ×2</p>
+      <blockquote>
+        <p>
+          <strong>Recipe layout:</strong> Four corners are LV Emitters, top-middle and bottom-middle
+          are Steel Plates, middle-left and middle-right are Steel Screws, center is Screen Cover.
+        </p>
+      </blockquote>
+    </article>
+
+    <!-- ========== 3. Mode Switching ========== -->
+    <article id="modes">
+      <h1>3. Mode Switching</h1>
+      <p>The Wireless Energy Tap supports 2 modes, switched via Shift + Right-click:</p>
+      <table class="param-table">
+        <thead>
+          <tr><th>Mode</th><th>Name</th><th>Function</th><th>Grid Line Color</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Energy</td>
+            <td>Energy Link</td>
+            <td>Draws energy from the wireless grid to power the machine</td>
+            <td>Yellow grid lines</td>
+          </tr>
+          <tr>
+            <td>Power</td>
+            <td>Power Link</td>
+            <td>Outputs machine-generated energy to the wireless grid</td>
+            <td>Purple grid lines</td>
+          </tr>
+        </tbody>
+      </table>
+      <ul>
+        <li><strong>Switch method:</strong> Shift + Right-click (on a block or in air)</li>
+        <li><strong>Texture feedback:</strong> Item texture updates immediately after switching to reflect the current mode</li>
+      </ul>
+    </article>
+
+    <!-- ========== 4. Grid Highlight ========== -->
+    <article id="grid-highlight">
+      <h1>4. Grid Highlight</h1>
+      <p>When the Tap points at a GT machine (ICoverable), a 3×3 grid highlight is drawn, mimicking GT wrench/cover tool behavior:</p>
+      <table class="param-table">
+        <thead>
+          <tr><th>Mode</th><th>Color (RGB)</th><th>Alpha</th><th>Description</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Energy</td>
+            <td>RGB(255, 213, 0) Yellow</td>
+            <td>160</td>
+            <td>Energy link mode grid lines</td>
+          </tr>
+          <tr>
+            <td>Power</td>
+            <td>RGB(170, 51, 255) Purple</td>
+            <td>160</td>
+            <td>Power link mode grid lines</td>
+          </tr>
+        </tbody>
+      </table>
+      <blockquote>
+        <p>
+          <strong>Line width calculation:</strong> Line width = 2.0 × displayHeight / 1080,
+          auto-scaling based on screen resolution.
+        </p>
+      </blockquote>
+    </article>
+
+    <!-- ========== 5. Key Parameters ========== -->
+    <article id="params">
+      <h1>5. Key Parameters</h1>
+      <table class="param-table">
+        <thead>
+          <tr><th>Parameter</th><th>Value</th><th>Description</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Anti-repeat interval</td>
+            <td>4 ticks (~200ms)</td>
+            <td>INTERVAL_TICKS = 4L, prevents repeated attachment to the same machine within a short time</td>
+          </tr>
+          <tr>
+            <td>Bind notification</td>
+            <td>First 10 times</td>
+            <td>MAX_BIND_NOTIFY = 10, bind success notification shows at most 10 times then stops</td>
+          </tr>
+          <tr>
+            <td>Default amperage logic</td>
+            <td>Force 2A when input amp ≤ 1</td>
+            <td>Prevents single-ampere machines from malfunctioning</td>
+          </tr>
+          <tr>
+            <td>Voltage fallback</td>
+            <td>Use output voltage when input V ≤ 0</td>
+            <td>Compatible with generator-type machines (no input voltage)</td>
+          </tr>
+          <tr>
+            <td>Arc furnace 4A special case</td>
+            <td>4A</td>
+            <td>Identified via RecipeMaps.arcFurnaceRecipes, forced 4 amperes</td>
+          </tr>
+        </tbody>
+      </table>
+    </article>
+
+    <!-- ========== 6. Cover Attachment ========== -->
+    <article id="cover-attach">
+      <h1>6. Cover Attachment</h1>
+      <p>When right-clicking a GT machine, the Tap auto-detects voltage/amperage/capacity and attaches the corresponding cover:</p>
+      <ul>
+        <li><strong>Auto-detection:</strong> Reads the machine's input voltage, input amperage, and capacity</li>
+        <li><strong>Energy mode:</strong> Attaches Link Terminal (Energy) cover, configures V / A / capacity</li>
+        <li><strong>Power mode:</strong> Attaches Link Terminal (Power) cover</li>
+        <li><strong>Capacity formula:</strong> V × A × 800 ticks</li>
+      </ul>
+      <blockquote>
+        <p>
+          <strong>Grid binding:</strong> Binds to the machine owner's (ownerUUID) grid.
+          Prompts to confirm team sharing — team members' machines will connect to the same grid.
+        </p>
+      </blockquote>
+    </article>
+
+    <!-- ========== 7. Usage Guide ========== -->
+    <article id="usage">
+      <h1>7. Usage Guide</h1>
+      <ol>
+        <li><strong>Step 1:</strong> Craft the Wireless Energy Tap</li>
+        <li><strong>Step 2:</strong> Shift + Right-click to switch to the target mode (Energy draw / Power output)</li>
+        <li><strong>Step 3:</strong> Right-click a GT machine to auto-attach the corresponding cover (on the side facing the player)</li>
+        <li><strong>Step 4:</strong> The machine starts drawing power from the grid (Energy) or sending power to the grid (Power)</li>
+        <li><strong>Step 5:</strong> Right-click the attached cover to view configuration info</li>
+      </ol>
+    </article>
+
+    <!-- ========== 8. NBT Data ========== -->
+    <article id="nbt">
+      <h1>8. NBT Data</h1>
+      <p>Item NBT fields of the Wireless Energy Tap:</p>
+      <table class="param-table">
+        <thead>
+          <tr><th>Field</th><th>Type</th><th>Description</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>OutputMode</td>
+            <td>boolean</td>
+            <td>Current mode (false = Energy / true = Power)</td>
+          </tr>
+          <tr>
+            <td>LastUseTime</td>
+            <td>long</td>
+            <td>Last use timestamp, used for anti-repeat interval check</td>
+          </tr>
+          <tr>
+            <td>BindNotifyCount</td>
+            <td>int</td>
+            <td>Bind notification count, stops notifying after reaching MAX_BIND_NOTIFY (10)</td>
+          </tr>
+        </tbody>
+      </table>
+    </article>
+
+    <!-- ========== Footer ========== -->
+    <footer class="site-footer" role="contentinfo">
+      <p>Version v1.5.13 ｜ GTNH 2.9.0 beta-2 ｜ Unofficial Mod</p>
+    </footer>
+  </main>
+
+  <!-- Back to top button -->
+  <button class="back-to-top" type="button" aria-label="Back to top">↑</button>
+
+  <!-- Common script -->
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

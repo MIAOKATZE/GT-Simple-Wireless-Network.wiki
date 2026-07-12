@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>架构与接口 - GTSWN Wiki</title>
+  <meta name="description" content="GTSWN 架构与接口：模组元信息、网络包协议、EUDataSet 数据集、WorldSavedData 持久化、MTE ID 分配、构建产物" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+
+  <!-- ============== 顶部固定导航栏 ============== -->
+  <header class="site-header">
+    <nav class="nav-bar">
+      <a href="index.html" class="nav-home">← Wiki 首页 / Home</a>
+      <span class="nav-title">架构与接口 / Architecture & Interfaces</span>
+      <div class="lang-switch">
+        <a href="13_architecture_CN.html" class="lang-btn">CN</a>
+        <a href="13_architecture_EN.html" class="lang-btn">EN</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ============== 左侧侧边栏目录 ============== -->
+  <aside class="sidebar">
+    <nav class="toc">
+      <h3>目录 / Contents</h3>
+      <ul>
+        <li><a href="#mod-meta">1. 模组元信息</a></li>
+        <li><a href="#packet-protocol">2. 网络包协议</a></li>
+        <li><a href="#eudataset">3. EUDataSet 数据集</a></li>
+        <li><a href="#worldsaveddata">4. WorldSavedData 持久化</a></li>
+        <li><a href="#mte-id">5. MTE ID 分配</a></li>
+        <li><a href="#build-artifacts">6. 构建产物</a></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <!-- ============== 主内容区 ============== -->
+  <main class="main-content" role="main">
+
+    <!-- ========== 1. 模组元信息 ========== -->
+    <article id="mod-meta">
+      <h1>1. 模组元信息</h1>
+      <p>
+        本节列出 GTSWN 模组的核心元信息，便于快速核对版本与依赖。
+      </p>
+      <table class="param-table">
+        <thead>
+          <tr><th>字段</th><th>值</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>modId</td><td><code>gtswn</code></td></tr>
+          <tr><td>modName</td><td><code>GTSimpleWirelessNetwork</code></td></tr>
+          <tr><td>版本</td><td>1.5.13</td></tr>
+          <tr><td>Minecraft</td><td>1.7.10</td></tr>
+          <tr><td>Forge</td><td>10.13.4.1614</td></tr>
+          <tr><td>Java</td><td>17 → 8（jvmDowngrader 降级）</td></tr>
+          <tr><td>核心依赖</td><td>GT5U 5.09.54.20、AE2 rv3-beta-1000、GTNHLib 0.11.23、StructureLib 1.4.42、ModularUI 1.3.4、ModularUI2 2.3.79</td></tr>
+          <tr><td>可选依赖</td><td>Baubles-Expanded（compileOnly）</td></tr>
+          <tr><td>modGroup</td><td><code>com.miaokatze.gtswn</code></td></tr>
+        </tbody>
+      </table>
+      <blockquote>
+        <p>
+          <strong>Java 降级说明：</strong>项目使用 Java 17 语法编写源码，通过 jvmDowngrader 插件降级为 Java 8 字节码，
+          以兼容 Minecraft 1.7.10 的运行环境。
+        </p>
+      </blockquote>
+    </article>
+
+    <!-- ========== 2. 网络包协议 ========== -->
+    <article id="packet-protocol">
+      <h1>2. 网络包协议</h1>
+      <p>
+        GTSWN 使用 Forge 的 <code>SimpleNetworkWrapper</code> 进行网络通信，通道名为 <code>"gtswn"</code>。
+        注册入口 <code>GTSWNPacketHandler.register()</code> 在 <code>CommonProxy.preInit</code> 阶段调用。
+      </p>
+
+      <h2>2.1 discriminator 分配表</h2>
+      <table class="param-table">
+        <thead>
+          <tr>
+            <th>discriminator</th>
+            <th>包类</th>
+            <th>方向</th>
+            <th>Side</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>0</td><td>PacketRequestWirelessEU</td><td>C→S 请求 EU</td><td>SERVER</td></tr>
+          <tr><td>1</td><td>PacketResponseWirelessEU</td><td>S→C 响应 EU</td><td>CLIENT</td></tr>
+          <tr><td>2</td><td>PacketUpdateNetworkInfoPanelConfig</td><td>C→S 信息屏配置</td><td>SERVER</td></tr>
+          <tr><td>3</td><td>PacketUpdateAETabState</td><td>C→S AE 标签页+监视列表</td><td>SERVER</td></tr>
+          <tr><td>4</td><td>PacketSyncAEMonitorData</td><td>S→C AE 监控数据同步</td><td>CLIENT</td></tr>
+        </tbody>
+      </table>
+
+      <h2>2.2 Packet 0: PacketRequestWirelessEU</h2>
+      <table class="param-table">
+        <thead>
+          <tr><th>字段</th><th>类型</th><th>说明</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>ownerUUID</td><td>String</td><td>玩家 UUID</td></tr>
+        </tbody>
+      </table>
+      <p>
+        <strong>用途：</strong>客户端请求指定玩家 UUID 的无线电网 EU 余额，HUD 每 100t 发送一次。
+      </p>
+
+      <h2>2.3 Packet 1: PacketResponseWirelessEU</h2>
+      <table class="param-table">
+        <thead>
+          <tr><th>字段</th><th>类型</th><th>说明</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>euStr</td><td>String</td><td>EU 余额（BigInteger.toString()）</td></tr>
+        </tbody>
+      </table>
+      <p>
+        <strong>用途：</strong>服务端响应，调用 <code>WirelessMonitorHUD.receiveSyncedEU(euStr)</code>。
+      </p>
+      <blockquote>
+        <p>
+          <strong>线程安全：</strong>1.7.10 的 SimpleChannelHandlerWrapper 在 Netty 网络线程调用 onMessage，
+          必须切回主线程执行游戏逻辑。
+        </p>
+      </blockquote>
+
+      <h2>2.4 Packet 2: PacketUpdateNetworkInfoPanelConfig</h2>
+      <table class="param-table">
+        <thead>
+          <tr><th>字段</th><th>类型</th><th>说明</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>x, y, z</td><td>int</td><td>信息屏方块坐标</td></tr>
+          <tr><td>action</td><td>int</td><td>操作类型（见下表）</td></tr>
+          <tr><td>chartConfig</td><td>String</td><td>图表配置 JSON</td></tr>
+        </tbody>
+      </table>
+      <p><strong>action 常量表：</strong></p>
+      <table class="param-table">
+        <thead>
+          <tr><th>常量</th><th>值</th><th>说明</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>ACTION_CHART_CONFIG</td><td>-1</td><td>常规 EU 图表配置</td></tr>
+          <tr><td>ACTION_AE_CHART_CONFIG</td><td>-2</td><td>AE 图表配置</td></tr>
+          <tr><td>ACTION_AE_MONITOR_FONT_SIZE_MINUS</td><td>30</td><td>AE 监视器字号减小</td></tr>
+          <tr><td>ACTION_AE_MONITOR_FONT_SIZE_PLUS</td><td>31</td><td>AE 监视器字号增大</td></tr>
+          <tr><td>ACTION_AE_MONITOR_BOLD_TOGGLE</td><td>32</td><td>AE 监视器加粗切换</td></tr>
+          <tr><td>ACTION_AE_MONITOR_RENDER_MODE_TOGGLE</td><td>33</td><td>AE 监视器渲染模式切换</td></tr>
+          <tr><td>ACTION_AE_MONITOR_ICON_SIZE_MINUS</td><td>34</td><td>AE 监视器图标尺寸减小</td></tr>
+          <tr><td>ACTION_AE_MONITOR_ICON_SIZE_PLUS</td><td>35</td><td>AE 监视器图标尺寸增大</td></tr>
+          <tr><td>action &gt;= 0</td><td>≥0</td><td>调用 <code>panel.applyConfigAction(action)</code></td></tr>
+        </tbody>
+      </table>
+      <p><strong>距离校验：</strong>≤64D</p>
+
+      <h2>2.5 Packet 3: PacketUpdateAETabState</h2>
+      <table class="param-table">
+        <thead>
+          <tr><th>字段</th><th>类型</th><th>说明</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>panelX, panelY, panelZ</td><td>int</td><td>信息屏方块坐标</td></tr>
+          <tr><td>actionType</td><td>byte</td><td>操作类型（见下表）</td></tr>
+          <tr><td>tabIndex</td><td>int</td><td>标签页索引</td></tr>
+          <tr><td>stackData</td><td>NBTTagCompound</td><td>物品/流体数据</td></tr>
+        </tbody>
+      </table>
+      <p><strong>actionType 表：</strong></p>
+      <table class="param-table">
+        <thead>
+          <tr><th>actionType</th><th>行为</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>0</td><td>切换标签页</td></tr>
+          <tr><td>1</td><td>走势图绑定物品</td></tr>
+          <tr><td>2</td><td>走势图绑定流体</td></tr>
+          <tr><td>3</td><td>监控列表切换物品</td></tr>
+          <tr><td>4</td><td>监控列表切换流体</td></tr>
+          <tr><td>5</td><td>清除走势图绑定</td></tr>
+          <tr><td>6</td><td>清除 AE 实时监控全部</td></tr>
+        </tbody>
+      </table>
+
+      <h2>2.6 Packet 4: PacketSyncAEMonitorData</h2>
+      <table class="param-table">
+        <thead>
+          <tr><th>字段</th><th>类型</th><th>说明</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>x, y, z</td><td>int</td><td>信息屏方块坐标</td></tr>
+          <tr><td>chartKey</td><td>String</td><td>走势图键</td></tr>
+          <tr><td>chartSamples</td><td>List&lt;AEMonitorSample&gt;</td><td>走势图采样列表</td></tr>
+          <tr><td>monitorLatest</td><td>Map&lt;String, AEMonitorSample&gt;</td><td>监控最新值</td></tr>
+          <tr><td>monitorAvg300s</td><td>Map&lt;String, Double&gt;</td><td>300s 平均值</td></tr>
+        </tbody>
+      </table>
+      <p><strong>AEMonitorSample 字段：</strong></p>
+      <table class="param-table">
+        <thead>
+          <tr><th>字段</th><th>类型</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>timeMs</td><td>long</td></tr>
+          <tr><td>tick</td><td>long</td></tr>
+          <tr><td>amount</td><td>long</td></tr>
+          <tr><td>rate</td><td>double</td></tr>
+        </tbody>
+      </table>
+    </article>
+
+    <!-- ========== 3. EUDataSet 数据集 ========== -->
+    <article id="eudataset">
+      <h1>3. EUDataSet 数据集</h1>
+      <p>
+        <code>EUDataSet</code> 用于存储无线电网 EU 历史采样数据，是走势图计算的核心数据结构。
+      </p>
+
+      <h2>3.1 常量</h2>
+      <table class="param-table">
+        <thead>
+          <tr><th>常量</th><th>值</th><th>说明</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>CAPACITY</td><td>61</td><td>固定容量（0s 首检 + 60 次 100t 检测 = 300s）</td></tr>
+          <tr><td>LONG_SILENT_THRESHOLD_TICKS</td><td>6000L</td><td>长期静默阈值（300s）</td></tr>
+        </tbody>
+      </table>
+
+      <h2>3.2 公开方法表</h2>
+      <table class="param-table">
+        <thead>
+          <tr><th>方法签名</th><th>用途</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>void add(BigInteger value, long tick)</code></td><td>添加新测量值（FIFO）</td></tr>
+          <tr><td><code>boolean isAllSameValue()</code></td><td>检测静默状态</td></tr>
+          <tr><td><code>boolean isLongTermSilent()</code></td><td>返回长期静默状态</td></tr>
+          <tr><td><code>Measurement getNewest()</code></td><td>获取最新测量点</td></tr>
+          <tr><td><code>Measurement getOldest()</code></td><td>获取最旧测量点</td></tr>
+          <tr><td><code>int size()</code></td><td>当前数据量（0~CAPACITY）</td></tr>
+          <tr><td><code>boolean isFull()</code></td><td>是否已满</td></tr>
+          <tr><td><code>boolean isEmpty()</code></td><td>是否为空</td></tr>
+          <tr><td><code>void clear()</code></td><td>清空并重置 longTermSilent</td></tr>
+          <tr><td><code>double calculateEUT()</code></td><td>计算 EU/t（首末两点斜率，BigDecimal 精确除法 6 位小数 HALF_UP）</td></tr>
+          <tr><td><code>double calculateRecentEUT()</code></td><td>计算实时 EU/t（最近 2 个样本）</td></tr>
+          <tr><td><code>void saveToNBT(NBTTagCompound, String)</code></td><td>序列化到 NBT</td></tr>
+          <tr><td><code>void loadFromNBT(NBTTagCompound, String)</code></td><td>从 NBT 反序列化</td></tr>
+        </tbody>
+      </table>
+
+      <h2>3.3 NBT 格式</h2>
+      <pre><code>measurementHistory: {
+  count: &lt;int&gt;,
+  m0: { tick, value(string) },
+  m1: { ... },
+  ...
+  m{count-1}: { ... },
+  longTermSilent: &lt;boolean&gt;
+}</code></pre>
+    </article>
+
+    <!-- ========== 4. WorldSavedData 持久化 ========== -->
+    <article id="worldsaveddata">
+      <h1>4. WorldSavedData 持久化</h1>
+      <p>
+        GTSWN 使用两个 <code>WorldSavedData</code> 子类进行数据持久化，均存储在 <code>world.perWorldStorage</code>。
+      </p>
+
+      <h2>4.1 AEMonitorDataStore</h2>
+      <table class="param-table">
+        <thead>
+          <tr><th>属性</th><th>值</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>DATA_NAME</td><td><code>"gtswn_ae_monitor_data"</code></td></tr>
+          <tr><td>存储位置</td><td><code>world.perWorldStorage</code></td></tr>
+          <tr><td>数据结构</td><td><code>Map&lt;String, AEMonitorDataSet&gt; dataSets</code></td></tr>
+          <tr><td>key 格式</td><td><code>dimensionId:x:y:z</code>（坐标字符串）</td></tr>
+          <tr><td>粒度</td><td>每个网络信息屏方块独立维护一份 AE 监视数据</td></tr>
+        </tbody>
+      </table>
+
+      <h2>4.2 NetworkInfoDataStore</h2>
+      <table class="param-table">
+        <thead>
+          <tr><th>属性</th><th>值</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>DATA_NAME</td><td><code>"gtswn_network_info_data"</code></td></tr>
+          <tr><td>存储位置</td><td><code>world.perWorldStorage</code></td></tr>
+          <tr><td>数据结构</td><td><code>Map&lt;String, NetworkInfoDataSet&gt; dataSets</code></td></tr>
+          <tr><td>key 格式</td><td>玩家 <code>ownerUUID.toString()</code></td></tr>
+          <tr><td>粒度</td><td>同一玩家的所有网络信息屏共享同一份数据集</td></tr>
+        </tbody>
+      </table>
+      <blockquote>
+        <p>
+          <strong>注意：</strong>早期版本为每屏独立 datasetId，现改为 ownerUUID，旧数据反序列化时直接丢弃。
+        </p>
+      </blockquote>
+    </article>
+
+    <!-- ========== 5. MTE ID 分配 ========== -->
+    <article id="mte-id">
+      <h1>5. MTE ID 分配</h1>
+      <p>
+        GTSWN 的 MetaTileEntity ID 采用公式化分配，避免与其他模组冲突。
+      </p>
+
+      <h2>5.1 ID 公式</h2>
+      <pre><code>最终 ID = BASE (14600) + Config.metaIdOffset (配置偏移) + relativeId (枚举内相对 ID)</code></pre>
+
+      <h2>5.2 BASE 常量</h2>
+      <table class="param-table">
+        <thead>
+          <tr><th>常量</th><th>值</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>MetaTileEntityID.BASE</code></td><td>14600</td></tr>
+        </tbody>
+      </table>
+
+      <h2>5.3 枚举表</h2>
+      <table class="param-table">
+        <thead>
+          <tr>
+            <th>枚举名</th>
+            <th>relativeId</th>
+            <th>最终 ID（默认偏移=0）</th>
+            <th>说明</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>WIRELESS_ENERGY_MONITOR</code></td>
+            <td>0</td>
+            <td>14600</td>
+            <td>LV 等级无线能量监视器</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        目前仅 1 个 MTE ID。<code>Config.metaIdOffset</code> 范围 [-5000, 5000]，用于避免与其他模组 ID 冲突。
+      </p>
+    </article>
+
+    <!-- ========== 6. 构建产物 ========== -->
+    <article id="build-artifacts">
+      <h1>6. 构建产物</h1>
+      <p>
+        GTSWN 使用 Gradle Kotlin DSL + GTNH Convention 插件（<code>com.gtnewhorizons.gtnhconvention</code>）构建。
+      </p>
+
+      <h2>6.1 jar 文件清单</h2>
+      <p>构建产物位于 <code>build/libs/</code> 目录：</p>
+      <table class="param-table">
+        <thead>
+          <tr><th>文件名</th><th>说明</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>gtswn-1.5.13.jar</code></td><td>主 jar（发布版，Java 8 字节码）</td></tr>
+          <tr><td><code>gtswn-1.5.13-dev.jar</code></td><td>开发 jar（含源码与调试信息）</td></tr>
+          <tr><td><code>gtswn-1.5.13-sources.jar</code></td><td>源码 jar</td></tr>
+        </tbody>
+      </table>
+
+      <h2>6.2 构建配置关键项</h2>
+      <table class="param-table">
+        <thead>
+          <tr><th>配置项</th><th>值</th><th>说明</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>enableModernJavaSyntax</code></td>
+            <td><code>jvmDowngrader</code></td>
+            <td>用 Java 17 语法编写，降级到 Java 8 字节码</td>
+          </tr>
+          <tr>
+            <td><code>RELEASE_VERSION</code></td>
+            <td>1.5.13</td>
+            <td>强制版本号（优先于 git 派生）</td>
+          </tr>
+          <tr>
+            <td><code>gtnh.modules.gitVersion</code></td>
+            <td>false</td>
+            <td>禁用 gitVersion 模块</td>
+          </tr>
+          <tr>
+            <td><code>generateGradleTokenClass</code></td>
+            <td><code>com.miaokatze.gtswn.Tags</code></td>
+            <td>生成版本 token 类</td>
+          </tr>
+        </tbody>
+      </table>
+    </article>
+
+  </main>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

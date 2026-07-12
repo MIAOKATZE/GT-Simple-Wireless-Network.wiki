@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portable Wireless Network Monitor - GTSWN Wiki</title>
+  <meta name="description" content="GTSWN Portable Wireless Network Monitor: handheld device with auto HUD, Baubles support, reload and world-switch handling" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+
+  <!-- ============== Top fixed navigation bar ============== -->
+  <header class="site-header">
+    <nav class="nav-bar">
+      <a href="index.html" class="nav-home">← Wiki 首页 / Home</a>
+      <span class="nav-title">Portable Wireless Network Monitor / 便携无线监测终端</span>
+      <div class="lang-switch">
+        <a href="02_portable_monitor_CN.html" class="lang-btn">CN</a>
+        <a href="02_portable_monitor_EN.html" class="lang-btn">EN</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ============== Left sidebar TOC ============== -->
+  <aside class="sidebar">
+    <nav class="toc">
+      <h3>Contents / 目录</h3>
+      <ul>
+        <li><a href="#intro">1. Item Introduction</a></li>
+        <li><a href="#recipe">2. Crafting Recipe</a></li>
+        <li><a href="#interaction">3. Interaction</a></li>
+        <li><a href="#hud-mode">4. HUD Modes</a></li>
+        <li><a href="#hud-content">5. HUD Content</a></li>
+        <li><a href="#params">6. Key Parameters</a></li>
+        <li><a href="#baubles">7. Baubles Accessory Support</a></li>
+        <li><a href="#reload">8. Reload &amp; Rejoin Handling</a></li>
+        <li><a href="#world-switch">9. World Switch Handling</a></li>
+        <li><a href="#nbt">10. NBT Structure</a></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <!-- ============== Main content ============== -->
+  <main class="main-content" role="main">
+
+    <!-- ========== 1. Item Introduction ========== -->
+    <article id="intro">
+      <h1>1. Item Introduction</h1>
+      <p>
+        The <strong>Portable Wireless Network Monitor</strong> is a handheld device that
+        <strong>auto-displays a HUD when in your inventory (including any Baubles accessory slot)</strong>,
+        showing real-time wireless grid energy, EU/t change rate, and GT power tier.
+        <strong>No block needs to be placed.</strong>
+      </p>
+      <img src="../../images/README-Portable_Wireless_Network_Monitor-EN1.png" alt="Portable Monitor HUD - charging state" />
+      <img src="../../images/README-Portable_Wireless_Network_Monitor-EN1.png" alt="Portable Monitor HUD - discharging state" />
+      <ul>
+        <li>Handheld device; HUD auto-displayed when in inventory (incl. Baubles slots)</li>
+        <li>Real-time display of wireless grid energy, EU/t change rate, GT power tier</li>
+        <li>No block placement required</li>
+        <li>Uses C→S→C network packet sync; works in both single-player and dedicated servers</li>
+        <li>HUD status uses the same four branches as the Wireless Energy Monitor (Calculating / Silent / &lt;1EU / Normal)</li>
+        <li>Not stackable (setMaxStackSize(1))</li>
+      </ul>
+    </article>
+
+    <!-- ========== 2. Crafting Recipe ========== -->
+    <article id="recipe">
+      <h1>2. Crafting Recipe</h1>
+      <p>Craft the Portable Wireless Network Monitor in a crafting table using this 3×3 matrix:</p>
+      <table>
+        <thead>
+          <tr><th>Slot</th><th>Col 1</th><th>Col 2</th><th>Col 3</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Row 1</td><td>LV Receiver</td><td>Steel Plate</td><td>LV Receiver</td></tr>
+          <tr><td>Row 2</td><td>LV Receiver</td><td>Screen Cover</td><td>LV Receiver</td></tr>
+          <tr><td>Row 3</td><td>Steel Screw</td><td>Steel Plate</td><td>Steel Screw</td></tr>
+        </tbody>
+      </table>
+      <table class="param-table">
+        <thead>
+          <tr><th>Material</th><th>Count</th><th>Source</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>LV Receiver (Sensor_LV)</td><td>4</td><td>GT crafting table</td></tr>
+          <tr><td>Steel Plate (plateSteel)</td><td>2</td><td>GT plate forming</td></tr>
+          <tr><td>Screen Cover (Cover_Screen)</td><td>1</td><td>GT cover</td></tr>
+          <tr><td>Steel Screw (screwSteel)</td><td>2</td><td>GT screw forming</td></tr>
+        </tbody>
+      </table>
+    </article>
+
+    <!-- ========== 3. Interaction ========== -->
+    <article id="interaction">
+      <h1>3. Interaction</h1>
+      <p>The portable monitor supports 3 interaction types:</p>
+      <table class="param-table">
+        <thead>
+          <tr><th>Action</th><th>Behavior</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Unbound + Right-click</td>
+            <td>Binds the current player as owner; default HUD mode = 0 (Off)</td>
+          </tr>
+          <tr>
+            <td>Bound + Right-click</td>
+            <td>Cycles HUD mode: 0 → 1 → 2 → 0</td>
+          </tr>
+          <tr>
+            <td>Shift + Right-click</td>
+            <td>Overwrites binding to current player (resets HUD mode = 0)</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        HUD mode switching runs on the client (<code>aPlayer.worldObj.isRemote</code>) and
+        syncs to <code>WirelessMonitorHUD.setEnabled</code> and <code>setDisplayMode</code>.
+      </p>
+      <blockquote>
+        <p>
+          <strong>First-use tip:</strong> When unbound, a normal right-click only performs binding
+          and does not switch HUD mode. After binding, right-click again to cycle HUD display.
+        </p>
+      </blockquote>
+    </article>
+
+    <!-- ========== 4. HUD Modes ========== -->
+    <article id="hud-mode">
+      <h1>4. HUD Modes</h1>
+      <p>The HUD supports 3 modes, switched by right-clicking:</p>
+      <table class="param-table">
+        <thead>
+          <tr><th>Mode</th><th>Name</th><th>Example</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>0</td><td>Off</td><td>No HUD shown</td></tr>
+          <tr><td>1</td><td>Normal counting</td><td>1,234,567 EU</td></tr>
+          <tr><td>2</td><td>Scientific notation</td><td>1.23×10^6 EU</td></tr>
+        </tbody>
+      </table>
+    </article>
+
+    <!-- ========== 5. HUD Content ========== -->
+    <article id="hud-content">
+      <h1>5. HUD Content</h1>
+      <p>The HUD shows three lines (top to bottom):</p>
+      <table>
+        <thead>
+          <tr><th>Line</th><th>Y coordinate</th><th>Content</th><th>Field</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Line 1 (top)</td>
+            <td>hudY - 24</td>
+            <td>Realtime EU/t status</td>
+            <td><code>cachedRealtimeEUTText</code></td>
+          </tr>
+          <tr>
+            <td>Line 2 (middle)</td>
+            <td>hudY - 12</td>
+            <td>Average EU/t status</td>
+            <td><code>cachedEUTText</code></td>
+          </tr>
+          <tr>
+            <td>Line 3 (bottom)</td>
+            <td>hudY</td>
+            <td>Grid energy</td>
+            <td><code>cachedEUText</code></td>
+          </tr>
+        </tbody>
+      </table>
+      <h3>GT Power Tier Display</h3>
+      <p>
+        Both average EU/t and realtime EU/t come with a GT-style power tier display, formatted as
+        <strong>2A HV</strong> (2 amperes High Voltage). The system auto-upshifts to keep
+        amperage ≤ 4A, sharing the <code>GTTierUtil.formatGTPower</code> implementation with the
+        Wireless Energy Monitor.
+      </p>
+      <h3>Grid Status Four Branches</h3>
+      <p>The HUD grid status display is unified with the Wireless Energy Monitor (since v1.3.0):</p>
+      <ul>
+        <li><code>size &lt; 2</code>: Network status: Calculating... (title cyan §b + calculating orange §6)</li>
+        <li><code>eut == 0</code>: 0 EU/t (Silent) or 0 EU/t (Long-Term Silent, dark gray §8)</li>
+        <li><code>0 &lt; |eut| &lt; 1</code>: 0 EU/t (&lt;1EU)</li>
+        <li><code>|eut| &gt;= 1</code>: Normal display (value + voltage tier)</li>
+      </ul>
+    </article>
+
+    <!-- ========== 6. Key Parameters ========== -->
+    <article id="params">
+      <h1>6. Key Parameters</h1>
+      <table class="param-table">
+        <thead>
+          <tr><th>Parameter</th><th>Value</th><th>Description</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>HUD X coord</td>
+            <td>screenWidth/2 + 91 + hudXOffset</td>
+            <td>Based on screen width &amp; config offset</td>
+          </tr>
+          <tr>
+            <td>HUD Y coord</td>
+            <td>screenHeight - 54 - hudYOffset</td>
+            <td>Based on screen height &amp; config offset (positive = up)</td>
+          </tr>
+          <tr>
+            <td>HUD update interval</td>
+            <td>100 ticks (5 s)</td>
+            <td>Unified with Wireless Energy Monitor (since v1.3.0)</td>
+          </tr>
+          <tr>
+            <td>Inventory scan interval</td>
+            <td>20 ticks (1 s)</td>
+            <td>Detects whether the inventory contains a portable monitor</td>
+          </tr>
+          <tr>
+            <td>Semitransparent bg color</td>
+            <td>0x80000000</td>
+            <td>50% transparent black</td>
+          </tr>
+          <tr>
+            <td>Font scale</td>
+            <td>Config.hudScale</td>
+            <td>Scaled around (hudX, hudY) as origin</td>
+          </tr>
+          <tr>
+            <td>Dataset capacity</td>
+            <td>61</td>
+            <td>FIFO (1 initial + 60 × 100t = 300s)</td>
+          </tr>
+          <tr>
+            <td>Long-reload threshold</td>
+            <td>10000 ms (10 s real time)</td>
+            <td>Above this threshold the dataset is cleared and cold-start triggers</td>
+          </tr>
+        </tbody>
+      </table>
+    </article>
+
+    <!-- ========== 7. Baubles Accessory Support ========== -->
+    <article id="baubles">
+      <h1>7. Baubles Accessory Support</h1>
+      <p>
+        The portable monitor can be placed in any Baubles accessory slot
+        (<code>BaubleType.UNIVERSAL</code>). Scan order:
+      </p>
+      <ol>
+        <li><strong>Main hand</strong></li>
+        <li><strong>Baubles accessory slots</strong> (scanned in slot order)</li>
+        <li><strong>Inventory slots 0-35</strong> (scanned in slot order)</li>
+      </ol>
+      <p>
+        Safe fallback when Baubles is not installed: <code>NoClassDefFoundError</code> is caught;
+        the portable monitor still works in the main inventory slots — only accessory slot
+        placement is unavailable.
+      </p>
+    </article>
+
+    <!-- ========== 8. Reload & Rejoin Handling ========== -->
+    <article id="reload">
+      <h1>8. Reload &amp; Rejoin Handling</h1>
+      <p>
+        The portable HUD dataset is <strong>not persisted across saves</strong> (portable device
+        trait). On rejoin, the dataset resets and is rebuilt via gap detection and the first
+        sample.
+      </p>
+      <h3>Real-time gap detection</h3>
+      <p>
+        Because <code>getTotalWorldTime()</code> does not advance while the player is logged out
+        (cannot detect logout duration), gap detection uses the real-time
+        <code>System.currentTimeMillis()</code> timestamp:
+      </p>
+      <ul>
+        <li><strong>Long reload (&gt; 10000 ms real time):</strong> dataset cleared, cold start triggered</li>
+        <li><strong>Short stutter exemption (≤ 10000 ms):</strong> dataset preserved, not cleared</li>
+        <li>Field <code>lastUpdateRealTimeMs</code> (long, not persisted)</li>
+      </ul>
+      <blockquote>
+        <p>
+          <strong>Note:</strong> The portable HUD <code>dataSet</code> is a static field, not
+          persisted to item NBT; the <code>longTermSilent</code> flag is also not persisted
+          (resets on logout, consistent with the portable design).
+        </p>
+      </blockquote>
+    </article>
+
+    <!-- ========== 9. World Switch Handling ========== -->
+    <article id="world-switch">
+      <h1>9. World Switch Handling</h1>
+      <p>
+        When a change in <code>mc.theWorld.provider.dimensionId</code> is detected, only UI state
+        fields are reset — <strong>the dataSet is NOT cleared</strong> (preserving history
+        maintains EU/t continuity):
+      </p>
+      <p>Reset fields:</p>
+      <ul>
+        <li><code>syncedEuStr</code> (synced EU string)</li>
+        <li><code>cachedEUText</code> (cached grid energy text)</li>
+        <li><code>cachedEUTText</code> (cached average EU/t text)</li>
+        <li><code>cachedRealtimeEUTText</code> (cached realtime EU/t text)</li>
+        <li><code>lastUpdateTick</code> (last update tick)</li>
+      </ul>
+    </article>
+
+    <!-- ========== 10. NBT Structure ========== -->
+    <article id="nbt">
+      <h1>10. NBT Structure</h1>
+      <p>The item NBT structure of the portable monitor:</p>
+      <table class="param-table">
+        <thead>
+          <tr><th>Key</th><th>Type</th><th>Meaning</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>OwnerUUID</td><td>String</td><td>Owner player UUID (written after binding)</td></tr>
+          <tr><td>Initialized</td><td>boolean</td><td>Whether the owner has been initialized</td></tr>
+          <tr><td>OwnerName</td><td>String</td><td>Owner player name (for tooltip display)</td></tr>
+          <tr><td>HUDMode</td><td>int</td><td>HUD mode: 0=Off, 1=Normal, 2=Scientific</td></tr>
+        </tbody>
+      </table>
+      <blockquote>
+        <p>
+          <strong>Note:</strong> Unlike the Wireless Energy Monitor, the portable monitor does
+          NOT persist measurement history (<code>measurementHistory</code>). HUD history data is
+          a static field, reset on logout, and rebuilt via gap detection and the first sample.
+        </p>
+      </blockquote>
+    </article>
+
+    <!-- ========== Footer ========== -->
+    <footer class="site-footer" role="contentinfo">
+      <p>Version v1.5.13 ｜ GTNH 2.9.0 beta-2 ｜ Unofficial Mod</p>
+    </footer>
+  </main>
+
+  <!-- Back to top button -->
+  <button class="back-to-top" type="button" aria-label="Back to top">↑</button>
+
+  <!-- Common script -->
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

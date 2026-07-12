@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AE 走势图 - GTSWN Wiki</title>
+  <meta name="description" content="GTSWN AE 走势图：绑定 AE 网络物品/流体，双 Y 轴显示存量与变化率，4 时间窗口，FIFO 采样" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+
+  <!-- ============== 顶部固定导航栏 ============== -->
+  <header class="site-header">
+    <nav class="nav-bar">
+      <a href="index.html" class="nav-home">← Wiki 首页 / Home</a>
+      <span class="nav-title">AE 走势图 / AE Chart</span>
+      <div class="lang-switch">
+        <a href="04_ae_chart_CN.html" class="lang-btn">CN</a>
+        <a href="04_ae_chart_EN.html" class="lang-btn">EN</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ============== 左侧侧边栏目录 ============== -->
+  <aside class="sidebar">
+    <nav class="toc">
+      <h3>目录 / Contents</h3>
+      <ul>
+        <li><a href="#intro">1. 功能简介</a></li>
+        <li><a href="#dual-axis">2. 双 Y 轴</a></li>
+        <li><a href="#windows">3. 4 时间窗口</a></li>
+        <li><a href="#brief">4. 简报区数据</a></li>
+        <li><a href="#binding">5. 绑定方式</a></li>
+        <li><a href="#config">6. 配置项</a></li>
+        <li><a href="#usage">7. 操作指引</a></li>
+        <li><a href="#colors">8. 颜色常量</a></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <!-- ============== 主内容区 ============== -->
+  <main class="main-content" role="main">
+
+    <!-- ========== 1. 功能简介 ========== -->
+    <article id="intro">
+      <h1>1. 功能简介</h1>
+      <p>
+        <strong>AE 走势图</strong>是网络信息屏的标签页 2 功能，用于绑定 AE（Applied Energistics）
+        网络中特定物品或流体，<strong>可视化存量与变化率趋势</strong>。通过双 Y 轴图表同时展示
+        物品/流体的当前存量与实时变化速率，支持 4 个时间窗口切换查看不同时间跨度的趋势。
+      </p>
+      <img src="../../images/Network%20Info%20Panel_AE1.png" alt="AE 走势图界面" />
+      <ul>
+        <li>绑定 AE 网络中特定物品或流体，可视化存量与变化率趋势</li>
+        <li>位于网络信息屏<strong>标签页 2</strong>（点击"AE 走势图"标签切换）</li>
+        <li><strong>双 Y 轴</strong>显示：左轴=存量，右轴=变化率</li>
+        <li>支持 <strong>4 时间窗口</strong>：5 分钟 / 1 小时 / 8 小时 / 24 小时</li>
+        <li>简报区显示当前存量、实时变化速率与平均变化速率</li>
+      </ul>
+    </article>
+
+    <!-- ========== 2. 双 Y 轴 ========== -->
+    <article id="dual-axis">
+      <h1>2. 双 Y 轴</h1>
+      <p>AE 走势图采用双 Y 轴设计，同时展示两类数据：</p>
+      <table class="param-table">
+        <thead>
+          <tr><th>轴</th><th>数据</th><th>颜色</th><th>说明</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>左轴</td>
+            <td>存量（Amount）</td>
+            <td>蓝色 0x1F6FFF</td>
+            <td>AE 网络中该物品/流体的当前存储量</td>
+          </tr>
+          <tr>
+            <td>右轴</td>
+            <td>变化率（Rate）</td>
+            <td>橙色 0xFF7A18</td>
+            <td>与无线 EU 网络 EU/t 线颜色一致，表示每分钟变化量</td>
+          </tr>
+        </tbody>
+      </table>
+      <blockquote>
+        <p>
+          <strong>设计说明：</strong>变化率线颜色（0xFF7A18 橙色）与无线 EU 网络中的 EU/t 走势线
+          颜色保持一致，便于玩家在不同标签页间形成统一的颜色认知。
+        </p>
+      </blockquote>
+    </article>
+
+    <!-- ========== 3. 4 时间窗口 ========== -->
+    <article id="windows">
+      <h1>3. 4 时间窗口</h1>
+      <p>AE 走势图支持 4 个时间窗口，每个窗口均为 61 点 FIFO：</p>
+      <table class="param-table">
+        <thead>
+          <tr>
+            <th>窗口</th>
+            <th>样品点数</th>
+            <th>采样间隔</th>
+            <th>总时长</th>
+            <th>说明</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>5 分钟</td>
+            <td>61</td>
+            <td>100 ticks（5 秒）</td>
+            <td>300 秒</td>
+            <td>原始采样</td>
+          </tr>
+          <tr>
+            <td>1 小时</td>
+            <td>61</td>
+            <td>600 ticks（30 秒）</td>
+            <td>1800 秒</td>
+            <td>由 5m 均值流入</td>
+          </tr>
+          <tr>
+            <td>8 小时</td>
+            <td>61</td>
+            <td>4800 ticks（240 秒）</td>
+            <td>14400 秒</td>
+            <td>由 1h 均值流入</td>
+          </tr>
+          <tr>
+            <td>24 小时</td>
+            <td>61</td>
+            <td>14400 ticks（720 秒）</td>
+            <td>43200 秒</td>
+            <td>由 8h 均值流入</td>
+          </tr>
+        </tbody>
+      </table>
+      <h3>流入计数链</h3>
+      <p>4 个时间窗口通过嵌套计数链触发：</p>
+      <ul>
+        <li><strong>5m → 1h：</strong>每 12 个 5m 样本触发 1 个 1h 样本</li>
+        <li><strong>1h → 8h：</strong>每 8 个 1h 样本触发 1 个 8h 样本</li>
+        <li><strong>8h → 24h：</strong>每 3 个 8h 样本触发 1 个 24h 样本</li>
+      </ul>
+      <p>计数链比例为 <strong>12 → 8 → 3</strong>（5m → 1h → 8h → 24h）。</p>
+    </article>
+
+    <!-- ========== 4. 简报区数据 ========== -->
+    <article id="brief">
+      <h1>4. 简报区数据</h1>
+      <p>简报区显示以下 3 项关键数据：</p>
+      <table class="param-table">
+        <thead>
+          <tr><th>数据项</th><th>计算方式</th><th>说明</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>当前存量</td>
+            <td>实时读取</td>
+            <td>AE 网络中该物品/流体的实时存储量</td>
+          </tr>
+          <tr>
+            <td>实时变化速率</td>
+            <td>实时计算</td>
+            <td>当前每分钟变化量（/min）</td>
+          </tr>
+          <tr>
+            <td>平均变化速率</td>
+            <td>首尾差值法</td>
+            <td>基于当前 61 点窗口的首末两点差值计算（/min）</td>
+          </tr>
+        </tbody>
+      </table>
+      <blockquote>
+        <p>
+          <strong>首尾差值法：</strong>平均变化速率 = (末点存量 - 首点存量) / 时间跨度，
+          基于 61 点 FIFO 窗口计算，能平滑短期波动反映整体趋势。
+        </p>
+      </blockquote>
+    </article>
+
+    <!-- ========== 5. 绑定方式 ========== -->
+    <article id="binding">
+      <h1>5. 绑定方式</h1>
+      <p>通过右键信息屏绑定 AE 网络中的物品或流体：</p>
+      <ul>
+        <li><strong>手持物品右键信息屏：</strong>绑定该物品为走势图监控对象</li>
+        <li><strong>手持流体容器右键信息屏：</strong>绑定该流体为走势图监控对象</li>
+        <li><strong>再次右键空手：</strong>清除当前绑定</li>
+      </ul>
+      <blockquote>
+        <p>
+          <strong>绑定提示消息：</strong>绑定成功后显示
+          <code>已绑定走势图物品/流体：%s</code>（%s 为物品/流体名称）。
+        </p>
+      </blockquote>
+    </article>
+
+    <!-- ========== 6. 配置项 ========== -->
+    <article id="config">
+      <h1>6. 配置项</h1>
+      <p>AE 走势图的所有配置项（含默认值与范围）：</p>
+      <table class="param-table">
+        <thead>
+          <tr><th>配置项</th><th>类型 / 默认值</th><th>范围</th><th>说明</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>aeTrackingWindow</td><td>int</td><td>0-3</td><td>AE 时长窗口（0=5m / 1=1h / 2=8h / 3=24h）</td></tr>
+          <tr><td>aeChartBorderThickness</td><td>int = 3</td><td>-</td><td>AE 图表边框宽度</td></tr>
+          <tr><td>aeChartBackgroundColor</td><td>String = ""</td><td>-</td><td>AE 图表背景色（空=不绘制背景填充）</td></tr>
+          <tr><td>aeTrendLineThickness</td><td>int = 3</td><td>-</td><td>AE 走势线宽度</td></tr>
+          <tr><td>aeTrendLineSmoothing</td><td>int = 2</td><td>0-12</td><td>AE 样条平滑度</td></tr>
+          <tr><td>aeAxisMin</td><td>String</td><td>-</td><td>AE Y 轴最小值（空=自动）</td></tr>
+          <tr><td>aeAxisMax</td><td>String</td><td>-</td><td>AE Y 轴最大值（空=自动）</td></tr>
+          <tr><td>aeLineColor</td><td>String = "1F6FFF"</td><td>-</td><td>AE 走势线颜色（默认蓝色）</td></tr>
+          <tr><td>showAEBrief</td><td>boolean = true</td><td>-</td><td>AE 简报开关</td></tr>
+          <tr><td>showAEChartAmount</td><td>boolean = true</td><td>-</td><td>AE 存量曲线开关</td></tr>
+          <tr><td>showAEChartRate</td><td>boolean = true</td><td>-</td><td>AE 变化率曲线开关</td></tr>
+        </tbody>
+      </table>
+    </article>
+
+    <!-- ========== 7. 操作指引 ========== -->
+    <article id="usage">
+      <h1>7. 操作指引</h1>
+      <ol>
+        <li><strong>步骤 1：</strong>合成网络信息屏并放置在世界中</li>
+        <li><strong>步骤 2：</strong>打开 GUI，点击"AE 走势图"标签页（标签页 2）</li>
+        <li><strong>步骤 3：</strong>手持 AE 网络中的物品/流体容器，右键信息屏绑定监控对象</li>
+        <li><strong>步骤 4：</strong>在 GUI 中配置 Y 轴范围、线宽、平滑度、颜色等参数</li>
+        <li><strong>步骤 5：</strong>查看双 Y 轴走势图与简报区数据，切换时间窗口观察不同跨度趋势</li>
+      </ol>
+    </article>
+
+    <!-- ========== 8. 颜色常量 ========== -->
+    <article id="colors">
+      <h1>8. 颜色常量</h1>
+      <p>AE 走势图使用的颜色常量：</p>
+      <table class="param-table">
+        <thead>
+          <tr><th>元素</th><th>颜色值</th><th>颜色</th><th>说明</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>存量线</td>
+            <td>0x1F6FFF</td>
+            <td>蓝色</td>
+            <td>左轴存量走势线</td>
+          </tr>
+          <tr>
+            <td>变化率线</td>
+            <td>0xFF7A18</td>
+            <td>橙色</td>
+            <td>右轴变化率走势线，与 EU/t 线颜色一致</td>
+          </tr>
+          <tr>
+            <td>坐标轴</td>
+            <td>0x4E5964</td>
+            <td>深灰</td>
+            <td>图表坐标轴线</td>
+          </tr>
+          <tr>
+            <td>刻度</td>
+            <td>0x6A7680</td>
+            <td>灰色</td>
+            <td>坐标轴刻度标签</td>
+          </tr>
+        </tbody>
+      </table>
+    </article>
+
+    <!-- ========== 页脚 ========== -->
+    <footer class="site-footer" role="contentinfo">
+      <p>版本 v1.5.13 ｜ GTNH 2.9.0 beta-2 ｜ 非官方模组</p>
+    </footer>
+  </main>
+
+  <!-- 返回顶部按钮 -->
+  <button class="back-to-top" type="button" aria-label="返回顶部">↑</button>
+
+  <!-- 公共脚本 -->
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

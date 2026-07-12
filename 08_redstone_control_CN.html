@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>红石控制系统 - GTSWN Wiki</title>
+  <meta name="description" content="GTSWN 红石控制系统：5 种红石模式、参数化阈值、3 种锚定模式、滞后状态机、重载缓冲" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+
+  <!-- ============== 顶部固定导航栏 ============== -->
+  <header class="site-header">
+    <nav class="nav-bar">
+      <a href="index.html" class="nav-home">← Wiki 首页 / Home</a>
+      <span class="nav-title">红石控制系统 / Redstone Control System</span>
+      <div class="lang-switch">
+        <a href="08_redstone_control_CN.html" class="lang-btn">CN</a>
+        <a href="08_redstone_control_EN.html" class="lang-btn">EN</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ============== 左侧侧边栏目录 ============== -->
+  <aside class="sidebar">
+    <nav class="toc">
+      <h3>目录 / Contents</h3>
+      <ul>
+        <li><a href="#modes">1. 红石模式概览</a></li>
+        <li><a href="#params">2. 参数说明</a></li>
+        <li><a href="#anchor">3. 锚定模式</a></li>
+        <li><a href="#output">4. 输出特性</a></li>
+        <li><a href="#hysteresis">5. 滞后状态机</a></li>
+        <li><a href="#reload-delay">6. 重载延迟</a></li>
+        <li><a href="#screenshot">7. 配图引用</a></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <!-- ============== 主内容区 ============== -->
+  <main class="main-content" role="main">
+
+    <!-- ========== 1. 红石模式概览 ========== -->
+    <article id="modes">
+      <h1>1. 红石模式概览</h1>
+      <p>
+        无线能量监视器（MTEWirelessEnergyMonitor）提供 <strong>5 种红石输出模式</strong>，
+        可在 GUI 中切换。模式编号、判定逻辑与参数依赖如下表所示：
+      </p>
+      <table class="param-table">
+        <thead>
+          <tr><th>模式编号</th><th>名称</th><th>判定逻辑</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>0</td>
+            <td>关闭（Off）</td>
+            <td>不输出红石信号</td>
+          </tr>
+          <tr>
+            <td>1</td>
+            <td>高电平（High）</td>
+            <td>电量 &gt; 参数1 时输出信号</td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td>低电平（Low）</td>
+            <td>电量 &lt; 参数1 时输出信号</td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td>正向滞后（High-Hysteresis）</td>
+            <td>&gt;参数1 输出，必须 &lt;参数2 才取消</td>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td>反向滞后（Low-Hysteresis）</td>
+            <td>&lt;参数2 输出，必须 &gt;参数1 才取消</td>
+          </tr>
+        </tbody>
+      </table>
+      <blockquote>
+        <p>
+          <strong>设计说明：</strong>模式 0 直接关闭红石输出；模式 1/2 为单阈值比较；
+          模式 3/4 引入双阈值滞后区间，避免在阈值附近反复跳变（红石抖动）。
+        </p>
+      </blockquote>
+    </article>
+
+    <!-- ========== 2. 参数说明 ========== -->
+    <article id="params">
+      <h1>2. 参数说明</h1>
+      <p>
+        红石模式 1～4 依赖 <strong>参数1</strong> 与 <strong>参数2</strong> 两个阈值。
+        参数支持负数，输入后通过 <code>Math.round</code> 四舍五入为整数参与判定。
+      </p>
+      <h3>输入框与调整按钮</h3>
+      <ul>
+        <li><strong>输入框：</strong>200×17 像素，使用 <code>ScientificTextFieldWidget</code>（科学记数法文本框）</li>
+        <li><strong>4 个调整按钮：</strong>
+          <ul>
+            <li><strong>－（减最高位）：</strong>步长 = 10<sup>floor(log10(abs(value)))</sup></li>
+            <li><strong>＋（加最高位）：</strong>步长同上</li>
+            <li><strong>×（×10）：</strong>当前值乘以 10</li>
+            <li><strong>÷（÷10）：</strong>当前值除以 10</li>
+          </ul>
+        </li>
+        <li><strong>容错：</strong>输入非法时抛出 <code>NumberFormatException</code>，由 GUI 捕获并忽略，不写入参数</li>
+      </ul>
+      <blockquote>
+        <p>
+          <strong>步长说明：</strong>"减/加最高位" 按钮的步长根据当前值的数量级动态计算，
+          例如值为 12345 时步长为 10<sup>4</sup>=10000，按下 － 后变为 2345。这种设计便于大数值的快速调整。
+        </p>
+      </blockquote>
+    </article>
+
+    <!-- ========== 3. 锚定模式 ========== -->
+    <article id="anchor">
+      <h1>3. 锚定模式</h1>
+      <p>
+        红石判定基于 <strong>锚定值</strong>（anchor value），共 3 种锚定模式可选：
+      </p>
+      <table class="param-table">
+        <thead>
+          <tr><th>锚定模式</th><th>数据类型</th><th>取值来源</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>0 = 电网电量</td>
+            <td>BigInteger</td>
+            <td>getWirelessEU()</td>
+          </tr>
+          <tr>
+            <td>1 = 平均 EU/t</td>
+            <td>double → long</td>
+            <td>Math.round(euPerTick)</td>
+          </tr>
+          <tr>
+            <td>2 = 实时 EU/t</td>
+            <td>double → long</td>
+            <td>Math.round(realtimeEuPerTick)</td>
+          </tr>
+        </tbody>
+      </table>
+      <ul>
+        <li>GUI 中提供 3 个锚定按钮，选中时显示 <code>=</code>，未选中显示 <code>&lt;</code></li>
+        <li><code>setAnchorMode</code> 会将传入值钳制到 <code>[0, 2]</code> 区间，防止越界</li>
+        <li>切换锚定模式后，红石判定立即基于新锚定值进行</li>
+      </ul>
+    </article>
+
+    <!-- ========== 4. 输出特性 ========== -->
+    <article id="output">
+      <h1>4. 输出特性</h1>
+      <table class="param-table">
+        <thead>
+          <tr><th>特性</th><th>说明</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>输出强度</td>
+            <td>输出时为 <strong>15</strong>，不输出时为 <strong>0</strong></td>
+          </tr>
+          <tr>
+            <td>红石检测间隔</td>
+            <td>2 ticks（0.1 秒），常量 <code>REDSTONE_CHECK_INTERVAL = 2L</code></td>
+          </tr>
+          <tr>
+            <td>状态变化通知</td>
+            <td>状态变化时通知 6 个面（6 sides）</td>
+          </tr>
+          <tr>
+            <td>时间戳独立</td>
+            <td>红石输出与 UI 更新使用独立的时间戳，互不阻塞</td>
+          </tr>
+        </tbody>
+      </table>
+      <blockquote>
+        <p>
+          <strong>独立时间戳说明：</strong>红石逻辑每 2 tick 检测一次，而 UI 刷新频率不同。
+          两者分离确保红石响应迅速（0.1 秒级），同时 UI 更新不会拖慢红石判定。
+        </p>
+      </blockquote>
+    </article>
+
+    <!-- ========== 5. 滞后状态机 ========== -->
+    <article id="hysteresis">
+      <h1>5. 滞后状态机</h1>
+      <p>
+        模式 3 与模式 4 引入双阈值滞后（Hysteresis）机制，避免锚定值在阈值附近抖动导致红石频繁切换。
+      </p>
+
+      <h3>模式 3（正向滞后）状态机</h3>
+      <ul>
+        <li><strong>初始：</strong>不输出</li>
+        <li><strong>进入输出：</strong>锚定值 &gt; 参数1 → 输出</li>
+        <li><strong>退出输出：</strong>输出后，锚定值 &lt; 参数2 → 取消输出</li>
+        <li><strong>滞后区间：</strong>当 参数1 &gt; 参数2 时形成滞后区间，区间内维持原状态</li>
+      </ul>
+
+      <h3>模式 4（反向滞后）状态机</h3>
+      <ul>
+        <li><strong>初始：</strong>不输出</li>
+        <li><strong>进入输出：</strong>锚定值 &lt; 参数2 → 输出</li>
+        <li><strong>退出输出：</strong>输出后，锚定值 &gt; 参数1 → 取消输出</li>
+      </ul>
+
+      <blockquote>
+        <p>
+          <strong>v1.2.1 修复：</strong><code>getGeneralRS</code>（用于 GUI 预览/查询）与
+          <code>updateRedstoneOutput</code>（用于实际红石输出更新）此前逻辑不一致，
+          已统一为同一套滞后判定逻辑，确保 GUI 预览与实际输出行为完全一致。
+        </p>
+      </blockquote>
+    </article>
+
+    <!-- ========== 6. 重载延迟 ========== -->
+    <article id="reload-delay">
+      <h1>6. 重载延迟</h1>
+      <p>
+        当电网发生 <strong>长时重载（&gt; 10 秒）</strong>触发冷启动时，红石输出会启用一段缓冲期，
+        避免数据集清空期间红石中断造成外部系统误判。
+      </p>
+      <ul>
+        <li><strong>缓冲时长：</strong>600 ticks（30 秒），<code>redstoneReloadDelay = 600</code></li>
+        <li><strong>递减机制：</strong>每 tick 递减 1，直至归零</li>
+        <li><strong>缓冲期间：</strong>维持 <code>mSidedRedstone[]</code> 缓存，红石输出不中断</li>
+        <li><strong>显示提示：</strong>缓冲期间显示"重载计算中，红石逻辑维持"</li>
+      </ul>
+      <blockquote>
+        <p>
+          <strong>设计目的：</strong>冷启动期间数据集不足，EU/t 无法准确计算，
+          若直接清空红石输出可能导致外接的红石报警系统误报。30 秒缓冲为数据集重新积累提供时间窗口。
+        </p>
+      </blockquote>
+    </article>
+
+    <!-- ========== 7. 配图引用 ========== -->
+    <article id="screenshot">
+      <h1>7. 配图引用</h1>
+      <p>无线能量监视器 GUI 界面（含红石模式与参数配置区域）：</p>
+      <img src="../../images/Wireless_Energy_Monitor_UI_CN.png" alt="无线能量监视器 GUI 界面" />
+    </article>
+
+    <!-- ========== 页脚 ========== -->
+    <footer class="site-footer" role="contentinfo">
+      <p>版本 v1.5.13 ｜ GTNH 2.9.0 beta-2 ｜ 非官方模组</p>
+    </footer>
+  </main>
+
+  <!-- 返回顶部按钮 -->
+  <button class="back-to-top" type="button" aria-label="返回顶部">↑</button>
+
+  <!-- 公共脚本 -->
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

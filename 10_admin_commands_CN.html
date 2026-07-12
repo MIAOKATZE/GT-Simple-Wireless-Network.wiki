@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>管理员命令 - GTSWN Wiki</title>
+  <meta name="description" content="GTSWN 管理员命令：/gtswn global_energy_trans 迁移 EU，/gtswn global_energy_join 加入共享电网" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+
+  <!-- ============== 顶部固定导航栏 ============== -->
+  <header class="site-header">
+    <nav class="nav-bar">
+      <a href="index.html" class="nav-home">← Wiki 首页 / Home</a>
+      <span class="nav-title">管理员命令 / Admin Commands</span>
+      <div class="lang-switch">
+        <a href="10_admin_commands_CN.html" class="lang-btn">CN</a>
+        <a href="10_admin_commands_EN.html" class="lang-btn">EN</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ============== 左侧侧边栏目录 ============== -->
+  <aside class="sidebar">
+    <nav class="toc">
+      <h3>目录 / Contents</h3>
+      <ul>
+        <li><a href="#overview">1. 命令概览</a></li>
+        <li><a href="#trans">2. global_energy_trans</a></li>
+        <li><a href="#join">3. global_energy_join</a></li>
+        <li><a href="#examples">4. 使用示例</a></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <!-- ============== 主内容区 ============== -->
+  <main class="main-content" role="main">
+
+    <!-- ========== 1. 命令概览 ========== -->
+    <article id="overview">
+      <h1>1. 命令概览</h1>
+      <p>GTSWN 提供一个管理员命令根节点 <code>/gtswn</code>，含 2 个子命令：</p>
+      <table class="param-table">
+        <thead>
+          <tr><th>项目</th><th>说明</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>命令名</td><td><code>/gtswn</code></td></tr>
+          <tr><td>权限要求</td><td>OP 等级 4</td></tr>
+          <tr><td>Tab 补全</td><td>第一参数可补全子命令名</td></tr>
+          <tr><td>子命令数量</td><td>2 个（global_energy_trans、global_energy_join）</td></tr>
+        </tbody>
+      </table>
+    </article>
+
+    <!-- ========== 2. global_energy_trans ========== -->
+    <article id="trans">
+      <h1>2. global_energy_trans</h1>
+      <h3>用法</h3>
+      <pre><code>/gtswn global_energy_trans &lt;fromUUID&gt; &lt;toUUID&gt;</code></pre>
+
+      <h3>功能</h3>
+      <p>一次性将 <code>fromUUID</code> 网络的所有 EU 迁移到 <code>toUUID</code> 网络。</p>
+
+      <h3>使用场景</h3>
+      <p>玩家换账户（正版转第三方等）导致 UUID 变化后迁移 EU。</p>
+
+      <h3>参数</h3>
+      <table class="param-table">
+        <thead>
+          <tr><th>参数</th><th>说明</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>fromUUID</td><td>源玩家 UUID</td></tr>
+          <tr><td>toUUID</td><td>目标玩家 UUID</td></tr>
+        </tbody>
+      </table>
+
+      <h3>执行逻辑（v1.2.1 修复版）</h3>
+      <ol>
+        <li>读取源网络 EU 余额</li>
+        <li>先扣除源网络 EU（<code>setUserEU(fromUUID, sourceEU.subtract(eu))</code>）</li>
+        <li>再增加目标网络 EU（<code>setUserEU(toUUID, targetEU.add(eu))</code>）</li>
+        <li>若读取后源 EU 被其他操作改变导致不足，转全部当前余额</li>
+      </ol>
+
+      <h3>成功消息（绿色 + 青色）</h3>
+      <pre><code>§a迁移成功: &lt;eu&gt; EU
+§a从: &lt;fromUUID&gt;
+§a到: &lt;toUUID&gt;
+§b目标网络当前总量: &lt;toUUID 当前 EU&gt; EU</code></pre>
+
+      <h3>失败消息</h3>
+      <table class="param-table">
+        <thead>
+          <tr><th>场景</th><th>消息</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>UUID 格式错误</td><td><code>§cUUID 格式错误,请检查参数</code></td></tr>
+          <tr><td>源 = 目标</td><td><code>§e源 UUID 与目标 UUID 相同,无需迁移</code></td></tr>
+          <tr><td>源无 EU</td><td><code>§e源网络无 EU 可迁移</code></td></tr>
+        </tbody>
+      </table>
+
+      <blockquote>
+        <p>
+          <strong>安全说明：</strong>先扣除源再增加目标，避免非原子性导致 EU 凭空增加。
+          若扣除与增加之间源 EU 被其他操作改变，则按当前余额全部转出，确保不超发。
+        </p>
+      </blockquote>
+    </article>
+
+    <!-- ========== 3. global_energy_join ========== -->
+    <article id="join">
+      <h1>3. global_energy_join</h1>
+      <h3>用法</h3>
+      <pre><code>/gtswn global_energy_join &lt;memberUUID&gt; &lt;leaderUUID&gt;</code></pre>
+
+      <h3>功能</h3>
+      <p>通过 GT5U 团队系统（<code>SpaceProjectManager</code>）将成员网络永久加入队长网络。</p>
+
+      <h3>使用场景</h3>
+      <p>多人共享电网，成员的无线 EU 操作自动解析到队长网络。</p>
+
+      <h3>参数</h3>
+      <table class="param-table">
+        <thead>
+          <tr><th>参数</th><th>说明</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>memberUUID</td><td>成员玩家 UUID</td></tr>
+          <tr><td>leaderUUID</td><td>队长玩家 UUID</td></tr>
+        </tbody>
+      </table>
+
+      <h3>执行逻辑</h3>
+      <ol>
+        <li>UUID 解析与校验</li>
+        <li>同一 UUID 检测（无需加入）</li>
+        <li>调用 <code>SpaceProjectManager.getLeader(leaderUUID)</code> 确保队长已注册</li>
+        <li>循环检测：若 <code>memberUUID</code> 是 <code>leaderUUID</code> 的队长，拒绝（避免循环）</li>
+        <li>级联提示：若 <code>leaderUUID</code> 自己也在别人的队里，提示实际加入的网络</li>
+        <li>执行加入：<code>SpaceProjectManager.putInTeam(memberUUID, leaderUUID)</code></li>
+      </ol>
+
+      <h3>成功消息</h3>
+      <pre><code>gtswn.command.join.success：§a加入成功: %s 已加入 %s 的无线网络
+gtswn.command.join.network_eu：§b目标网络当前总量: %s EU</code></pre>
+
+      <h3>失败 / 警告消息</h3>
+      <table class="param-table">
+        <thead>
+          <tr><th>场景</th><th>消息</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>同一 UUID</td><td><code>§e成员UUID与队长UUID相同，无需加入</code></td></tr>
+          <tr><td>循环检测</td><td><code>§c循环检测: %s 是 %s 的队长，无法加入</code></td></tr>
+          <tr><td>级联提示</td><td><code>§e注意: %s 的队长为 %s，%s 将加入 %s 的网络</code></td></tr>
+        </tbody>
+      </table>
+    </article>
+
+    <!-- ========== 4. 使用示例 ========== -->
+    <article id="examples">
+      <h1>4. 使用示例</h1>
+
+      <h3>示例 1：换账户迁移 EU</h3>
+      <p><strong>场景：</strong>玩家 A 从正版账户迁移到第三方账户，UUID 从 AAAA 变为 BBBB。</p>
+      <pre><code>/gtswn global_energy_trans AAAA BBBB</code></pre>
+      <p><strong>结果：</strong>AAAA 网络的 EU 全部迁移到 BBBB 网络。</p>
+
+      <h3>示例 2：多人共享电网</h3>
+      <p><strong>场景：</strong>玩家 B 想加入玩家 C 的无线电网。</p>
+      <pre><code>/gtswn global_energy_join B-UUID C-UUID</code></pre>
+      <p><strong>结果：</strong>B 的无线 EU 操作自动解析到 C 的网络。</p>
+
+      <h3>示例 3：级联加入</h3>
+      <p><strong>场景：</strong>玩家 D 加入玩家 E，但 E 已加入 F。</p>
+      <pre><code>/gtswn global_energy_join D-UUID E-UUID</code></pre>
+      <p><strong>结果：</strong>D 实际加入 F 的网络（级联提示显示）。</p>
+    </article>
+
+    <!-- ========== 页脚 ========== -->
+    <footer class="site-footer" role="contentinfo">
+      <p>版本 v1.5.13 ｜ GTNH 2.9.0 beta-2 ｜ 非官方模组</p>
+    </footer>
+  </main>
+
+  <!-- 返回顶部按钮 -->
+  <button class="back-to-top" type="button" aria-label="返回顶部">↑</button>
+
+  <!-- 公共脚本 -->
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

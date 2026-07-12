@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project Overview - GTSWN Wiki</title>
+  <meta name="description" content="GT-Simple-Wireless-Network Project Overview: mod intro, core features, dependencies, version info, module navigation, quick start" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+
+  <!-- ============== Top fixed navigation bar ============== -->
+  <header class="site-header">
+    <nav class="nav-bar">
+      <a href="index.html" class="nav-home">← Wiki 首页 / Home</a>
+      <span class="nav-title">Project Overview / 项目总览</span>
+      <div class="lang-switch">
+        <a href="00_overview_CN.html" class="lang-btn">CN</a>
+        <a href="00_overview_EN.html" class="lang-btn">EN</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ============== Left sidebar TOC ============== -->
+  <aside class="sidebar">
+    <nav class="toc">
+      <h3>Contents / 目录</h3>
+      <ul>
+        <li><a href="#intro">1. Mod Introduction</a></li>
+        <li><a href="#features">2. Core Features</a></li>
+        <li><a href="#dependencies">3. Dependencies</a></li>
+        <li><a href="#version">4. Version Info</a></li>
+        <li><a href="#modules">5. Module Navigation</a></li>
+        <li><a href="#quickstart">6. Quick Start</a></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <!-- ============== Main content ============== -->
+  <main class="main-content" role="main">
+
+    <!-- ========== 1. Mod Introduction ========== -->
+    <article id="intro">
+      <h1>1. Mod Introduction</h1>
+      <p>
+        <strong>GT-Simple-Wireless-Network (GTSWN)</strong> is a GregTech New Horizons (GTNH) mod
+        that adds <strong>wireless energy monitoring, transfer, and redstone control</strong> to the
+        GTNH wireless EU network.
+      </p>
+      <p>
+        The mod provides portable / block-based monitors, a wireless network link terminal, and link
+        terminal covers (Energy / Power) — all craftable at <strong>LV tier</strong> — enabling
+        intelligent grid analysis, redstone logic output, and seamless wireless energy transfer for
+        any machine.
+      </p>
+      <ul>
+        <li>Portable / block-based monitors display wireless grid status in real time</li>
+        <li>Wireless Energy Tap connects any machine to the wireless grid</li>
+        <li>Wireless Energy / Dynamo Covers are auto-applied by the Tap</li>
+        <li>Network Info Panel supports 4 time-window trend charts (5m / 1h / 8h / 24h)</li>
+        <li>AE2 network integration: AE Chart and AE Realtime Monitor</li>
+      </ul>
+      <blockquote>
+        <p>
+          <strong>Unofficial Mod Notice:</strong> This is an unofficial mod. Please avoid discussing
+          it in official GTNH forums.
+        </p>
+      </blockquote>
+    </article>
+
+    <!-- ========== 2. Core Features ========== -->
+    <article id="features">
+      <h1>2. Core Features</h1>
+      <p>GTSWN provides three core feature sets around the wireless EU network:</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Category</th>
+            <th>Description</th>
+            <th>Modules</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Monitoring</strong></td>
+            <td>
+              Real-time display of wireless grid energy, EU/t change rate, and GT power tier.
+              Supports a portable HUD (auto-displayed when in inventory), a block monitor (with GUI
+              and redstone output), and a Network Info Panel (multi-block trend chart, 4 time
+              windows). Sampling interval 100 ticks (5 s), 300-second rolling window.
+            </td>
+            <td>01 / 02 / 03</td>
+          </tr>
+          <tr>
+            <td><strong>Transfer</strong></td>
+            <td>
+              The Wireless Energy Tap connects any machine to the wireless grid and automatically
+              applies Energy / Power covers with NBT parameters. Energy mode = virtual power source
+              (with capacity buffer), Power mode = virtual cable (reads machine output). Default
+              downlink loss 15%, uplink 0%.
+            </td>
+            <td>06 / 07</td>
+          </tr>
+          <tr>
+            <td><strong>Redstone Control</strong></td>
+            <td>
+              The Wireless Energy Monitor has a 5-mode redstone output (Off / High / Low /
+              High-Hysteresis / Low-Hysteresis), with 3 anchor modes (grid energy / average EU/t /
+              realtime EU/t) and parametric thresholds. Output strength 15 or 0. Redstone check
+              interval 2 ticks (0.1 s) for fast response.
+            </td>
+            <td>08</td>
+          </tr>
+        </tbody>
+      </table>
+    </article>
+
+    <!-- ========== 3. Dependencies ========== -->
+    <article id="dependencies">
+      <h1>3. Dependencies</h1>
+      <p>Required dependencies (runtime / compile-time) are listed below:</p>
+      <table class="param-table">
+        <thead>
+          <tr>
+            <th>Dependency</th>
+            <th>Version</th>
+            <th>Type</th>
+            <th>Usage</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>GT5-Unofficial</td>
+            <td>5.09.54.20</td>
+            <td>Required (runtime + compile)</td>
+            <td>Wireless grid API, MTE base, cover system, crafting recipes</td>
+          </tr>
+          <tr>
+            <td>Applied Energistics 2 Unofficial</td>
+            <td>rv3-beta-1000-GTNH</td>
+            <td>Required (runtime + compile)</td>
+            <td>AE network access, AE chart, AE realtime monitor</td>
+          </tr>
+          <tr>
+            <td>GTNHLib</td>
+            <td>0.11.23</td>
+            <td>Required (runtime + compile)</td>
+            <td>GTNH common utility library</td>
+          </tr>
+          <tr>
+            <td>StructureLib</td>
+            <td>1.4.42</td>
+            <td>Required (runtime + compile)</td>
+            <td>Multiblock machine structure definition &amp; build</td>
+          </tr>
+          <tr>
+            <td>ModularUI</td>
+            <td>1.3.4</td>
+            <td>Required (runtime + compile)</td>
+            <td>GUI construction (monitor, info panel config)</td>
+          </tr>
+          <tr>
+            <td>ModularUI2</td>
+            <td>2.3.79</td>
+            <td>Required (runtime + compile)</td>
+            <td>Next-gen GUI framework (Flow layout, SyncValue)</td>
+          </tr>
+          <tr>
+            <td>Baubles-Expanded</td>
+            <td>2.2.6-GTNH</td>
+            <td>Optional (compile-only)</td>
+            <td>Portable monitor accessory slot support (safe fallback if absent)</td>
+          </tr>
+        </tbody>
+      </table>
+      <blockquote>
+        <p>
+          <strong>Note:</strong> Baubles-Expanded is optional. If the player does not install
+          Baubles, the portable monitor still works in the main inventory slots — only the
+          accessory slot placement is unavailable.
+        </p>
+      </blockquote>
+    </article>
+
+    <!-- ========== 4. Version Info ========== -->
+    <article id="version">
+      <h1>4. Version Info</h1>
+      <p>
+        Current mod version: <strong>v1.5.13</strong>
+      </p>
+      <p>GTNH compatibility matrix:</p>
+      <table>
+        <thead>
+          <tr>
+            <th>GTNH Version</th>
+            <th>GTSWN Version</th>
+            <th>Maintenance</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>2.9.0 beta-2</td>
+            <td>1.0.0+</td>
+            <td>✔️ Maintained</td>
+          </tr>
+          <tr>
+            <td>2.9.0 beta-1</td>
+            <td>1.0.0+</td>
+            <td>✔️ Maintained</td>
+          </tr>
+          <tr>
+            <td>2.8.4</td>
+            <td>0.2.0</td>
+            <td>❌️ Not maintained</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        Tech stack: Java 17 → 8 (downgraded via jvmDowngrader) / Minecraft 1.7.10 /
+        Forge 10.13.4.1614.
+      </p>
+    </article>
+
+    <!-- ========== 5. Module Navigation ========== -->
+    <article id="modules">
+      <h1>5. Module Navigation</h1>
+      <p>The wiki contains 14 module documents. Click a card to open the corresponding detail page:</p>
+      <div class="card-grid">
+        <a class="card" href="00_overview_EN.html">
+          <div class="card-no">00</div>
+          <div class="card-title">Project Overview</div>
+          <div class="card-desc">Mod positioning, dependencies, quick start (this page)</div>
+        </a>
+        <a class="card" href="01_wireless_energy_monitor_EN.html">
+          <div class="card-no">01</div>
+          <div class="card-title">Wireless Energy Monitor</div>
+          <div class="card-desc">LV single-block machine, real-time grid monitoring, 5 redstone modes</div>
+        </a>
+        <a class="card" href="02_portable_monitor_EN.html">
+          <div class="card-no">02</div>
+          <div class="card-title">Portable Monitor</div>
+          <div class="card-desc">Handheld device with auto HUD</div>
+        </a>
+        <a class="card" href="03_network_info_panel_EN.html">
+          <div class="card-no">03</div>
+          <div class="card-title">Network Info Panel</div>
+          <div class="card-desc">Multi-block display, 4-window trend charts</div>
+        </a>
+        <a class="card" href="04_ae_chart_EN.html">
+          <div class="card-no">04</div>
+          <div class="card-title">AE Chart</div>
+          <div class="card-desc">Bind AE items/fluids, dual Y-axis chart</div>
+        </a>
+        <a class="card" href="05_ae_realtime_monitor_EN.html">
+          <div class="card-no">05</div>
+          <div class="card-title">AE Realtime Monitor</div>
+          <div class="card-desc">Multi-item AE monitor, 300s average</div>
+        </a>
+        <a class="card" href="06_wireless_energy_tap_EN.html">
+          <div class="card-no">06</div>
+          <div class="card-title">Wireless Energy Tap</div>
+          <div class="card-desc">Portable item, connect machines to grid</div>
+        </a>
+        <a class="card" href="07_covers_EN.html">
+          <div class="card-no">07</div>
+          <div class="card-title">Link Terminal Covers</div>
+          <div class="card-desc">Void covers, Energy/Power modes</div>
+        </a>
+        <a class="card" href="08_redstone_control_EN.html">
+          <div class="card-no">08</div>
+          <div class="card-title">Redstone Control</div>
+          <div class="card-desc">5-mode redstone, parametric thresholds</div>
+        </a>
+        <a class="card" href="09_grid_status_mechanism_EN.html">
+          <div class="card-no">09</div>
+          <div class="card-title">Grid Status Mechanism</div>
+          <div class="card-desc">Sampling, window, silent, reload mechanism</div>
+        </a>
+        <a class="card" href="10_admin_commands_EN.html">
+          <div class="card-no">10</div>
+          <div class="card-title">Admin Commands</div>
+          <div class="card-desc">/gtswn EU transfer and join commands</div>
+        </a>
+        <a class="card" href="11_config_EN.html">
+          <div class="card-no">11</div>
+          <div class="card-title">Configuration</div>
+          <div class="card-desc">3 config files detailed</div>
+        </a>
+        <a class="card" href="12_recipes_EN.html">
+          <div class="card-no">12</div>
+          <div class="card-title">Recipes</div>
+          <div class="card-desc">5 crafting recipes</div>
+        </a>
+        <a class="card" href="13_architecture_EN.html">
+          <div class="card-no">13</div>
+          <div class="card-title">Architecture</div>
+          <div class="card-desc">Packets, data structures (agent preview)</div>
+        </a>
+      </div>
+    </article>
+
+    <!-- ========== 6. Quick Start ========== -->
+    <article id="quickstart">
+      <h1>6. Quick Start</h1>
+      <p>The following 6 steps let a player build a complete wireless grid monitoring system from scratch.</p>
+
+      <h3>Step 1: Craft the Wireless Energy Monitor</h3>
+      <p>
+        Craft the <strong>Wireless Energy Monitor</strong> in a crafting table using this 3×3 matrix:
+      </p>
+      <table>
+        <thead>
+          <tr><th>Slot</th><th>Col 1</th><th>Col 2</th><th>Col 3</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Row 1</td><td>LV Receiver</td><td>Steel Plate</td><td>LV Receiver</td></tr>
+          <tr><td>Row 2</td><td>LV Receiver</td><td>LV Machine Hull</td><td>LV Receiver</td></tr>
+          <tr><td>Row 3</td><td>Steel Screw</td><td>Steel Plate</td><td>Steel Screw</td></tr>
+        </tbody>
+      </table>
+      <p>Materials: LV Receiver ×4 + Steel Plate ×2 + LV Machine Hull ×1 + Steel Screw ×2</p>
+
+      <h3>Step 2: Place the monitor and bind owner</h3>
+      <p>
+        Place the crafted Wireless Energy Monitor in the world and <strong>right-click</strong> to
+        open its GUI. The monitor automatically binds to the placer's UUID and starts sampling the
+        wireless grid energy at 5-second intervals.
+      </p>
+      <p>
+        In the GUI you can switch display modes (Normal / Scientific / Metric), switch anchor modes
+        (Grid Energy / Average EU/t / Realtime EU/t), and configure redstone output modes and
+        threshold parameters.
+      </p>
+
+      <h3>Step 3: Craft the Wireless Energy Tap</h3>
+      <p>
+        Craft the <strong>Wireless Energy Tap</strong> in a crafting table using this 3×3 matrix:
+      </p>
+      <table>
+        <thead>
+          <tr><th>Slot</th><th>Col 1</th><th>Col 2</th><th>Col 3</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Row 1</td><td>LV Emitter</td><td>Steel Plate</td><td>LV Emitter</td></tr>
+          <tr><td>Row 2</td><td>LV Emitter</td><td>Screen Cover</td><td>LV Emitter</td></tr>
+          <tr><td>Row 3</td><td>Steel Screw</td><td>Steel Plate</td><td>Steel Screw</td></tr>
+        </tbody>
+      </table>
+      <p>Materials: LV Emitter ×4 + Steel Plate ×2 + Screen Cover ×1 + Steel Screw ×2</p>
+
+      <h3>Step 4: Use the Tap to attach covers</h3>
+      <p>
+        Hold the Wireless Energy Tap: <strong>Shift + right-click</strong> to switch between Energy
+        and Power modes (dynamic texture reflects the current mode); <strong>right-click</strong> a
+        GT machine to automatically attach the corresponding Energy or Power cover with NBT
+        parameters for capacity, voltage, and amperage.
+      </p>
+      <ul>
+        <li>Energy mode (yellow highlight): draws EU from the wireless grid and injects it into the machine (virtual power source)</li>
+        <li>Power mode (purple highlight): reads machine output and uploads to the wireless grid (virtual cable)</li>
+      </ul>
+
+      <h3>Step 5 (Optional): Craft the Portable Monitor</h3>
+      <p>
+        Craft the <strong>Portable Wireless Network Monitor</strong> in a crafting table using this 3×3 matrix:
+      </p>
+      <table>
+        <thead>
+          <tr><th>Slot</th><th>Col 1</th><th>Col 2</th><th>Col 3</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Row 1</td><td>LV Receiver</td><td>Steel Plate</td><td>LV Receiver</td></tr>
+          <tr><td>Row 2</td><td>LV Receiver</td><td>Screen Cover</td><td>LV Receiver</td></tr>
+          <tr><td>Row 3</td><td>Steel Screw</td><td>Steel Plate</td><td>Steel Screw</td></tr>
+        </tbody>
+      </table>
+      <p>Materials: LV Receiver ×4 + Steel Plate ×2 + Screen Cover ×1 + Steel Screw ×2</p>
+      <p>
+        Place the portable monitor in your inventory (or a Baubles accessory slot) and
+        <strong>right-click</strong> to bind the owner. Right-click again to cycle HUD modes
+        (Off → Normal → Scientific). The HUD automatically shows realtime EU/t, average EU/t, and
+        grid energy.
+      </p>
+
+      <h3>Step 6 (Optional): Craft the Network Info Panel to view trend charts</h3>
+      <p>
+        Craft the <strong>Network Info Panel</strong> in a crafting table using a cross structure
+        (center = Wireless Energy Monitor):
+      </p>
+      <table>
+        <thead>
+          <tr><th>Slot</th><th>Col 1</th><th>Col 2</th><th>Col 3</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Row 1</td><td>LV Sensor</td><td>Glass</td><td>LV Sensor</td></tr>
+          <tr><td>Row 2</td><td>Glass</td><td>Wireless Energy Monitor</td><td>Glass</td></tr>
+          <tr><td>Row 3</td><td>LV Sensor</td><td>Glass</td><td>LV Sensor</td></tr>
+        </tbody>
+      </table>
+      <p>Materials: LV Sensor ×4 + Glass ×4 + Wireless Energy Monitor ×1 (glass accepts plain and stained glass)</p>
+      <p>
+        Place the panel and right-click to open the GUI. You can switch between 4 time windows
+        (5m / 1h / 8h / 24h) and configure spline smoothing, display mode, etc. Extender panels
+        can be added to enlarge the display area; multiple panels share data per player UUID.
+      </p>
+    </article>
+
+    <!-- ========== Footer ========== -->
+    <footer class="site-footer" role="contentinfo">
+      <p>Version v1.5.13 ｜ GTNH 2.9.0 beta-2 ｜ Unofficial Mod</p>
+    </footer>
+  </main>
+
+  <!-- Back to top button -->
+  <button class="back-to-top" type="button" aria-label="Back to top">↑</button>
+
+  <!-- Common script -->
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

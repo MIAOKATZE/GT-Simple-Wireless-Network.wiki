@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Configuration Files - GTSWN Wiki</title>
+  <meta name="description" content="GTSWN Configuration Files: gtswn.cfg, gtswn_network.cfg, gtswn_ae.cfg detailed reference" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+
+  <!-- ============== Top fixed navigation bar ============== -->
+  <header class="site-header">
+    <nav class="nav-bar">
+      <a href="index.html" class="nav-home">← Wiki 首页 / Home</a>
+      <span class="nav-title">Configuration Files / 配置文件</span>
+      <div class="lang-switch">
+        <a href="11_config_CN.html" class="lang-btn">CN</a>
+        <a href="11_config_EN.html" class="lang-btn">EN</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ============== Left sidebar TOC ============== -->
+  <aside class="sidebar">
+    <nav class="toc">
+      <h3>Contents / 目录</h3>
+      <ul>
+        <li><a href="#overview">1. Configuration File List</a></li>
+        <li><a href="#cfg-basic">2. gtswn.cfg</a></li>
+        <li><a href="#cfg-network">3. gtswn_network.cfg</a></li>
+        <li><a href="#cfg-ae">4. gtswn_ae.cfg</a></li>
+        <li><a href="#examples">5. Configuration Examples</a></li>
+        <li><a href="#hot-reload">6. Hot-Reload Notes</a></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <!-- ============== Main content ============== -->
+  <main class="main-content" role="main">
+
+    <!-- ========== 1. Configuration File List ========== -->
+    <article id="overview">
+      <h1>1. Configuration File List</h1>
+      <p>
+        GTSWN has <strong>3 configuration files</strong> in the <code>config/gtswn/</code> directory:
+      </p>
+      <table class="param-table">
+        <thead>
+          <tr><th>File</th><th>Purpose</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>gtswn.cfg</td><td>Basic configuration (MTE ID offset)</td></tr>
+          <tr><td>gtswn_network.cfg</td><td>Network configuration (loss + HUD)</td></tr>
+          <tr><td>gtswn_ae.cfg</td><td>AE2 configuration (sampling, monitored items, chart)</td></tr>
+        </tbody>
+      </table>
+    </article>
+
+    <!-- ========== 2. gtswn.cfg ========== -->
+    <article id="cfg-basic">
+      <h1>2. gtswn.cfg</h1>
+      <p><strong>Category:</strong> none (top-level)</p>
+      <table class="param-table">
+        <thead>
+          <tr><th>Key</th><th>Type / Default</th><th>Range</th><th>Description</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>metaIdOffset</td>
+            <td>int = 0</td>
+            <td>[-5000, 5000]</td>
+            <td>MTE ID offset</td>
+          </tr>
+        </tbody>
+      </table>
+      <blockquote>
+        <p>
+          <strong>Note:</strong> The MTE ID base is 14600 (<code>MetaTileEntityID.BASE</code>); the offset is used
+          to avoid conflicts with other mods' IDs. When an ID conflict occurs with another mod, adjust this offset.
+        </p>
+      </blockquote>
+    </article>
+
+    <!-- ========== 3. gtswn_network.cfg ========== -->
+    <article id="cfg-network">
+      <h1>3. gtswn_network.cfg</h1>
+
+      <h3>Category 1: general</h3>
+      <table class="param-table">
+        <thead>
+          <tr><th>Key</th><th>Type / Default</th><th>Range</th><th>Description</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>DownlinkLossEU</td>
+            <td>float = 0.15</td>
+            <td>[0.0, 10.0]</td>
+            <td>Downlink loss (Grid → Machine), default 15%</td>
+          </tr>
+          <tr>
+            <td>UplinkLossEU</td>
+            <td>float = 0.0</td>
+            <td>[0.0, 1.0]</td>
+            <td>Uplink loss (Machine → Grid), default 0%</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>Category 2: hud</h3>
+      <table class="param-table">
+        <thead>
+          <tr><th>Key</th><th>Type / Default</th><th>Range</th><th>Description</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>HudXOffset</td>
+            <td>int = 0</td>
+            <td>[-500, 500]</td>
+            <td>HUD X offset</td>
+          </tr>
+          <tr>
+            <td>HudYOffset</td>
+            <td>int = 0</td>
+            <td>[-500, 500]</td>
+            <td>HUD Y offset</td>
+          </tr>
+          <tr>
+            <td>HudScale</td>
+            <td>float = 1.0</td>
+            <td>[0.2, 5.0]</td>
+            <td>HUD scale</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>Notes</h3>
+      <ul>
+        <li><strong>Downlink loss:</strong> the extra proportion deducted when a cover draws power from the grid (grid deducts more)</li>
+        <li><strong>Uplink loss:</strong> the proportion deducted when a cover sends power to the grid (grid receives less)</li>
+        <li><strong>Asymmetric loss design:</strong> downlink has loss, uplink defaults to no loss</li>
+        <li><strong>HUD offset:</strong> positive X = right, positive Y = up (screen coordinate inverted)</li>
+        <li><strong>HUD position formula:</strong>
+          <ul>
+            <li><code>X = screenWidth / 2 + 91 + hudXOffset</code></li>
+            <li><code>Y = screenHeight - 54 - hudYOffset</code></li>
+          </ul>
+        </li>
+      </ul>
+    </article>
+
+    <!-- ========== 4. gtswn_ae.cfg ========== -->
+    <article id="cfg-ae">
+      <h1>4. gtswn_ae.cfg</h1>
+      <p><strong>Category:</strong> ae2</p>
+      <table class="param-table">
+        <thead>
+          <tr><th>Key</th><th>Type / Default</th><th>Range</th><th>Description</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>aeSampleInterval</td>
+            <td>int = 100</td>
+            <td>[1, 6000]</td>
+            <td>AE sampling interval (ticks)</td>
+          </tr>
+          <tr>
+            <td>aeMaxMonitoredItems</td>
+            <td>int = 64</td>
+            <td>[1, 256]</td>
+            <td>Max AE realtime monitored items</td>
+          </tr>
+          <tr>
+            <td>aeMaxSamplePoints</td>
+            <td>int = 61</td>
+            <td>[10, 120]</td>
+            <td>Max AE chart sample points</td>
+          </tr>
+          <tr>
+            <td>aeChartEnabled</td>
+            <td>boolean = true</td>
+            <td>—</td>
+            <td>AE chart feature toggle</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>Notes</h3>
+      <ul>
+        <li><strong>aeSampleInterval:</strong> AE data sampling interval, default 100t (5 s), synchronized with EU sampling</li>
+        <li><strong>aeMaxMonitoredItems:</strong> maximum number of items in the AE realtime monitor list; cannot add beyond this</li>
+        <li><strong>aeMaxSamplePoints:</strong> maximum points per time window for the AE chart, limited by the internal FIFO capacity of 61</li>
+        <li><strong>aeChartEnabled:</strong> when disabled, the Network Info Panel does not show the AE tab</li>
+      </ul>
+    </article>
+
+    <!-- ========== 5. Configuration Examples ========== -->
+    <article id="examples">
+      <h1>5. Configuration Examples</h1>
+
+      <h3>gtswn.cfg</h3>
+      <pre><code># GTSWN basic configuration
+# MTE ID base is 14600 (MetaTileEntityID.BASE); offset avoids conflicts with other mods
+# Range: [-5000, 5000]
+I:metaIdOffset=0</code></pre>
+
+      <h3>gtswn_network.cfg</h3>
+      <pre><code># GTSWN network configuration
+
+general {
+    # Downlink loss (Grid -> Machine); grid deducts extra
+    # Range: [0.0, 10.0]
+    F:DownlinkLossEU=0.15
+
+    # Uplink loss (Machine -> Grid); grid receives less
+    # Range: [0.0, 1.0]
+    F:UplinkLossEU=0.0
+}
+
+hud {
+    # HUD X offset (positive = right)
+    # Range: [-500, 500]
+    I:HudXOffset=0
+
+    # HUD Y offset (positive = up, screen coordinate inverted)
+    # Range: [-500, 500]
+    I:HudYOffset=0
+
+    # HUD scale
+    # Range: [0.2, 5.0]
+    F:HudScale=1.0
+}</code></pre>
+
+      <h3>gtswn_ae.cfg</h3>
+      <pre><code># GTSWN AE2 configuration
+
+ae2 {
+    # AE sampling interval (ticks), default 100t (5 s), synchronized with EU sampling
+    # Range: [1, 6000]
+    I:aeSampleInterval=100
+
+    # Maximum number of AE realtime monitored items
+    # Range: [1, 256]
+    I:aeMaxMonitoredItems=64
+
+    # Maximum AE chart sample points per time window (limited by internal FIFO capacity of 61)
+    # Range: [10, 120]
+    I:aeMaxSamplePoints=61
+
+    # AE chart feature toggle (when disabled, the Network Info Panel does not show the AE tab)
+    B:aeChartEnabled=true
+}</code></pre>
+    </article>
+
+    <!-- ========== 6. Hot-Reload Notes ========== -->
+    <article id="hot-reload">
+      <h1>6. Hot-Reload Notes</h1>
+      <ul>
+        <li><strong>Config hot-reload is not listened to currently</strong></li>
+        <li><strong>Read timing:</strong> configuration is read once during the <code>preInit</code> phase</li>
+        <li><strong>Loss coefficients (DownlinkLossEU / UplinkLossEU):</strong> read in real time at runtime (on each cover operation)</li>
+        <li><strong>HUD parameters (offset / scale):</strong> read in real time during HUD rendering</li>
+        <li><strong>Effective method:</strong> after modifying the config, a game restart is required (except for loss and HUD parameters)</li>
+      </ul>
+      <blockquote>
+        <p>
+          <strong>Note:</strong> The loss coefficients and HUD parameters are read directly from the config file on
+          each use, so changes take effect without a restart; whereas parameters like the MTE ID offset and AE
+          sampling interval are initialized at startup and require a game restart to take effect.
+        </p>
+      </blockquote>
+    </article>
+
+    <!-- ========== Footer ========== -->
+    <footer class="site-footer" role="contentinfo">
+      <p>Version v1.5.13 ｜ GTNH 2.9.0 beta-2 ｜ Unofficial Mod</p>
+    </footer>
+  </main>
+
+  <!-- Back to top button -->
+  <button class="back-to-top" type="button" aria-label="Back to top">↑</button>
+
+  <!-- Common script -->
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

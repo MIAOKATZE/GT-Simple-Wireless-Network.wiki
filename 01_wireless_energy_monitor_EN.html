@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wireless Energy Monitor - GTSWN Wiki</title>
+  <meta name="description" content="GTSWN Wireless Energy Monitor: LV single-block machine, 5 redstone modes, 3 anchor modes, NC2 integration, reload mechanism, NBT persistence" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+
+  <!-- ============== Top fixed navigation bar ============== -->
+  <header class="site-header">
+    <nav class="nav-bar">
+      <a href="index.html" class="nav-home">← Wiki 首页 / Home</a>
+      <span class="nav-title">Wireless Energy Monitor / 无线能量监视器</span>
+      <div class="lang-switch">
+        <a href="01_wireless_energy_monitor_CN.html" class="lang-btn">CN</a>
+        <a href="01_wireless_energy_monitor_EN.html" class="lang-btn">EN</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ============== Left sidebar TOC ============== -->
+  <aside class="sidebar">
+    <nav class="toc">
+      <h3>Contents / 目录</h3>
+      <ul>
+        <li><a href="#intro">1. Block Introduction</a></li>
+        <li><a href="#recipe">2. Crafting Recipe</a></li>
+        <li><a href="#gui">3. GUI Details</a></li>
+        <li><a href="#display-mode">4. Display Modes</a></li>
+        <li><a href="#anchor-mode">5. Anchor Modes</a></li>
+        <li><a href="#redstone">6. Redstone Control</a></li>
+        <li><a href="#params">7. Key Parameters</a></li>
+        <li><a href="#status">8. Grid Status Display</a></li>
+        <li><a href="#realtime-eut">9. Realtime EU/t Calculation</a></li>
+        <li><a href="#nc2">10. NC2 Industrial Info Panel Integration</a></li>
+        <li><a href="#reload">11. Reload Mechanism</a></li>
+        <li><a href="#nbt">12. NBT Persistence</a></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <!-- ============== Main content ============== -->
+  <main class="main-content" role="main">
+
+    <!-- ========== 1. Block Introduction ========== -->
+    <article id="intro">
+      <h1>1. Block Introduction</h1>
+      <p>
+        The <strong>Wireless Energy Monitor</strong> is an LV-tier single-block machine that
+        displays the wireless grid energy status in real time (sampled every 5 seconds). It is a
+        pure information device that <strong>neither consumes nor produces energy</strong>, used
+        only for grid monitoring and redstone logic output.
+      </p>
+      <img src="../../images/Wireless_Energy_Monitor_EN.png" alt="Wireless Energy Monitor block appearance" />
+      <ul>
+        <li>Tier: LV (Tier 1, casing texture MACHINE_CASINGS[1])</li>
+        <li>Pure information device: does not consume or produce energy</li>
+        <li>Real-time display of grid energy, average EU/t, realtime EU/t</li>
+        <li>Advanced redstone control (5 modes + 3 anchor modes)</li>
+        <li>Supports Nuclear Control 2 Industrial Info Panel connection</li>
+        <li>Dynamic front texture: overlays ON/OFF texture based on redstone output</li>
+        <li>Inventory disabled: pure display device, no item interaction</li>
+      </ul>
+    </article>
+
+    <!-- ========== 2. Crafting Recipe ========== -->
+    <article id="recipe">
+      <h1>2. Crafting Recipe</h1>
+      <p>Craft the Wireless Energy Monitor in a crafting table using this 3×3 matrix:</p>
+      <table>
+        <thead>
+          <tr><th>Slot</th><th>Col 1</th><th>Col 2</th><th>Col 3</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Row 1</td><td>LV Receiver</td><td>Steel Plate</td><td>LV Receiver</td></tr>
+          <tr><td>Row 2</td><td>LV Receiver</td><td>LV Machine Hull</td><td>LV Receiver</td></tr>
+          <tr><td>Row 3</td><td>Steel Screw</td><td>Steel Plate</td><td>Steel Screw</td></tr>
+        </tbody>
+      </table>
+      <table class="param-table">
+        <thead>
+          <tr><th>Material</th><th>Count</th><th>Source</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>LV Receiver (Sensor_LV)</td><td>4</td><td>GT crafting table</td></tr>
+          <tr><td>Steel Plate (plateSteel)</td><td>2</td><td>GT plate forming</td></tr>
+          <tr><td>LV Machine Hull (Hull_LV)</td><td>1</td><td>GT crafting table</td></tr>
+          <tr><td>Steel Screw (screwSteel)</td><td>2</td><td>GT screw forming</td></tr>
+        </tbody>
+      </table>
+    </article>
+
+    <!-- ========== 3. GUI Details ========== -->
+    <article id="gui">
+      <h1>3. GUI Details</h1>
+      <img src="../../images/Wireless_Energy_Monitor_UI_EN.png" alt="Wireless Energy Monitor GUI" />
+      <p>
+        <strong>GUI size:</strong> 346 × 181 pixels. The GUI is built on ModularUI 2 with a Flow
+        column layout, totaling 10 rows (including the title row) from top to bottom:
+      </p>
+      <table>
+        <thead>
+          <tr><th>Row</th><th>Content</th><th>Widget Type</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>Title row (display mode switch button)</td><td>Text + ButtonWidget</td></tr>
+          <tr><td>2</td><td>Mode text (current display mode description)</td><td>Plain text</td></tr>
+          <tr><td>3</td><td>Grid capacity + anchor mode 1 switch button</td><td>Text + ButtonWidget</td></tr>
+          <tr><td>4</td><td>Grid status + anchor mode 2 switch button</td><td>Text + ButtonWidget</td></tr>
+          <tr><td>5</td><td>Realtime grid status + anchor mode 3 switch button</td><td>Text + ButtonWidget</td></tr>
+          <tr><td>6</td><td>Redstone mode + switch button</td><td>Text + ButtonWidget</td></tr>
+          <tr><td>7</td><td>Redstone output status</td><td>Plain text</td></tr>
+          <tr><td>8</td><td>Redstone mode description</td><td>Plain text</td></tr>
+          <tr><td>9</td><td>Parameter 1 input + 4 adjustment buttons</td><td>ScientificTextFieldWidget + 4 ButtonWidget</td></tr>
+          <tr><td>10</td><td>Parameter 2 input + 4 adjustment buttons</td><td>ScientificTextFieldWidget + 4 ButtonWidget</td></tr>
+        </tbody>
+      </table>
+      <h3>Parameter Input</h3>
+      <p>
+        Parameter 1 / Parameter 2 input boxes are <strong>200 × 17</strong> pixels, using
+        <code>ScientificTextFieldWidget</code> (extends TextFieldWidget). In scientific mode the
+        content is auto-formatted to <code>1.5E6</code> on focus loss; users may type scientific
+        strings like <code>1E6</code> or <code>1.5E5</code> (parsed by EvalEx) or plain numbers
+        (auto-converted on focus loss). The actual value is stored as long in LongSyncValue;
+        scientific notation is for display only.
+      </p>
+      <h3>4 Adjustment Buttons</h3>
+      <p>Each parameter row has 4 adjustment buttons on the right, with dynamic step based on the highest digit:</p>
+      <table class="param-table">
+        <thead>
+          <tr><th>Button</th><th>Symbol</th><th>Behavior</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Decrement highest digit</td><td>-</td><td>Subtract 1 from the highest digit</td></tr>
+          <tr><td>Increment highest digit</td><td>+</td><td>Add 1 to the highest digit</td></tr>
+          <tr><td>Multiply by 10</td><td>×</td><td>Parameter ×10</td></tr>
+          <tr><td>Divide by 10</td><td>÷</td><td>Parameter ÷10</td></tr>
+        </tbody>
+      </table>
+    </article>
+
+    <!-- ========== 4. Display Modes ========== -->
+    <article id="display-mode">
+      <h1>4. Display Modes</h1>
+      <p>The monitor supports 3 display modes, switched via the GUI title button:</p>
+      <table class="param-table">
+        <thead>
+          <tr><th>Mode</th><th>Name</th><th>Example</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>0</td><td>Normal counting</td><td>1,234,567 EU</td></tr>
+          <tr><td>1</td><td>Scientific notation</td><td>1.23×10^6 EU</td></tr>
+          <tr><td>2</td><td>Metric notation</td><td>1.23M EU</td></tr>
+        </tbody>
+      </table>
+      <blockquote>
+        <p>
+          <strong>Precision difference:</strong>
+          <code>ScientificTextFieldWidget</code> uses 3 decimals (<code>%.3f</code>, e.g.
+          1.234×10^6) for input box internal formatting (higher precision for editing);
+          <code>FormatUtil.formatScientific</code> uses 2 decimals (<code>%.2f</code>, e.g.
+          1.23×10^6) for GUI display text.
+        </p>
+      </blockquote>
+    </article>
+
+    <!-- ========== 5. Anchor Modes ========== -->
+    <article id="anchor-mode">
+      <h1>5. Anchor Modes</h1>
+      <p>
+        The anchor mode determines which value the redstone logic is based on. Switch via the 3
+        buttons in the GUI (grid capacity / grid status / realtime grid status rows).
+        <code>setAnchorMode</code> clamps to <code>[0, 2]</code>:
+      </p>
+      <table class="param-table">
+        <thead>
+          <tr><th>Mode</th><th>Anchor Target</th><th>Type</th><th>Source</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>0</td>
+            <td>Grid Energy</td>
+            <td>BigInteger</td>
+            <td><code>WirelessNetworkManager.getUserEU(UUID)</code> direct read</td>
+          </tr>
+          <tr>
+            <td>1</td>
+            <td>Average EU/t</td>
+            <td>double → long</td>
+            <td><code>Math.round(euPerTick)</code> (300s window first-last slope)</td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td>Realtime EU/t</td>
+            <td>double → long</td>
+            <td><code>Math.round(realtimeEuPerTick)</code> (last 2 samples slope)</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        <strong>Note:</strong> Redstone logic is based on the anchor value. Switching anchor mode
+        lets redstone use grid energy or EU/t status as the metric, suitable for different
+        scenarios (e.g. "alert when energy drops below threshold" vs "alert when EU/t is
+        long-term negative").
+      </p>
+    </article>
+
+    <!-- ========== 6. Redstone Control ========== -->
+    <article id="redstone">
+      <h1>6. Redstone Control</h1>
+      <p>
+        The monitor supports 5 redstone output modes, switched via the GUI redstone mode button.
+        Output strength is <strong>15</strong> (full) or <strong>0</strong>, with a check interval
+        of <strong>2 ticks (0.1 s)</strong> using an independent timestamp
+        <code>lastRedstoneCheckTick</code> for fast response.
+      </p>
+      <table class="param-table">
+        <thead>
+          <tr><th>Mode</th><th>Name</th><th>Behavior</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>0</td><td>Off</td><td>No redstone output</td></tr>
+          <tr><td>1</td><td>High</td><td>Output 15 when anchor &gt; param 1</td></tr>
+          <tr><td>2</td><td>Low</td><td>Output 15 when anchor &lt; param 1</td></tr>
+          <tr><td>3</td><td>High-Hysteresis</td><td>Output 15 when anchor &gt; param 1; cancel only when anchor &lt; param 2</td></tr>
+          <tr><td>4</td><td>Low-Hysteresis</td><td>Output 15 when anchor &lt; param 2; cancel only when anchor &gt; param 1</td></tr>
+        </tbody>
+      </table>
+      <ul>
+        <li>Parameter 1 / Parameter 2 may be negative</li>
+        <li>Output via <code>getGeneralRS(ForgeDirection)</code>; <code>allowGeneralRedstoneOutput</code> returns true</li>
+        <li>On state change, calls <code>setOutputRedstoneSignal</code> to update 6 faces + <code>notifyBlocksOfNeighborChange</code></li>
+        <li>Hysteresis modes (3/4) share a single state machine: <code>getGeneralRS</code> and <code>updateRedstoneOutput</code> use the same logic</li>
+      </ul>
+    </article>
+
+    <!-- ========== 7. Key Parameters ========== -->
+    <article id="params">
+      <h1>7. Key Parameters</h1>
+      <table class="param-table">
+        <thead>
+          <tr><th>Parameter</th><th>Value</th><th>Description</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Sample interval</td><td>100 ticks (5 s)</td><td>UI display &amp; EU/t calculation frequency</td></tr>
+          <tr><td>Window length</td><td>300 seconds</td><td>61-point FIFO (1 initial + 60 interval checks)</td></tr>
+          <tr><td>Redstone check interval</td><td>2 ticks (0.1 s)</td><td>Independent timestamp for fast response</td></tr>
+          <tr><td>Reload delay</td><td>600 ticks (30 s)</td><td>Redstone buffer period after long reload</td></tr>
+          <tr><td>BigDecimal precision</td><td>6 decimals, HALF_UP</td><td>Exact division for EU/t slope</td></tr>
+          <tr><td>Dataset capacity</td><td>61</td><td>EUDataSet.CAPACITY constant</td></tr>
+          <tr><td>Long-term silent threshold</td><td>6000 ticks (300 s)</td><td>LONG_SILENT_THRESHOLD_TICKS</td></tr>
+        </tbody>
+      </table>
+    </article>
+
+    <!-- ========== 8. Grid Status Display ========== -->
+    <article id="status">
+      <h1>8. Grid Status Display</h1>
+      <p>The grid status display uses four branches (shared with the portable HUD):</p>
+      <table>
+        <thead>
+          <tr><th>Condition</th><th>Text</th><th>Color</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>dataSet.size() &lt; 2</td><td>No change / Calculating</td><td>Default</td></tr>
+          <tr><td>eut == 0 (first &amp; last EU identical)</td><td>0 EU/t (Silent)</td><td>Gray §7</td></tr>
+          <tr><td>0 &lt; |eut| &lt; 1</td><td>0 EU/t (&lt;1EU)</td><td>Gray §7</td></tr>
+          <tr><td>|eut| &gt;= 1</td><td>↑ +X EU/t / ↓ X EU/t + GT tier</td><td>Normal</td></tr>
+        </tbody>
+      </table>
+      <h3>Long-Term Silent</h3>
+      <p>
+        When the grid stays silent (all sampled values identical) for ≥ 300 seconds:
+      </p>
+      <ul>
+        <li>Status label switches from "Silent" to "Long-Term Silent" (color becomes dark gray §8)</li>
+        <li>Dataset compacted to 2 data points (first &amp; last), saving memory</li>
+        <li><code>longTermSilent</code> NBT flag persisted</li>
+        <li>On next sample, if the value differs, the last point is kept as the new starting point (size=2, eut immediately calculable)</li>
+      </ul>
+      <h3>Reload Calculating</h3>
+      <p>
+        When <code>redstoneReloadDelay &gt; 0</code> (the 30-second redstone buffer period after a
+        long reload), the grid status shows "Reload Calculating - Redstone Logic Maintained" (red
+        §c), with priority over normal calculation. During this period, redstone logic is held
+        unchanged to avoid accidental switching.
+      </p>
+    </article>
+
+    <!-- ========== 9. Realtime EU/t Calculation ========== -->
+    <article id="realtime-eut">
+      <h1>9. Realtime EU/t Calculation</h1>
+      <p>The monitor calculates two EU/t values simultaneously:</p>
+      <table class="param-table">
+        <thead>
+          <tr><th>Type</th><th>Method</th><th>Sample Range</th><th>Characteristic</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Average EU/t</td>
+            <td><code>EUDataSet.calculateEUT()</code></td>
+            <td>First &amp; last points (300s window)</td>
+            <td>Long-term trend, stable</td>
+          </tr>
+          <tr>
+            <td>Realtime EU/t</td>
+            <td><code>EUDataSet.calculateRecentEUT()</code></td>
+            <td>Last 2 samples (5s)</td>
+            <td>Instant change, sensitive</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        Both use the slope formula <code>(newest.value - oldest.value) / (newest.tick - oldest.tick)</code>,
+        with BigDecimal exact division (6 decimals, HALF_UP) to avoid precision loss when
+        converting BigInteger to double for large EU values.
+      </p>
+      <h3>GT Power Tier Display</h3>
+      <p>
+        EU/t is converted to a GT-style power tier display in the format <code>XA TIER</code>,
+        e.g. <strong>2A HV</strong> (2 amperes High Voltage). The system auto-upshifts to keep
+        amperage ≤ 4A:
+      </p>
+      <pre><code>ULV(8) / LV(32) / MV(128) / HV(512) / EV(2048) / IV(8192) /
+LuV(32768) / ZPM(131072) / UV(524288) / UHV(2097152) / ... / MAX(2147483647)</code></pre>
+    </article>
+
+    <!-- ========== 10. NC2 Industrial Info Panel Integration ========== -->
+    <article id="nc2">
+      <h1>10. NC2 Industrial Info Panel Integration</h1>
+      <p>
+        <code>MTEWirelessEnergyMonitor</code> implements Nuclear Control 2's
+        <code>IMetricsExporter</code> interface, allowing it to serve as an info source for NC2
+        sensor cards:
+      </p>
+      <ul>
+        <li><strong>getInfoData()</strong>: returns 4 pieces of info:
+          <ol>
+            <li>Title (monitor name)</li>
+            <li>Current energy (grid capacity)</li>
+            <li>Average EU/t status</li>
+            <li>Realtime EU/t status</li>
+          </ol>
+        </li>
+        <li><strong>reportMetrics()</strong>: supports cross-dimensional monitoring; NC2 info panels can read monitor data remotely</li>
+        <li>Can serve as an info source for NC2 Industrial Info Panel sensor cards</li>
+      </ul>
+    </article>
+
+    <!-- ========== 11. Reload Mechanism ========== -->
+    <article id="reload">
+      <h1>11. Reload Mechanism</h1>
+      <p>
+        The monitor uses different strategies for short and long reloads to ensure redstone
+        output and data continuity:
+      </p>
+      <h3>Short reload (≤ 10 seconds)</h3>
+      <ul>
+        <li>Dataset preserved, calculation resumes directly</li>
+        <li>Slope error ≤ 3.3% (acceptable)</li>
+        <li>No redstone buffer</li>
+      </ul>
+      <h3>Long reload (&gt; 10 seconds)</h3>
+      <ul>
+        <li>Dataset cleared, cold start triggered</li>
+        <li>Enables 30-second redstone buffer (<code>redstoneReloadDelay = 600 ticks</code>) to maintain redstone output</li>
+        <li>During the delay, skips <code>updateRedstoneOutput</code>, relies on <code>mSidedRedstone[]</code> persistence to output cached signal</li>
+        <li>After the delay, normal calculation and redstone logic resume</li>
+      </ul>
+      <blockquote>
+        <p>
+          <strong>Gap detection:</strong> At the start of onPostTick (before the
+          <code>dataSet.isEmpty()</code> short-circuit): <code>lastCheckTick &gt; 0 && gap &gt; 200L</code>
+          (&gt;10 s) triggers the long-reload branch.
+        </p>
+      </blockquote>
+    </article>
+
+    <!-- ========== 12. NBT Persistence ========== -->
+    <article id="nbt">
+      <h1>12. NBT Persistence</h1>
+      <p>All key monitor state is persisted to NBT and restored on rejoin:</p>
+      <table class="param-table">
+        <thead>
+          <tr><th>Key</th><th>Type</th><th>Meaning</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>displayMode</td><td>int</td><td>Display mode (0=Normal, 1=Scientific, 2=Metric)</td></tr>
+          <tr><td>ownerUUID</td><td>String</td><td>Owner player UUID</td></tr>
+          <tr><td>euPerTick</td><td>double</td><td>Average EU/t calculation state</td></tr>
+          <tr><td>measurementHistory</td><td>Compound</td><td>Measurement history (EUDataSet serialized, count + m{i}(tick + value) + longTermSilent)</td></tr>
+          <tr><td>redstoneMode</td><td>int</td><td>Redstone mode (0-4)</td></tr>
+          <tr><td>anchorMode</td><td>int</td><td>Anchor mode (0=Grid Energy, 1=Average EU/t, 2=Realtime EU/t)</td></tr>
+          <tr><td>param1Value</td><td>String</td><td>Parameter 1 (BigInteger string)</td></tr>
+          <tr><td>param2Value</td><td>String</td><td>Parameter 2 (BigInteger string)</td></tr>
+          <tr><td>redstoneOutput</td><td>boolean</td><td>Redstone output state</td></tr>
+          <tr><td>lastRedstoneCheckTick</td><td>long</td><td>Redstone check timestamp</td></tr>
+          <tr><td>lastCheckTick</td><td>long</td><td>UI / EU/t check timestamp</td></tr>
+          <tr><td>realtimeEuPerTick</td><td>double</td><td>Realtime EU/t calculation state</td></tr>
+          <tr><td>longTermSilent</td><td>byte</td><td>Long-term silent flag (inside measurementHistory Compound)</td></tr>
+        </tbody>
+      </table>
+      <blockquote>
+        <p>
+          <strong>Load behavior:</strong> On load, <code>redstoneOutput</code> is recalculated
+          based on current grid energy and parameters (using hysteresis logic: treated as
+          non-output state on load, first <code>updateRedstoneOutput</code> recalculates), and
+          <code>issueTextureUpdate</code> is triggered to refresh the texture.
+        </p>
+      </blockquote>
+    </article>
+
+    <!-- ========== Footer ========== -->
+    <footer class="site-footer" role="contentinfo">
+      <p>Version v1.5.13 ｜ GTNH 2.9.0 beta-2 ｜ Unofficial Mod</p>
+    </footer>
+  </main>
+
+  <!-- Back to top button -->
+  <button class="back-to-top" type="button" aria-label="Back to top">↑</button>
+
+  <!-- Common script -->
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

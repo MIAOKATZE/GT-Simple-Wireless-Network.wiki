@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crafting Recipes - GTSWN Wiki</title>
+  <meta name="description" content="GTSWN Crafting Recipes: 5 shaped crafting recipes including Portable Wireless Network Monitor, Wireless Energy Tap, Wireless Energy Monitor, Network Info Panel, Network Info Panel Extender" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+
+  <!-- ============== Top fixed navigation bar ============== -->
+  <header class="site-header">
+    <nav class="nav-bar">
+      <a href="index.html" class="nav-home">← Wiki 首页 / Home</a>
+      <span class="nav-title">合成配方 / Crafting Recipes</span>
+      <div class="lang-switch">
+        <a href="12_recipes_CN.html" class="lang-btn">CN</a>
+        <a href="12_recipes_EN.html" class="lang-btn">EN</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ============== Left sidebar TOC ============== -->
+  <aside class="sidebar">
+    <nav class="toc">
+      <h3>目录 / Contents</h3>
+      <ul>
+        <li><a href="#overview">1. Overview</a></li>
+        <li><a href="#recipe-portable-monitor">2. Portable Wireless Network Monitor</a></li>
+        <li><a href="#recipe-wireless-energy-tap">3. Wireless Energy Tap</a></li>
+        <li><a href="#recipe-wireless-energy-monitor">4. Wireless Energy Monitor</a></li>
+        <li><a href="#recipe-network-info-panel">5. Network Info Panel</a></li>
+        <li><a href="#recipe-network-info-panel-extender">6. Network Info Panel Extender</a></li>
+        <li><a href="#summary-table">7. Recipe Summary Table</a></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <!-- ============== Main content area ============== -->
+  <main class="main-content" role="main">
+
+    <!-- ========== 1. Overview ========== -->
+    <article id="overview">
+      <h1>1. Overview</h1>
+      <p>
+        GTSWN has <strong>5 shaped crafting recipes</strong>, all registered during the mod's <code>postInit</code> phase
+        via the <code>CraftingRecipes</code> class. All recipes use GTNH's <code>ShapedOreRecipe</code> (OreDict-compatible)
+        form, supporting Ore Dictionary substitution.
+      </p>
+      <p>
+        Recipe registration entry: <code>CraftingRecipes.registerRecipes()</code>, called by <code>CommonProxy.postInit</code>.
+        Each recipe is encapsulated in a separate <code>add***Recipe</code> method for maintainability.
+      </p>
+      <table class="param-table">
+        <thead>
+          <tr><th>Property</th><th>Value</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Recipe Type</td><td>Shaped Crafting (ShapedOreRecipe)</td></tr>
+          <tr><td>Registration Phase</td><td><code>FMLPostInitializationEvent</code> (postInit)</td></tr>
+          <tr><td>Total Recipes</td><td>5</td></tr>
+          <tr><td>OreDict Support</td><td>Yes (plateSteel, screwSteel, etc.)</td></tr>
+          <tr><td>Source Location</td><td><code>com.miaokatze.gtswn.crafting.CraftingRecipes</code></td></tr>
+        </tbody>
+      </table>
+    </article>
+
+    <!-- ========== 2. Portable Wireless Network Monitor ========== -->
+    <article id="recipe-portable-monitor">
+      <h1>2. Portable Wireless Network Monitor</h1>
+      <p>
+        Used to craft the portable wireless monitor, which displays the wireless grid EU balance on the player's HUD.
+      </p>
+      <p><strong>Recipe Type:</strong> Shaped Crafting (ShapedOreRecipe)</p>
+      <p><strong>Output:</strong> Portable Wireless Network Monitor × 1</p>
+      <p><strong>Source:</strong> <code>CraftingRecipes.java:60-89</code> (<code>addPortableMonitorRecipe</code>)</p>
+
+      <h2>2.1 Grid Layout (3×3)</h2>
+      <pre><code>A | B | A
+A | D | A
+E | B | E</code></pre>
+
+      <h2>2.2 Material Mapping (OreDict)</h2>
+      <table class="param-table">
+        <thead>
+          <tr><th>Symbol</th><th>Material</th><th>OreDict / ItemList</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>A</td><td>LV Sensor</td><td><code>ItemList.Sensor_LV</code></td></tr>
+          <tr><td>B</td><td>Steel Plate</td><td><code>plateSteel</code></td></tr>
+          <tr><td>D</td><td>Computer Screen Cover</td><td><code>ItemList.Cover_Screen</code></td></tr>
+          <tr><td>E</td><td>Steel Screw</td><td><code>screwSteel</code></td></tr>
+        </tbody>
+      </table>
+
+      <h2>2.3 Grid Visualization</h2>
+      <table class="param-table">
+        <tbody>
+          <tr>
+            <td>LV Sensor</td><td>Steel Plate</td><td>LV Sensor</td>
+          </tr>
+          <tr>
+            <td>LV Sensor</td><td>Computer Screen Cover</td><td>LV Sensor</td>
+          </tr>
+          <tr>
+            <td>Steel Screw</td><td>Steel Plate</td><td>Steel Screw</td>
+          </tr>
+        </tbody>
+      </table>
+    </article>
+
+    <!-- ========== 3. Wireless Energy Tap ========== -->
+    <article id="recipe-wireless-energy-tap">
+      <h1>3. Wireless Energy Tap</h1>
+      <p>
+        Used to craft the wireless energy tap, which extracts EU from the wireless grid to supply local machines.
+      </p>
+      <p><strong>Recipe Type:</strong> Shaped Crafting (ShapedOreRecipe)</p>
+      <p><strong>Output:</strong> Wireless Energy Tap × 1</p>
+      <p><strong>Source:</strong> <code>CraftingRecipes.java:99-128</code> (<code>addWirelessEnergyTapRecipe</code>)</p>
+
+      <h2>3.1 Grid Layout (3×3)</h2>
+      <pre><code>A | B | A
+A | D | A
+E | B | E</code></pre>
+
+      <h2>3.2 Material Mapping (OreDict)</h2>
+      <table class="param-table">
+        <thead>
+          <tr><th>Symbol</th><th>Material</th><th>OreDict / ItemList</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>A</td><td>LV Emitter</td><td><code>ItemList.Emitter_LV</code></td></tr>
+          <tr><td>B</td><td>Steel Plate</td><td><code>plateSteel</code></td></tr>
+          <tr><td>D</td><td>Computer Screen Cover</td><td><code>ItemList.Cover_Screen</code></td></tr>
+          <tr><td>E</td><td>Steel Screw</td><td><code>screwSteel</code></td></tr>
+        </tbody>
+      </table>
+
+      <h2>3.3 Grid Visualization</h2>
+      <table class="param-table">
+        <tbody>
+          <tr>
+            <td>LV Emitter</td><td>Steel Plate</td><td>LV Emitter</td>
+          </tr>
+          <tr>
+            <td>LV Emitter</td><td>Computer Screen Cover</td><td>LV Emitter</td>
+          </tr>
+          <tr>
+            <td>Steel Screw</td><td>Steel Plate</td><td>Steel Screw</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <blockquote>
+        <p>
+          <strong>Compared to Recipe 1:</strong> This recipe replaces the LV Sensor (<code>Sensor_LV</code>) with an
+          LV Emitter (<code>Emitter_LV</code>), reflecting the functional difference between "monitoring" and "extraction".
+        </p>
+      </blockquote>
+    </article>
+
+    <!-- ========== 4. Wireless Energy Monitor ========== -->
+    <article id="recipe-wireless-energy-monitor">
+      <h1>4. Wireless Energy Monitor</h1>
+      <p>
+        Used to craft the Wireless Energy Monitor MTE, the core block of the entire wireless grid,
+        responsible for EU storage and distribution.
+      </p>
+      <p><strong>Recipe Type:</strong> Shaped Crafting (ShapedOreRecipe)</p>
+      <p><strong>Output:</strong> Wireless Energy Monitor × 1</p>
+      <p><strong>Source:</strong> <code>CraftingRecipes.java:138-167</code> (<code>addWirelessEnergyMonitorRecipe</code>)</p>
+
+      <h2>4.1 Grid Layout (3×3)</h2>
+      <pre><code>A | B | A
+A | D | A
+E | B | E</code></pre>
+
+      <h2>4.2 Material Mapping (OreDict)</h2>
+      <table class="param-table">
+        <thead>
+          <tr><th>Symbol</th><th>Material</th><th>OreDict / ItemList</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>A</td><td>LV Sensor</td><td><code>ItemList.Sensor_LV</code></td></tr>
+          <tr><td>B</td><td>Steel Plate</td><td><code>plateSteel</code></td></tr>
+          <tr><td>D</td><td>LV Machine Hull</td><td><code>ItemList.Hull_LV</code></td></tr>
+          <tr><td>E</td><td>Steel Screw</td><td><code>screwSteel</code></td></tr>
+        </tbody>
+      </table>
+
+      <h2>4.3 Grid Visualization</h2>
+      <table class="param-table">
+        <tbody>
+          <tr>
+            <td>LV Sensor</td><td>Steel Plate</td><td>LV Sensor</td>
+          </tr>
+          <tr>
+            <td>LV Sensor</td><td>LV Machine Hull</td><td>LV Sensor</td>
+          </tr>
+          <tr>
+            <td>Steel Screw</td><td>Steel Plate</td><td>Steel Screw</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <blockquote>
+        <p>
+          <strong>Compared to Recipe 1:</strong> This recipe changes the center material from "Computer Screen Cover"
+          to "LV Machine Hull" (<code>Hull_LV</code>), because the Wireless Energy Monitor is an MTE block that must be
+          built upon a machine hull.
+        </p>
+      </blockquote>
+    </article>
+
+    <!-- ========== 5. Network Info Panel ========== -->
+    <article id="recipe-network-info-panel">
+      <h1>5. Network Info Panel</h1>
+      <p>
+        Used to craft the Network Info Panel, which displays wireless grid EU trend charts and AE monitoring data.
+      </p>
+      <p><strong>Recipe Type:</strong> Shaped Crafting (ShapedOreRecipe)</p>
+      <p><strong>Output:</strong> Network Info Panel × 1</p>
+      <p><strong>Source:</strong> <code>CraftingRecipes.java:177-200</code> (<code>addNetworkInfoPanelRecipe</code>)</p>
+
+      <h2>5.1 Grid Layout (3×3)</h2>
+      <pre><code>S | G | S
+G | D | G
+S | G | S</code></pre>
+
+      <h2>5.2 Material Mapping (OreDict)</h2>
+      <table class="param-table">
+        <thead>
+          <tr><th>Symbol</th><th>Material</th><th>OreDict / ItemStack</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>S</td><td>LV Sensor</td><td><code>ItemList.Sensor_LV</code></td></tr>
+          <tr><td>G</td><td>Glass Block</td><td><code>Blocks.glass</code> (meta=32767 wildcard)</td></tr>
+          <tr><td>D</td><td>Wireless Energy Monitor MTE</td><td><code>Wireless_Energy_Monitor.get(1)</code></td></tr>
+        </tbody>
+      </table>
+
+      <h2>5.3 Grid Visualization</h2>
+      <table class="param-table">
+        <tbody>
+          <tr>
+            <td>LV Sensor</td><td>Glass Block</td><td>LV Sensor</td>
+          </tr>
+          <tr>
+            <td>Glass Block</td><td>Wireless Energy Monitor</td><td>Glass Block</td>
+          </tr>
+          <tr>
+            <td>LV Sensor</td><td>Glass Block</td><td>LV Sensor</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <blockquote>
+        <p>
+          <strong>Special Note:</strong> The glass block uses <code>new ItemStack(Blocks.glass, 1, 32767)</code> instead of
+          <code>GTOreDictUnificator.get(OrePrefixes.glass, ...)</code>. The reason is that <code>glass</code> is a
+          selfReferencing prefix, and <code>GTOreDictUnificator.get</code> returns <code>null</code>, causing recipe
+          registration to fail. Using <code>meta=32767</code> wildcard accepts both regular glass and all stained glass.
+        </p>
+      </blockquote>
+    </article>
+
+    <!-- ========== 6. Network Info Panel Extender ========== -->
+    <article id="recipe-network-info-panel-extender">
+      <h1>6. Network Info Panel Extender</h1>
+      <p>
+        Used to craft the Network Info Panel Extender, which expands the display area of Network Info Panels.
+      </p>
+      <p><strong>Recipe Type:</strong> Shaped Crafting (ShapedOreRecipe)</p>
+      <p><strong>Output:</strong> Network Info Panel Extender × <strong>2</strong> (the only recipe with output count of 2)</p>
+      <p><strong>Source:</strong> <code>CraftingRecipes.java:212-236</code> (<code>addNetworkInfoPanelExtenderRecipe</code>)</p>
+
+      <h2>6.1 Grid Layout (3×3)</h2>
+      <pre><code>R | G | R
+G | S | G
+R | G | R</code></pre>
+
+      <h2>6.2 Material Mapping (OreDict)</h2>
+      <table class="param-table">
+        <thead>
+          <tr><th>Symbol</th><th>Material</th><th>OreDict / ItemList</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>R</td><td>LV Sensor</td><td><code>ItemList.Sensor_LV</code></td></tr>
+          <tr><td>G</td><td>Glass Block</td><td><code>Blocks.glass</code> (meta=32767 wildcard)</td></tr>
+          <tr><td>S</td><td>Computer Screen Cover</td><td><code>ItemList.Cover_Screen</code></td></tr>
+        </tbody>
+      </table>
+
+      <h2>6.3 Grid Visualization</h2>
+      <table class="param-table">
+        <tbody>
+          <tr>
+            <td>LV Sensor</td><td>Glass Block</td><td>LV Sensor</td>
+          </tr>
+          <tr>
+            <td>Glass Block</td><td>Computer Screen Cover</td><td>Glass Block</td>
+          </tr>
+          <tr>
+            <td>LV Sensor</td><td>Glass Block</td><td>LV Sensor</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <blockquote>
+        <p>
+          <strong>Output Count Note:</strong> This recipe is the only one among the 5 with an output count of 2, because
+          extenders typically need to be combined in multiples, and the recipe appropriately reduces player crafting cost.
+        </p>
+      </blockquote>
+    </article>
+
+    <!-- ========== 7. Recipe Summary Table ========== -->
+    <article id="summary-table">
+      <h1>7. Recipe Summary Table</h1>
+      <p>
+        The table below summarizes the core information of the 5 recipes for quick reference.
+      </p>
+      <table class="param-table">
+        <thead>
+          <tr>
+            <th>Recipe</th>
+            <th>Center Material</th>
+            <th>Output Count</th>
+            <th>Key Materials</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Portable Wireless Network Monitor</td>
+            <td>Computer Screen Cover</td>
+            <td>1</td>
+            <td>LV Sensor × 4</td>
+          </tr>
+          <tr>
+            <td>Wireless Energy Tap</td>
+            <td>Computer Screen Cover</td>
+            <td>1</td>
+            <td>LV Emitter × 4</td>
+          </tr>
+          <tr>
+            <td>Wireless Energy Monitor</td>
+            <td>LV Machine Hull</td>
+            <td>1</td>
+            <td>LV Sensor × 4</td>
+          </tr>
+          <tr>
+            <td>Network Info Panel</td>
+            <td>Wireless Energy Monitor</td>
+            <td>1</td>
+            <td>LV Sensor × 4 + Glass Block × 4</td>
+          </tr>
+          <tr>
+            <td>Network Info Panel Extender</td>
+            <td>Computer Screen Cover</td>
+            <td>2</td>
+            <td>LV Sensor × 4 + Glass Block × 4</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>7.1 Recipe Design Patterns</h2>
+      <ul>
+        <li>
+          <strong>Symmetric Layout:</strong> All 5 recipes use a 3×3 symmetric layout, with the center material
+          determining the product type.
+        </li>
+        <li>
+          <strong>Uniform LV Tier:</strong> All recipes use LV-tier materials (Sensor/Emitter/Hull), lowering the entry barrier.
+        </li>
+        <li>
+          <strong>OreDict Compatibility:</strong> <code>plateSteel</code>, <code>screwSteel</code>, etc. use Ore Dictionary,
+          supporting substitution with steel from other mods.
+        </li>
+        <li>
+          <strong>Functional Gradient:</strong> Monitor (Sensor) → Tap (Emitter) → Energy Monitor (Hull) → Info Panel
+          (Monitor + Glass) → Extender (Screen + Glass), reflecting a functional progression.
+        </li>
+      </ul>
+    </article>
+
+  </main>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

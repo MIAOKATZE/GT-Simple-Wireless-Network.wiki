@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>项目总览 - GTSWN Wiki</title>
+  <meta name="description" content="GT-Simple-Wireless-Network 项目总览：模组简介、核心功能、依赖清单、版本信息、模块导航与快速上手" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+
+  <!-- ============== 顶部固定导航栏 ============== -->
+  <header class="site-header">
+    <nav class="nav-bar">
+      <a href="index.html" class="nav-home">← Wiki 首页 / Home</a>
+      <span class="nav-title">项目总览 / Project Overview</span>
+      <div class="lang-switch">
+        <a href="00_overview_CN.html" class="lang-btn">CN</a>
+        <a href="00_overview_EN.html" class="lang-btn">EN</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ============== 左侧侧边栏目录 ============== -->
+  <aside class="sidebar">
+    <nav class="toc">
+      <h3>目录 / Contents</h3>
+      <ul>
+        <li><a href="#intro">1. 模组简介</a></li>
+        <li><a href="#features">2. 核心功能</a></li>
+        <li><a href="#dependencies">3. 依赖清单</a></li>
+        <li><a href="#version">4. 版本信息</a></li>
+        <li><a href="#modules">5. 模块导航</a></li>
+        <li><a href="#quickstart">6. 快速上手</a></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <!-- ============== 主内容区 ============== -->
+  <main class="main-content" role="main">
+
+    <!-- ========== 1. 模组简介 ========== -->
+    <article id="intro">
+      <h1>1. 模组简介</h1>
+      <p>
+        <strong>GT-Simple-Wireless-Network (GTSWN)</strong> 是一个 GregTech New Horizons (GTNH) 模组，
+        为 GTNH 无线 EU 网络添加 <strong>无线能量监控、传输和红石控制</strong>。
+      </p>
+      <p>
+        模组提供便携式 / 方块式监视器、无线网络链路终端、链路终端覆盖板（能源 / 动力），
+        全部可在 <strong>LV 阶段</strong> 合成，实现智能电网分析、红石逻辑输出和任意机器的无线能量传输。
+      </p>
+      <ul>
+        <li>便携式 / 方块式监视器实时显示无线电网状态</li>
+        <li>无线网络链路终端 (Wireless Energy Tap) 将任意机器接入无线电网</li>
+        <li>无线能量覆盖板 (Energy / Dynamo Cover) 由 Tap 自动应用</li>
+        <li>网络信息屏支持 4 时间窗口（5m / 1h / 8h / 24h）走势图</li>
+        <li>AE2 网络集成：AE 走势图与 AE 实时监控</li>
+      </ul>
+      <blockquote>
+        <p>
+          <strong>非官方模组声明：</strong>这是一个非官方模组，请避免在 GTNH 官方论坛讨论此模组。
+        </p>
+      </blockquote>
+    </article>
+
+    <!-- ========== 2. 核心功能 ========== -->
+    <article id="features">
+      <h1>2. 核心功能</h1>
+      <p>GTSWN 围绕无线 EU 网络提供三大核心功能：</p>
+      <table>
+        <thead>
+          <tr>
+            <th>功能类别</th>
+            <th>功能描述</th>
+            <th>对应模块</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>监控 / Monitoring</strong></td>
+            <td>
+              实时显示无线电网能量、EU/t 变化率与 GT 功率等级。支持便携 HUD（背包内自动显示）、
+              方块监视器（含 GUI 与红石输出）、网络信息屏（多方块走势图，4 时间窗口）。
+              采样间隔 100 ticks（5 秒），300 秒滚动窗口。
+            </td>
+            <td>01 / 02 / 03</td>
+          </tr>
+          <tr>
+            <td><strong>传输 / Transfer</strong></td>
+            <td>
+              通过无线网络链路终端 (Wireless Energy Tap) 将任意机器接入无线电网，自动以 NBT 参数
+              配置能源 / 动力覆盖板。能源模式 = 虚拟电源（带电容量缓冲池），动力模式 = 虚拟导线
+              （读取机器输出）。下行损耗默认 15%，上行默认 0%。
+            </td>
+            <td>06 / 07</td>
+          </tr>
+          <tr>
+            <td><strong>红石控制 / Redstone Control</strong></td>
+            <td>
+              无线能量监视器内置 5 模式红石输出（关闭 / 高电平 / 低电平 / 正向滞后 / 反向滞后），
+              支持 3 种锚定模式（电网电量 / 平均 EU/t / 实时 EU/t），可参数化阈值，输出强度 15 或 0。
+              红石检测间隔 2 ticks（0.1 秒），保证快速响应。
+            </td>
+            <td>08</td>
+          </tr>
+        </tbody>
+      </table>
+    </article>
+
+    <!-- ========== 3. 依赖清单 ========== -->
+    <article id="dependencies">
+      <h1>3. 依赖清单</h1>
+      <p>模组运行所需依赖（运行时 / 编译时）如下表：</p>
+      <table class="param-table">
+        <thead>
+          <tr>
+            <th>依赖名称</th>
+            <th>版本</th>
+            <th>类型</th>
+            <th>用途</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>GT5-Unofficial</td>
+            <td>5.09.54.20</td>
+            <td>必需（运行时 + 编译时）</td>
+            <td>无线电网 API、MTE 基础、覆盖板系统、合成配方</td>
+          </tr>
+          <tr>
+            <td>Applied Energistics 2 Unofficial</td>
+            <td>rv3-beta-1000-GTNH</td>
+            <td>必需（运行时 + 编译时）</td>
+            <td>AE 网络接入、AE 走势图、AE 实时监控</td>
+          </tr>
+          <tr>
+            <td>GTNHLib</td>
+            <td>0.11.23</td>
+            <td>必需（运行时 + 编译时）</td>
+            <td>GTNH 通用工具库</td>
+          </tr>
+          <tr>
+            <td>StructureLib</td>
+            <td>1.4.42</td>
+            <td>必需（运行时 + 编译时）</td>
+            <td>多方块机器结构定义与构建</td>
+          </tr>
+          <tr>
+            <td>ModularUI</td>
+            <td>1.3.4</td>
+            <td>必需（运行时 + 编译时）</td>
+            <td>GUI 构建（监视器、信息屏配置面板）</td>
+          </tr>
+          <tr>
+            <td>ModularUI2</td>
+            <td>2.3.79</td>
+            <td>必需（运行时 + 编译时）</td>
+            <td>新一代 GUI 框架（Flow 布局、SyncValue）</td>
+          </tr>
+          <tr>
+            <td>Baubles-Expanded</td>
+            <td>2.2.6-GTNH</td>
+            <td>可选（仅编译时）</td>
+            <td>便携监测终端饰品栏支持（未安装时安全降级）</td>
+          </tr>
+        </tbody>
+      </table>
+      <blockquote>
+        <p>
+          <strong>说明：</strong>Baubles-Expanded 为可选依赖。若玩家未安装 Baubles，
+          便携监测终端仍可放入背包主槽位正常工作，仅失去饰品栏放置能力。
+        </p>
+      </blockquote>
+    </article>
+
+    <!-- ========== 4. 版本信息 ========== -->
+    <article id="version">
+      <h1>4. 版本信息</h1>
+      <p>
+        当前模组版本：<strong>v1.5.13</strong>
+      </p>
+      <p>GTNH 兼容性矩阵：</p>
+      <table>
+        <thead>
+          <tr>
+            <th>GTNH 版本</th>
+            <th>GTSWN 版本</th>
+            <th>维护状态</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>2.9.0 beta-2</td>
+            <td>1.0.0+</td>
+            <td>✔️ 维护中</td>
+          </tr>
+          <tr>
+            <td>2.9.0 beta-1</td>
+            <td>1.0.0+</td>
+            <td>✔️ 维护中</td>
+          </tr>
+          <tr>
+            <td>2.8.4</td>
+            <td>0.2.0</td>
+            <td>❌️ 不再维护</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        技术栈：Java 17 → 8（通过 jvmDowngrader 降级）/ Minecraft 1.7.10 / Forge 10.13.4.1614。
+      </p>
+    </article>
+
+    <!-- ========== 5. 模块导航 ========== -->
+    <article id="modules">
+      <h1>5. 模块导航</h1>
+      <p>Wiki 共 14 个模块文档，点击卡片进入对应模块详情：</p>
+      <div class="card-grid">
+        <a class="card" href="00_overview_CN.html">
+          <div class="card-no">00</div>
+          <div class="card-title">项目总览</div>
+          <div class="card-desc">项目定位、依赖、快速上手（本页）</div>
+        </a>
+        <a class="card" href="01_wireless_energy_monitor_CN.html">
+          <div class="card-no">01</div>
+          <div class="card-title">无线能量监视器</div>
+          <div class="card-desc">LV 单方块机器，实时监控电网能量，5 种红石模式</div>
+        </a>
+        <a class="card" href="02_portable_monitor_CN.html">
+          <div class="card-no">02</div>
+          <div class="card-title">便携无线监测终端</div>
+          <div class="card-desc">手持设备，背包内自动显示 HUD</div>
+        </a>
+        <a class="card" href="03_network_info_panel_CN.html">
+          <div class="card-no">03</div>
+          <div class="card-title">网络信息屏与拓展屏</div>
+          <div class="card-desc">多方块显示面板，4 时间窗口走势图</div>
+        </a>
+        <a class="card" href="04_ae_chart_CN.html">
+          <div class="card-no">04</div>
+          <div class="card-title">AE 走势图</div>
+          <div class="card-desc">绑定 AE 物品 / 流体，双 Y 轴趋势图</div>
+        </a>
+        <a class="card" href="05_ae_realtime_monitor_CN.html">
+          <div class="card-no">05</div>
+          <div class="card-title">AE 实时监测</div>
+          <div class="card-desc">多物品 AE 监控列表，300s 均值</div>
+        </a>
+        <a class="card" href="06_wireless_energy_tap_CN.html">
+          <div class="card-no">06</div>
+          <div class="card-title">无线网络链路终端</div>
+          <div class="card-desc">便携物品，将机器接入无线电网</div>
+        </a>
+        <a class="card" href="07_covers_CN.html">
+          <div class="card-no">07</div>
+          <div class="card-title">链路终端覆盖板</div>
+          <div class="card-desc">虚空覆盖板，能源 / 动力两种</div>
+        </a>
+        <a class="card" href="08_redstone_control_CN.html">
+          <div class="card-no">08</div>
+          <div class="card-title">红石控制系统</div>
+          <div class="card-desc">5 模式红石输出，参数化阈值</div>
+        </a>
+        <a class="card" href="09_grid_status_mechanism_CN.html">
+          <div class="card-no">09</div>
+          <div class="card-title">电网状态计算机制</div>
+          <div class="card-desc">采样、窗口、静默、重载机制</div>
+        </a>
+        <a class="card" href="10_admin_commands_CN.html">
+          <div class="card-no">10</div>
+          <div class="card-title">管理员命令</div>
+          <div class="card-desc">/gtswn EU 迁移与网络加入命令</div>
+        </a>
+        <a class="card" href="11_config_CN.html">
+          <div class="card-no">11</div>
+          <div class="card-title">配置文件</div>
+          <div class="card-desc">3 个配置文件详解</div>
+        </a>
+        <a class="card" href="12_recipes_CN.html">
+          <div class="card-no">12</div>
+          <div class="card-title">合成配方</div>
+          <div class="card-desc">5 个工作台合成配方</div>
+        </a>
+        <a class="card" href="13_architecture_CN.html">
+          <div class="card-no">13</div>
+          <div class="card-title">架构与接口</div>
+          <div class="card-desc">网络包、数据结构、MTE ID（agent 预览）</div>
+        </a>
+      </div>
+    </article>
+
+    <!-- ========== 6. 快速上手 ========== -->
+    <article id="quickstart">
+      <h1>6. 快速上手</h1>
+      <p>以下 6 步可让玩家从零搭建一套完整的无线电网监控系统。</p>
+
+      <h3>步骤 1：合成无线能量监视器</h3>
+      <p>
+        在工作台中按以下 3×3 矩阵合成 <strong>无线能量监视器</strong>：
+      </p>
+      <table>
+        <thead>
+          <tr><th>槽位</th><th>第 1 列</th><th>第 2 列</th><th>第 3 列</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>第 1 行</td><td>LV 接收器</td><td>钢板</td><td>LV 接收器</td></tr>
+          <tr><td>第 2 行</td><td>LV 接收器</td><td>LV 机械外壳</td><td>LV 接收器</td></tr>
+          <tr><td>第 3 行</td><td>钢螺丝</td><td>钢板</td><td>钢螺丝</td></tr>
+        </tbody>
+      </table>
+      <p>材料清单：LV 接收器 ×4 + 钢板 ×2 + LV 机械外壳 ×1 + 钢螺丝 ×2</p>
+
+      <h3>步骤 2：放置监视器并绑定拥有者</h3>
+      <p>
+        将合成出的无线能量监视器放置在世界中，<strong>右键</strong>打开 GUI。
+        监视器会自动绑定放置者 UUID，开始以 5 秒间隔采样无线电网能量。
+      </p>
+      <p>
+        GUI 中可切换显示模式（常规计数 / 科学计数 / 千位计数）、切换锚定模式（电网电量 / 平均 EU/t / 实时 EU/t）、
+        配置红石输出模式与阈值参数。
+      </p>
+
+      <h3>步骤 3：合成无线网络链路终端</h3>
+      <p>
+        在工作台中按以下 3×3 矩阵合成 <strong>无线网络链路终端 (Wireless Energy Tap)</strong>：
+      </p>
+      <table>
+        <thead>
+          <tr><th>槽位</th><th>第 1 列</th><th>第 2 列</th><th>第 3 列</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>第 1 行</td><td>LV 发射器</td><td>钢板</td><td>LV 发射器</td></tr>
+          <tr><td>第 2 行</td><td>LV 发射器</td><td>电脑屏幕覆盖板</td><td>LV 发射器</td></tr>
+          <tr><td>第 3 行</td><td>钢螺丝</td><td>钢板</td><td>钢螺丝</td></tr>
+        </tbody>
+      </table>
+      <p>材料清单：LV 发射器 ×4 + 钢板 ×2 + 电脑屏幕覆盖板 ×1 + 钢螺丝 ×2</p>
+
+      <h3>步骤 4：使用链路终端附着覆盖板</h3>
+      <p>
+        手持无线网络链路终端：<strong>Shift + 右键</strong>切换能源 / 动力模式（动态纹理反映当前模式）；
+        <strong>右键</strong> GT 机器将自动附着对应的能源或动力覆盖板，并以 NBT 参数配置电容量、电压、电流。
+      </p>
+      <ul>
+        <li>能源模式（黄色辅助线）：从无线电网取电，注入机器（虚拟电源）</li>
+        <li>动力模式（紫色辅助线）：读取机器输出，上送无线电网（虚拟导线）</li>
+      </ul>
+
+      <h3>步骤 5（可选）：合成便携监测终端</h3>
+      <p>
+        在工作台中按以下 3×3 矩阵合成 <strong>便携无线监测终端</strong>：
+      </p>
+      <table>
+        <thead>
+          <tr><th>槽位</th><th>第 1 列</th><th>第 2 列</th><th>第 3 列</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>第 1 行</td><td>LV 接收器</td><td>钢板</td><td>LV 接收器</td></tr>
+          <tr><td>第 2 行</td><td>LV 接收器</td><td>电脑屏幕覆盖板</td><td>LV 接收器</td></tr>
+          <tr><td>第 3 行</td><td>钢螺丝</td><td>钢板</td><td>钢螺丝</td></tr>
+        </tbody>
+      </table>
+      <p>材料清单：LV 接收器 ×4 + 钢板 ×2 + 电脑屏幕覆盖板 ×1 + 钢螺丝 ×2</p>
+      <p>
+        将便携终端放入背包（或 Baubles 饰品栏），<strong>右键</strong>绑定拥有者，
+        再<strong>右键</strong>切换 HUD 模式（关闭 → 常规计数 → 科学计数）。
+        HUD 自动显示实时 EU/t、平均 EU/t 与电网能量。
+      </p>
+
+      <h3>步骤 6（可选）：合成网络信息屏查看走势图</h3>
+      <p>
+        在工作台中按十字结构合成 <strong>网络信息屏</strong>（中心为无线能量监视器）：
+      </p>
+      <table>
+        <thead>
+          <tr><th>槽位</th><th>第 1 列</th><th>第 2 列</th><th>第 3 列</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>第 1 行</td><td>LV 传感器</td><td>玻璃</td><td>LV 传感器</td></tr>
+          <tr><td>第 2 行</td><td>玻璃</td><td>无线能量监视器</td><td>玻璃</td></tr>
+          <tr><td>第 3 行</td><td>LV 传感器</td><td>玻璃</td><td>LV 传感器</td></tr>
+        </tbody>
+      </table>
+      <p>材料清单：LV 传感器 ×4 + 玻璃 ×4 + 无线能量监视器 ×1（玻璃支持普通玻璃与染色玻璃）</p>
+      <p>
+        放置后右键打开 GUI，可切换 4 时间窗口（5m / 1h / 8h / 24h）、配置走势线平滑度、显示模式等。
+        可附加拓展屏扩大显示面积，支持按玩家 UUID 跨多屏数据共享。
+      </p>
+    </article>
+
+    <!-- ========== 页脚 ========== -->
+    <footer class="site-footer" role="contentinfo">
+      <p>版本 v1.5.13 ｜ GTNH 2.9.0 beta-2 ｜ 非官方模组</p>
+    </footer>
+  </main>
+
+  <!-- 返回顶部按钮 -->
+  <button class="back-to-top" type="button" aria-label="返回顶部">↑</button>
+
+  <!-- 公共脚本 -->
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

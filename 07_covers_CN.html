@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>链路终端覆盖板 - GTSWN Wiki</title>
+  <meta name="description" content="GTSWN 链路终端覆盖板：虚空覆盖板，能源/动力双类型，NBT 驱动，损耗参数，电弧炉特例" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+
+  <!-- ============== 顶部固定导航栏 ============== -->
+  <header class="site-header">
+    <nav class="nav-bar">
+      <a href="index.html" class="nav-home">← Wiki 首页 / Home</a>
+      <span class="nav-title">链路终端覆盖板 / Link Terminal Covers</span>
+      <div class="lang-switch">
+        <a href="07_covers_CN.html" class="lang-btn">CN</a>
+        <a href="07_covers_EN.html" class="lang-btn">EN</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ============== 左侧侧边栏目录 ============== -->
+  <aside class="sidebar">
+    <nav class="toc">
+      <h3>目录 / Contents</h3>
+      <ul>
+        <li><a href="#intro">1. 覆盖板简介</a></li>
+        <li><a href="#energy-cover">2. 能源覆盖板</a></li>
+        <li><a href="#dynamo-cover">3. 动力覆盖板</a></li>
+        <li><a href="#loss">4. 损耗参数</a></li>
+        <li><a href="#arc-furnace">5. 电弧炉特例</a></li>
+        <li><a href="#config-view">6. 右键配置查看</a></li>
+        <li><a href="#nbt">7. NBT 字段</a></li>
+        <li><a href="#base">8. 基类行为</a></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <!-- ============== 主内容区 ============== -->
+  <main class="main-content" role="main">
+
+    <!-- ========== 1. 覆盖板简介 ========== -->
+    <article id="intro">
+      <h1>1. 覆盖板简介</h1>
+      <p>
+        <strong>链路终端覆盖板</strong>是 GTSWN 的<strong>虚空覆盖板</strong>，无合成配方。
+        由无线网络链路终端右击 GT 机器自动附着（详见
+        <a href="06_wireless_energy_tap_CN.html">06 无线网络链路终端</a>）。
+        覆盖板完全由 NBT 数据驱动，支持跨存档持久化。
+      </p>
+      <ul>
+        <li>虚空覆盖板，无合成配方</li>
+        <li>由无线网络链路终端右击机器自动附着</li>
+        <li>NBT 驱动，跨存档持久化</li>
+        <li><strong>裸覆盖板（无参数时）无效</strong>，必须通过链路终端附着时写入参数才能工作</li>
+      </ul>
+      <blockquote>
+        <p>
+          <strong>注意：</strong>裸覆盖板无参数时不会产生任何效果。只有通过链路终端附着时
+          写入的电压、电流、容量等参数后，覆盖板才能正常工作。
+        </p>
+      </blockquote>
+    </article>
+
+    <!-- ========== 2. 能源覆盖板 ========== -->
+    <article id="energy-cover">
+      <h1>2. 能源覆盖板</h1>
+      <p>
+        <strong>能源覆盖板</strong>（Link Terminal Energy Cover）作为<strong>虚拟电源</strong>，
+        内部维护电容量缓冲池，从无线电网获取能量供机器使用：
+      </p>
+      <ul>
+        <li><strong>容量公式：</strong>V × A × 800 ticks</li>
+        <li><strong>每 tick 行为：</strong>注入 min(V × A, machine_needed, storedEU) EU 到机器</li>
+        <li><strong>补满机制：</strong>每 600 ticks，扣除 (capacity - storedEU) × (1 + 下行损耗) EU 从电网补满</li>
+        <li><strong>立即补满：</strong>配置时（configure 调用）立即从电网补满缓冲池</li>
+        <li><strong>卸载：</strong>移除覆盖板时，剩余缓冲按 (1 - 上行损耗) 返还电网</li>
+      </ul>
+      <table class="param-table">
+        <thead>
+          <tr><th>行为</th><th>触发条件</th><th>能量流向</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>注入能量</td><td>每 tick</td><td>缓冲池 → 机器</td></tr>
+          <tr><td>定期补满</td><td>每 600 ticks</td><td>电网 → 缓冲池（含下行损耗）</td></tr>
+          <tr><td>立即补满</td><td>configure 调用时</td><td>电网 → 缓冲池（含下行损耗）</td></tr>
+          <tr><td>卸载返还</td><td>移除覆盖板</td><td>缓冲池 → 电网（扣除上行损耗）</td></tr>
+        </tbody>
+      </table>
+    </article>
+
+    <!-- ========== 3. 动力覆盖板 ========== -->
+    <article id="dynamo-cover">
+      <h1>3. 动力覆盖板</h1>
+      <p>
+        <strong>动力覆盖板</strong>（Link Terminal Dynamo Cover）作为<strong>虚拟导线</strong>，
+        读取机器输出存入缓冲池，再上送至无线电网：
+      </p>
+      <ul>
+        <li><strong>容量：</strong>Long.MAX_VALUE（2<sup>63</sup> - 1，GT5U MAX Battery）</li>
+        <li><strong>每 tick 行为：</strong>读取 getOutputVoltage / getOutputAmperage，若 V &gt; 0 则取 min(available, V × A) EU</li>
+        <li><strong>尊重底线：</strong>尊重 getMinimumStoredEU() 底线，不会掏空机器内部存储</li>
+        <li><strong>阻断输出：</strong>letsEnergyOut() = false，阻止机器向真实导线输出（防双消耗）</li>
+        <li><strong>上送：</strong>每 600 ticks，缓冲按 (1 - 上行损耗) 上送电网</li>
+        <li><strong>卸载：</strong>移除时剩余缓冲按 (1 - 上行损耗) 返还电网</li>
+      </ul>
+      <table class="param-table">
+        <thead>
+          <tr><th>行为</th><th>触发条件</th><th>能量流向</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>读取输出</td><td>每 tick（V &gt; 0 时）</td><td>机器 → 缓冲池</td></tr>
+          <tr><td>阻断真实导线</td><td>letsEnergyOut() = false</td><td>阻止机器 → 真实导线（防双消耗）</td></tr>
+          <tr><td>定期上送</td><td>每 600 ticks</td><td>缓冲池 → 电网（扣除上行损耗）</td></tr>
+          <tr><td>卸载返还</td><td>移除覆盖板</td><td>缓冲池 → 电网（扣除上行损耗）</td></tr>
+        </tbody>
+      </table>
+    </article>
+
+    <!-- ========== 4. 损耗参数 ========== -->
+    <article id="loss">
+      <h1>4. 损耗参数</h1>
+      <p>链路终端覆盖板的损耗参数设计为<strong>不对称</strong>：</p>
+      <table class="param-table">
+        <thead>
+          <tr><th>参数</th><th>默认值</th><th>范围</th><th>说明</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>下行损耗（DownlinkLossEU）</td>
+            <td>0.15（15%）</td>
+            <td>[0.0, 10.0]</td>
+            <td>电网 → 缓冲池时的能量损耗，电网多扣</td>
+          </tr>
+          <tr>
+            <td>上行损耗（UplinkLossEU）</td>
+            <td>0.0（0%）</td>
+            <td>[0.0, 1.0]</td>
+            <td>缓冲池 → 电网时的能量损耗，默认无损耗</td>
+          </tr>
+        </tbody>
+      </table>
+      <blockquote>
+        <p>
+          <strong>不对称设计说明：</strong>下行有损耗（电网多扣 15%），上行默认无损耗
+          （电网全额增加）。这种设计使得取电有一定成本（防止滥用），而送电无损耗
+          （鼓励能量回收）。
+        </p>
+      </blockquote>
+    </article>
+
+    <!-- ========== 5. 电弧炉特例 ========== -->
+    <article id="arc-furnace">
+      <h1>5. 电弧炉特例</h1>
+      <p>电弧炉（Arc Furnace）有特殊的安培处理逻辑：</p>
+      <ul>
+        <li><strong>单方块电弧炉：</strong>强制 4A</li>
+        <li><strong>识别方式：</strong>recipeMap == RecipeMaps.arcFurnaceRecipes（<strong>非类名判断</strong>）</li>
+      </ul>
+      <blockquote>
+        <p>
+          <strong>设计说明：</strong>通过 RecipeMap 而非类名识别，确保兼容所有使用
+          arcFurnaceRecipes 配方图的机器（包括第三方扩展），而非仅限于原版电弧炉类。
+        </p>
+      </blockquote>
+    </article>
+
+    <!-- ========== 6. 右键配置查看 ========== -->
+    <article id="config-view">
+      <h1>6. 右键配置查看</h1>
+      <p>右键覆盖板可查看当前配置信息：</p>
+      <h3>能源覆盖板</h3>
+      <ul>
+        <li>电压等级</li>
+        <li>电流等级</li>
+        <li>电容量</li>
+        <li>当前缓存</li>
+        <li>距下次补能</li>
+      </ul>
+      <h3>动力覆盖板</h3>
+      <ul>
+        <li>电容量（MAX）</li>
+        <li>当前缓存</li>
+        <li>距下次上传</li>
+      </ul>
+    </article>
+
+    <!-- ========== 7. NBT 字段 ========== -->
+    <article id="nbt">
+      <h1>7. NBT 字段</h1>
+      <h3>能源覆盖板 NBT</h3>
+      <table class="param-table">
+        <thead>
+          <tr><th>字段</th><th>说明</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>voltage</td><td>电压等级</td></tr>
+          <tr><td>amperage</td><td>电流等级</td></tr>
+          <tr><td>capacity</td><td>电容量</td></tr>
+          <tr><td>storedEU</td><td>当前缓存能量</td></tr>
+          <tr><td>ticksSinceLastRefill</td><td>距上次补能的 tick 数</td></tr>
+          <tr><td>configured</td><td>是否已配置（false 时覆盖板无效）</td></tr>
+        </tbody>
+      </table>
+      <h3>动力覆盖板 NBT</h3>
+      <table class="param-table">
+        <thead>
+          <tr><th>字段</th><th>说明</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>storedEU</td><td>当前缓存能量</td></tr>
+          <tr><td>ticksSinceLastUpload</td><td>距上次上传的 tick 数</td></tr>
+          <tr><td>configured</td><td>是否已配置（false 时覆盖板无效）</td></tr>
+        </tbody>
+      </table>
+    </article>
+
+    <!-- ========== 8. 基类行为 ========== -->
+    <article id="base">
+      <h1>8. 基类行为</h1>
+      <p>能源覆盖板与动力覆盖板共享同一基类，以下 6 个布尔方法在基类中统一定义：</p>
+      <table class="param-table">
+        <thead>
+          <tr><th>方法</th><th>返回值</th><th>说明</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>isRedstoneSensitive</td><td>false</td><td>不响应红stone信号</td></tr>
+          <tr><td>allowsCopyPasteTool</td><td>false</td><td>不允许复制粘贴工具</td></tr>
+          <tr><td>allowsTickRateAddition</td><td>false</td><td>不允许调整 tick 速率</td></tr>
+          <tr><td>alwaysLookConnected</td><td>true</td><td>始终显示为已连接状态</td></tr>
+          <tr><td>getMinimumTickRate</td><td>1</td><td>最小 tick 速率为 1</td></tr>
+          <tr><td>hasCoverGUI</td><td>true</td><td>拥有覆盖板 GUI</td></tr>
+        </tbody>
+      </table>
+      <h3>onCoverRemoval 卸载逻辑</h3>
+      <p>覆盖板移除逻辑上提至基类统一处理：</p>
+      <blockquote>
+        <p>
+          <strong>返还公式：</strong>
+          <code>actualAdded = storedEU × (1 - uplinkLossEU)</code>，
+          当 actualAdded &gt; 0 时将剩余缓冲返还电网。
+        </p>
+      </blockquote>
+    </article>
+
+    <!-- ========== 页脚 ========== -->
+    <footer class="site-footer" role="contentinfo">
+      <p>版本 v1.5.13 ｜ GTNH 2.9.0 beta-2 ｜ 非官方模组</p>
+    </footer>
+  </main>
+
+  <!-- 返回顶部按钮 -->
+  <button class="back-to-top" type="button" aria-label="返回顶部">↑</button>
+
+  <!-- 公共脚本 -->
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
