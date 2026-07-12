@@ -1,5 +1,16 @@
 # Admin Commands
 
+> ⚠️ **Important Warning / 重要警告**
+>
+> These commands are **for extreme edge cases only** and should be used by admins (OP level 4). **Do not use them during normal gameplay.**
+>
+> 本页命令**仅限极端特殊情况**下由管理员使用，**普通游玩请勿使用**。
+>
+> - `global_energy_trans` is only for migrating EU after a player's UUID changes (e.g. premium → third-party account) — use normal in-game mechanisms for regular play.
+> - `global_energy_join` is only for explicit multi-player shared grid needs — not required for single-player or regular multiplayer.
+
+---
+
 # 1. Command Overview
 
 GTSWN provides a single admin command root `/gtswn` with 2 subcommands:
@@ -27,6 +38,10 @@ One-shot migration of all EU from the `fromUUID` network to the `toUUID` network
 
 Migrating EU after a player changes accounts (e.g. premium to third-party) causing the UUID to change.
 
+> ⚠️ **For Extreme Edge Cases Only / 极端特殊情况专用**
+>
+> This command is **only for UUID changes** (e.g. account switch) where the EU balance becomes inaccessible. **Do not use during normal play** (including changing devices, reinstalling the game, or server migration) — in these cases the UUID remains unchanged and the EU balance is automatically preserved. Misuse may cause EU data loss or duplication.
+
 ### Parameters
 
 | Parameter | Description |
@@ -34,7 +49,7 @@ Migrating EU after a player changes accounts (e.g. premium to third-party) causi
 | fromUUID | Source player UUID |
 | toUUID | Target player UUID |
 
-### Execution Logic (v1.2.1 fixed version)
+### Execution Logic
 
 1. Read the source network EU balance
 2. Deduct EU from the source network first (`setUserEU(fromUUID, sourceEU.subtract(eu))`)

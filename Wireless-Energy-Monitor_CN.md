@@ -4,7 +4,7 @@
 
 **无线能量监视器**是一台 LV 等级的单方块机器，实时显示无线电网能量状态（每 5 秒采样一次）。它是一台纯信息设备，**不消耗也不产生能量**，仅用于电网监控与红石逻辑输出。
 
-![无线能量监视器方块外观](images/Wireless_Energy_Monitor_CN.png)
+<img src="images/Wireless_Energy_Monitor_CN.png" width="500" alt="无线能量监视器方块外观">
 
 - 等级：LV（Tier 1，外壳贴图 MACHINE_CASINGS[1]）
 - 纯信息设备：不消耗也不产生能量
@@ -33,7 +33,7 @@
 
 ## 3. GUI 详解
 
-![无线能量监视器 GUI 界面](images/Wireless_Energy_Monitor_UI_CN.png)
+<img src="images/Wireless_Energy_Monitor_UI_CN.png" width="500" alt="无线能量监视器 GUI 界面">
 
 **GUI 尺寸：**346 × 181 像素。GUI 基于 ModularUI 2 框架，采用 Flow 列布局，共 10 行（含标题行），从上到下依次排列：
 

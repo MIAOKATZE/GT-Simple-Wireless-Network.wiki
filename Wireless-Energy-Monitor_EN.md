@@ -4,7 +4,7 @@
 
 The **Wireless Energy Monitor** is an LV-tier single-block machine that displays the wireless grid energy status in real time (sampled every 5 seconds). It is a pure information device that **neither consumes nor produces energy**, used only for grid monitoring and redstone logic output.
 
-![Wireless Energy Monitor block appearance](images/Wireless_Energy_Monitor_EN.png)
+<img src="images/Wireless_Energy_Monitor_EN.png" width="500" alt="Wireless Energy Monitor block appearance">
 
 - Tier: LV (Tier 1, casing texture MACHINE_CASINGS[1])
 - Pure information device: does not consume or produce energy
@@ -33,7 +33,7 @@ Craft the Wireless Energy Monitor in a crafting table using this 3×3 matrix:
 
 ## 3. GUI Details
 
-![Wireless Energy Monitor GUI](images/Wireless_Energy_Monitor_UI_EN.png)
+<img src="images/Wireless_Energy_Monitor_UI_EN.png" width="500" alt="Wireless Energy Monitor GUI">
 
 **GUI size:** 346 × 181 pixels. The GUI is built on ModularUI 2 with a Flow column layout, totaling 10 rows (including the title row) from top to bottom:
 

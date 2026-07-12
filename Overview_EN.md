@@ -40,40 +40,27 @@ Required dependencies (runtime / compile-time) are listed below:
 
 > **Note:** Baubles-Expanded is optional. If the player does not install Baubles, the portable monitor still works in the main inventory slots — only the accessory slot placement is unavailable.
 
-## 4. Version Info
+## 4. Module Navigation
 
-Current mod version: **v1.5.13**
-
-GTNH compatibility matrix:
-
-| GTNH Version | GTSWN Version | Maintenance |
-|---|---|---|
-| 2.9.0 beta-2 | 1.0.0+ | ✔️ Maintained |
-| 2.9.0 beta-1 | 1.0.0+ | ✔️ Maintained |
-| 2.8.4 | 0.2.0 | ❌️ Not maintained |
-
-Tech stack: Java 17 → 8 (downgraded via jvmDowngrader) / Minecraft 1.7.10 / Forge 10.13.4.1614.
-
-## 5. Module Navigation
-
-The wiki contains 14 module documents. Click a card to open the corresponding detail page:
+The wiki contains 15 module documents. Click a card to open the corresponding detail page:
 
 - **00** [Project Overview](Overview_EN) — Mod positioning, dependencies, quick start (this page)
 - **01** [Wireless Energy Monitor](Wireless-Energy-Monitor_EN) — LV single-block machine, real-time grid monitoring, 5 redstone modes
 - **02** [Portable Monitor](Portable-Monitor_EN) — Handheld device with auto HUD
 - **03** [Network Info Panel](Network-Info-Panel_EN) — Multi-block display, 4-window trend charts
-- **04** [AE Chart](AE-Chart_EN) — Bind AE items/fluids, dual Y-axis chart
-- **05** [AE Realtime Monitor](AE-Realtime-Monitor_EN) — Multi-item AE monitor, 300s average
-- **06** [Wireless Energy Tap](Wireless-Energy-Tap_EN) — Portable item, connect machines to grid
-- **07** [Link Terminal Covers](Covers_EN) — Void covers, Energy/Power modes
-- **08** [Redstone Control](Redstone-Control_EN) — 5-mode redstone, parametric thresholds
-- **09** [Grid Status Mechanism](Grid-Status-Mechanism_EN) — Sampling, window, silent, reload mechanism
-- **10** [Admin Commands](Admin-Commands_EN) — /gtswn EU transfer and join commands
-- **11** [Configuration](Configuration_EN) — 3 config files detailed
-- **12** [Recipes](Recipes_EN) — 5 crafting recipes
-- **13** [Architecture](Architecture_EN) — Packets, data structures (agent preview)
+- **04** [EU Chart](EU-Chart_EN) — Network Info Panel Tab 1, wireless grid energy trend chart
+- **05** [AE Chart](AE-Chart_EN) — Bind AE items/fluids, dual Y-axis chart
+- **06** [AE Realtime Monitor](AE-Realtime-Monitor_EN) — Multi-item AE monitor, 300s average
+- **07** [Wireless Energy Tap](Wireless-Energy-Tap_EN) — Portable item, connect machines to grid
+- **08** [Link Terminal Covers](Covers_EN) — Void covers, Energy/Power modes
+- **09** [Redstone Control](Redstone-Control_EN) — 5-mode redstone, parametric thresholds
+- **10** [Grid Status Mechanism](Grid-Status-Mechanism_EN) — Sampling, window, silent, reload mechanism
+- **11** [Admin Commands](Admin-Commands_EN) — /gtswn EU transfer and join commands
+- **12** [Configuration](Configuration_EN) — 3 config files detailed
+- **13** [Recipes](Recipes_EN) — 5 crafting recipes
+- **14** [Architecture](Architecture_EN) — Packets, data structures (agent preview)
 
-## 6. Quick Start
+## 5. Quick Start
 
 The following 6 steps let a player build a complete wireless grid monitoring system from scratch.
 

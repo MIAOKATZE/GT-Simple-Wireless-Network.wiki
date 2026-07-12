@@ -123,7 +123,3 @@
 覆盖板移除逻辑上提至基类统一处理：
 
 > **返还公式：** `actualAdded = storedEU × (1 - uplinkLossEU)`，当 actualAdded > 0 时将剩余缓冲返还电网。
-
----
-
-版本 v1.5.13 ｜ GTNH 2.9.0 beta-2 ｜ 非官方模组

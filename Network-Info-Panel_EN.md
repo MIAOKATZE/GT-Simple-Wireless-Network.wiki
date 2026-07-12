@@ -4,13 +4,13 @@
 
 The **Network Info Panel** is the GTSWN multi-block display panel, composed of a main panel and extender panels that can be stitched into **any rectangular size**. It visualizes wireless grid energy trends across multiple time windows: **5 minutes / 1 hour / 8 hours / 24 hours**.
 
-![Network Info Panel appearance](images/Network Info Panel_EN.png)
+<img src="images/Network Info Panel_EN.png" width="600" alt="Network Info Panel appearance">
 
-![Network all-weather monitoring illustration](images/Network Info Panel_L_EN.png)
+<img src="images/Network Info Panel_L_EN.png" width="600" alt="Network all-weather monitoring illustration">
 
 - Multi-block display panel; main panel + extender panels form any rectangular size
 - 4 time windows: 5m / 1h / 8h / 24h
-- Uses **Fritsch-Carlson monotone cubic Hermite spline** for smooth rendering (v1.5.10 replaced Catmull-Rom)
+- Uses **Fritsch-Carlson monotone cubic Hermite spline** for smooth rendering
 - Supports per-player UUID data sharing across multiple screens
 - 3 tabs: EU Network / AE Chart / AE Realtime Monitor
 - Configurable screen background color, spline smoothing, display mode, etc.
@@ -69,11 +69,11 @@ The 12th 5m point enters both the 5m set and the 1h set (the 5m set never skips 
 
 ## 5. Spline Curve
 
-The trend line uses the **Fritsch-Carlson monotone cubic Hermite spline** (v1.5.10 replaced Catmull-Rom):
+The trend line uses the **Fritsch-Carlson monotone cubic Hermite spline**:
 
-- **Algorithm:** `monotoneCubicPath` method implements Fritsch-Carlson monotone cubic Hermite spline
-- **Monotonicity:** preserves monotonicity, avoids overshoot (removed v1.5.9 local envelope limit)
-- **Endpoint handling:** natural first/last derivatives, no [0,1] hard clamp
+- **Algorithm:** `monotoneCubicPath` implements Fritsch-Carlson monotone cubic Hermite spline
+- **Monotonicity:** preserves monotonicity, avoids overshoot
+- **Endpoints:** natural end derivatives, no [0,1] hard clamp
 - **Smoothing parameter:** 0-12
 
 | smoothing | Segments | Description |
@@ -83,7 +83,7 @@ The trend line uses the **Fritsch-Carlson monotone cubic Hermite spline** (v1.5.
 
 ## 6. Display Modes
 
-The info panel supports 3 display modes (introduced v1.4.14, extended to three states in v1.5.10):
+The info panel supports 3 display modes:
 
 | Mode | Name | Example |
 |---|---|---|
@@ -91,7 +91,7 @@ The info panel supports 3 display modes (introduced v1.4.14, extended to three s
 | 1 | Scientific notation | 1.23E6 |
 | 2 | Metric notation | 1.23K |
 
-**Metric mode details (v1.5.13):** Main display call points use 2 decimals (e.g. 1.23K, 999.00); axis Y tick labels keep no decimals (e.g. 1K) to avoid long labels; negative numbers uniformly use prefix minus (`-1.23K`). In scientific mode, small values (< 10000.0) auto-fallback to normal display.
+**Metric mode details:** Main display call points use 2 decimals (e.g. 1.23K, 999.00); axis Y tick labels keep no decimals (e.g. 1K) to avoid long labels; negative numbers uniformly use prefix minus (`-1.23K`). In scientific mode, small values (< 10000.0) auto-fallback to normal display.
 
 ## 7. Multi-Screen Sharing
 
@@ -182,13 +182,13 @@ The info panel GUI has 3 tab buttons at the top (IDs 100/101/102) for switching 
 
 | Tab | Name | Content |
 |---|---|---|
-| Tab 1 | EU Network | EU trend chart & brief (5m/1h/8h/24h window switching, trend line, axes, brief area) |
-| Tab 2 | AE Chart | Bind AE item/fluid, dual Y-axis trend chart (see [Module 04](AE-Chart_EN)) |
-| Tab 3 | AE Realtime Monitor | Multi-item AE monitor list, 300s average (see [Module 05](AE-Realtime-Monitor_EN)) |
+| Tab 1 | EU Network | EU trend chart & brief (5m/1h/8h/24h window switching, trend line, axes, brief area, see [Module 04](EU-Chart_EN)) |
+| Tab 2 | AE Chart | Bind AE item/fluid, dual Y-axis trend chart (see [Module 05](AE-Chart_EN)) |
+| Tab 3 | AE Realtime Monitor | Multi-item AE monitor list, 300s average (see [Module 06](AE-Realtime-Monitor_EN)) |
 
 ### Right-click Configuration
 
-Right-click the panel with an item in hand for quick config (since v1.5.1):
+Right-click the panel with an item in hand for quick config:
 
 - EU tab + any item: opens GUI (original behavior)
 - AE Chart tab + fluid container: binds fluid

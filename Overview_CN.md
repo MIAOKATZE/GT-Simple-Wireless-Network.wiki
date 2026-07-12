@@ -40,40 +40,27 @@ GTSWN 围绕无线 EU 网络提供三大核心功能：
 
 > **说明：**Baubles-Expanded 为可选依赖。若玩家未安装 Baubles，便携监测终端仍可放入背包主槽位正常工作，仅失去饰品栏放置能力。
 
-## 4. 版本信息
+## 4. 模块导航
 
-当前模组版本：**v1.5.13**
-
-GTNH 兼容性矩阵：
-
-| GTNH 版本 | GTSWN 版本 | 维护状态 |
-|---|---|---|
-| 2.9.0 beta-2 | 1.0.0+ | ✔️ 维护中 |
-| 2.9.0 beta-1 | 1.0.0+ | ✔️ 维护中 |
-| 2.8.4 | 0.2.0 | ❌️ 不再维护 |
-
-技术栈：Java 17 → 8（通过 jvmDowngrader 降级）/ Minecraft 1.7.10 / Forge 10.13.4.1614。
-
-## 5. 模块导航
-
-Wiki 共 14 个模块文档，点击卡片进入对应模块详情：
+Wiki 共 15 个模块文档，点击卡片进入对应模块详情：
 
 - **00** [项目总览](Overview_CN) — 项目定位、依赖、快速上手（本页）
 - **01** [无线能量监视器](Wireless-Energy-Monitor_CN) — LV 单方块机器，实时监控电网能量，5 种红石模式
 - **02** [便携无线监测终端](Portable-Monitor_CN) — 手持设备，背包内自动显示 HUD
 - **03** [网络信息屏与拓展屏](Network-Info-Panel_CN) — 多方块显示面板，4 时间窗口走势图
-- **04** [AE 走势图](AE-Chart_CN) — 绑定 AE 物品 / 流体，双 Y 轴趋势图
-- **05** [AE 实时监测](AE-Realtime-Monitor_CN) — 多物品 AE 监控列表，300s 均值
-- **06** [无线网络链路终端](Wireless-Energy-Tap_CN) — 便携物品，将机器接入无线电网
-- **07** [链路终端覆盖板](Covers_CN) — 虚空覆盖板，能源 / 动力两种
-- **08** [红石控制系统](Redstone-Control_CN) — 5 模式红石输出，参数化阈值
-- **09** [电网状态计算机制](Grid-Status-Mechanism_CN) — 采样、窗口、静默、重载机制
-- **10** [管理员命令](Admin-Commands_CN) — /gtswn EU 迁移与网络加入命令
-- **11** [配置文件](Configuration_CN) — 3 个配置文件详解
-- **12** [合成配方](Recipes_CN) — 5 个工作台合成配方
-- **13** [架构与接口](Architecture_CN) — 网络包、数据结构、MTE ID（agent 预览）
+- **04** [EU 走势图](EU-Chart_CN) — 网络信息屏标签页 1，无线电网能量趋势图
+- **05** [AE 走势图](AE-Chart_CN) — 绑定 AE 物品 / 流体，双 Y 轴趋势图
+- **06** [AE 实时监测](AE-Realtime-Monitor_CN) — 多物品 AE 监控列表，300s 均值
+- **07** [无线网络链路终端](Wireless-Energy-Tap_CN) — 便携物品，将机器接入无线电网
+- **08** [链路终端覆盖板](Covers_CN) — 虚空覆盖板，能源 / 动力两种
+- **09** [红石控制系统](Redstone-Control_CN) — 5 模式红石输出，参数化阈值
+- **10** [电网状态计算机制](Grid-Status-Mechanism_CN) — 采样、窗口、静默、重载机制
+- **11** [管理员命令](Admin-Commands_CN) — /gtswn EU 迁移与网络加入命令
+- **12** [配置文件](Configuration_CN) — 3 个配置文件详解
+- **13** [合成配方](Recipes_CN) — 5 个工作台合成配方
+- **14** [架构与接口](Architecture_CN) — 网络包、数据结构、MTE ID（agent 预览）
 
-## 6. 快速上手
+## 5. 快速上手
 
 以下 6 步可让玩家从零搭建一套完整的无线电网监控系统。
 

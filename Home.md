@@ -4,8 +4,6 @@
 >
 > 欢迎来到 GT-Simple-Wireless-Network Wiki！
 
-**版本 / Version**: v1.5.13  
-**GTNH**: 2.9.0 beta-2  
 **类型 / Type**: 非官方模组 / Unofficial mod
 
 ---
@@ -31,16 +29,17 @@ GT-Simple-Wireless-Network (GTSWN) is a GregTech New Horizons mod that adds **wi
 | 01 | 无线能量监视器 | [Wireless-Energy-Monitor_CN](Wireless-Energy-Monitor_CN) |
 | 02 | 便携无线监测终端 | [Portable-Monitor_CN](Portable-Monitor_CN) |
 | 03 | 网络信息屏与拓展屏 | [Network-Info-Panel_CN](Network-Info-Panel_CN) |
-| 04 | AE 走势图 | [AE-Chart_CN](AE-Chart_CN) |
-| 05 | AE 实时监测 | [AE-Realtime-Monitor_CN](AE-Realtime-Monitor_CN) |
-| 06 | 无线网络链路终端 | [Wireless-Energy-Tap_CN](Wireless-Energy-Tap_CN) |
-| 07 | 链路终端覆盖板 | [Covers_CN](Covers_CN) |
-| 08 | 红石控制系统 | [Redstone-Control_CN](Redstone-Control_CN) |
-| 09 | 电网状态计算机制 | [Grid-Status-Mechanism_CN](Grid-Status-Mechanism_CN) |
-| 10 | 管理员命令 | [Admin-Commands_CN](Admin-Commands_CN) |
-| 11 | 配置文件 | [Configuration_CN](Configuration_CN) |
-| 12 | 合成配方 | [Recipes_CN](Recipes_CN) |
-| 13 | 架构与接口 | [Architecture_CN](Architecture_CN) |
+| 04 | EU 走势图 | [EU-Chart_CN](EU-Chart_CN) |
+| 05 | AE 走势图 | [AE-Chart_CN](AE-Chart_CN) |
+| 06 | AE 实时监测 | [AE-Realtime-Monitor_CN](AE-Realtime-Monitor_CN) |
+| 07 | 无线网络链路终端 | [Wireless-Energy-Tap_CN](Wireless-Energy-Tap_CN) |
+| 08 | 链路终端覆盖板 | [Covers_CN](Covers_CN) |
+| 09 | 红石控制系统 | [Redstone-Control_CN](Redstone-Control_CN) |
+| 10 | 电网状态计算机制 | [Grid-Status-Mechanism_CN](Grid-Status-Mechanism_CN) |
+| 11 | 管理员命令 | [Admin-Commands_CN](Admin-Commands_CN) |
+| 12 | 配置文件 | [Configuration_CN](Configuration_CN) |
+| 13 | 合成配方 | [Recipes_CN](Recipes_CN) |
+| 14 | 架构与接口 | [Architecture_CN](Architecture_CN) |
 
 ### English Version / 英文版
 
@@ -50,16 +49,17 @@ GT-Simple-Wireless-Network (GTSWN) is a GregTech New Horizons mod that adds **wi
 | 01 | Wireless Energy Monitor | [Wireless-Energy-Monitor_EN](Wireless-Energy-Monitor_EN) |
 | 02 | Portable Monitor | [Portable-Monitor_EN](Portable-Monitor_EN) |
 | 03 | Network Info Panel | [Network-Info-Panel_EN](Network-Info-Panel_EN) |
-| 04 | AE Chart | [AE-Chart_EN](AE-Chart_EN) |
-| 05 | AE Realtime Monitor | [AE-Realtime-Monitor_EN](AE-Realtime-Monitor_EN) |
-| 06 | Wireless Energy Tap | [Wireless-Energy-Tap_EN](Wireless-Energy-Tap_EN) |
-| 07 | Covers | [Covers_EN](Covers_EN) |
-| 08 | Redstone Control | [Redstone-Control_EN](Redstone-Control_EN) |
-| 09 | Grid Status Mechanism | [Grid-Status-Mechanism_EN](Grid-Status-Mechanism_EN) |
-| 10 | Admin Commands | [Admin-Commands_EN](Admin-Commands_EN) |
-| 11 | Configuration | [Configuration_EN](Configuration_EN) |
-| 12 | Recipes | [Recipes_EN](Recipes_EN) |
-| 13 | Architecture | [Architecture_EN](Architecture_EN) |
+| 04 | EU Chart | [EU-Chart_EN](EU-Chart_EN) |
+| 05 | AE Chart | [AE-Chart_EN](AE-Chart_EN) |
+| 06 | AE Realtime Monitor | [AE-Realtime-Monitor_EN](AE-Realtime-Monitor_EN) |
+| 07 | Wireless Energy Tap | [Wireless-Energy-Tap_EN](Wireless-Energy-Tap_EN) |
+| 08 | Covers | [Covers_EN](Covers_EN) |
+| 09 | Redstone Control | [Redstone-Control_EN](Redstone-Control_EN) |
+| 10 | Grid Status Mechanism | [Grid-Status-Mechanism_EN](Grid-Status-Mechanism_EN) |
+| 11 | Admin Commands | [Admin-Commands_EN](Admin-Commands_EN) |
+| 12 | Configuration | [Configuration_EN](Configuration_EN) |
+| 13 | Recipes | [Recipes_EN](Recipes_EN) |
+| 14 | Architecture | [Architecture_EN](Architecture_EN) |
 
 ---
 

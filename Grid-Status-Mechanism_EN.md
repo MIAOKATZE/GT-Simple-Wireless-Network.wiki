@@ -61,9 +61,9 @@ When the grid remains silent (all sampled values identical) for **300 seconds (6
 4. If the value is still the same, only the last point's tick is updated
 
 - The `longTermSilent` flag is persisted to NBT (MTE) / memory (HUD)
-- **v1.3.2 fix:** retaining the last point avoids size=1 triggering a "Calculating..." loop
+- **Last-point retention:** avoids size=1 triggering a "Calculating..." loop
 
-> **v1.3.2 fix note:** Previously, when the first differing sample arrived after long-silent, the dataset could be reset to size=1, triggering a "Calculating..." display loop. After the fix, the last point is retained so size=2 and the slope can be computed immediately.
+> **Last-point retention note:** Previously, when the first differing sample arrived after long-silent, the dataset could be reset to size=1, triggering a "Calculating..." display loop. After the fix, the last point is retained so size=2 and the slope can be computed immediately.
 
 # 6. Reload Handling
 

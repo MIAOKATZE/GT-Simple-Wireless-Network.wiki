@@ -4,9 +4,9 @@
 
 The **Portable Wireless Network Monitor** is a handheld device that **auto-displays a HUD when in your inventory (including any Baubles accessory slot)**, showing real-time wireless grid energy, EU/t change rate, and GT power tier. **No block needs to be placed.**
 
-![Portable Monitor HUD - charging state](images/README-Portable_Wireless_Network_Monitor-EN1.png)
+<img src="images/README-Portable_Wireless_Network_Monitor-EN1.png" width="400" alt="Portable Monitor HUD - charging state">
 
-![Portable Monitor HUD - discharging state](images/README-Portable_Wireless_Network_Monitor-EN1.png)
+<img src="images/README-Portable_Wireless_Network_Monitor-EN1.png" width="400" alt="Portable Monitor HUD - discharging state">
 
 - Handheld device; HUD auto-displayed when in inventory (incl. Baubles slots)
 - Real-time display of wireless grid energy, EU/t change rate, GT power tier
@@ -72,7 +72,7 @@ Both average EU/t and realtime EU/t come with a GT-style power tier display, for
 
 ### Grid Status Four Branches
 
-The HUD grid status display is unified with the Wireless Energy Monitor (since v1.3.0):
+The HUD grid status display is unified with the Wireless Energy Monitor:
 
 - `size < 2`: Network status: Calculating... (title cyan §b + calculating orange §6)
 - `eut == 0`: 0 EU/t (Silent) or 0 EU/t (Long-Term Silent, dark gray §8)
@@ -85,7 +85,7 @@ The HUD grid status display is unified with the Wireless Energy Monitor (since v
 |---|---|---|
 | HUD X coord | screenWidth/2 + 91 + hudXOffset | Based on screen width & config offset |
 | HUD Y coord | screenHeight - 54 - hudYOffset | Based on screen height & config offset (positive = up) |
-| HUD update interval | 100 ticks (5 s) | Unified with Wireless Energy Monitor (since v1.3.0) |
+| HUD update interval | 100 ticks (5 s) | Unified with Wireless Energy Monitor |
 | Inventory scan interval | 20 ticks (1 s) | Detects whether the inventory contains a portable monitor |
 | Semitransparent bg color | 0x80000000 | 50% transparent black |
 | Font scale | Config.hudScale | Scaled around (hudX, hudY) as origin |

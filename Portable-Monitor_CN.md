@@ -4,9 +4,9 @@
 
 **便携无线监测终端**是一个手持设备，**放入背包（含任意 Baubles 饰品栏）后自动显示 HUD**，实时显示无线电网能量、EU/t 变化率与 GT 功率等级。**无需放置任何方块**。
 
-![便携监测终端 HUD - 充电状态](images/README-Portable_Wireless_Network_Monitor-CN1.png)
+<img src="images/README-Portable_Wireless_Network_Monitor-CN1.png" width="400" alt="便携监测终端 HUD - 充电状态">
 
-![便携监测终端 HUD - 放电状态](images/README-Portable_Wireless_Network_Monitor-CN2.png)
+<img src="images/README-Portable_Wireless_Network_Monitor-CN2.png" width="400" alt="便携监测终端 HUD - 放电状态">
 
 - 手持设备，背包内（含 Baubles 饰品栏）自动显示 HUD
 - 实时显示无线电网能量、EU/t 变化率、GT 功率等级
@@ -72,7 +72,7 @@ HUD 显示三行信息（从上到下）：
 
 ### 电网状态四分支
 
-HUD 电网状态显示与无线能量监视器统一（v1.3.0 起）：
+HUD 电网状态显示与无线能量监视器统一：
 
 - `size < 2`：网络状态：计算中...（标题青色 §b + 计算中橙黄 §6）
 - `eut == 0`：0 EU/t（静默）或 0 EU/t（长期静默，深灰 §8）
@@ -85,7 +85,7 @@ HUD 电网状态显示与无线能量监视器统一（v1.3.0 起）：
 |---|---|---|
 | HUD X 坐标 | screenWidth/2 + 91 + hudXOffset | 基于屏幕宽度与配置偏移 |
 | HUD Y 坐标 | screenHeight - 54 - hudYOffset | 基于屏幕高度与配置偏移（正值上移） |
-| HUD 更新间隔 | 100 ticks（5 秒） | 与无线能量监视器统一（v1.3.0 起） |
+| HUD 更新间隔 | 100 ticks（5 秒） | 与无线能量监视器统一 |
 | 背包遍历间隔 | 20 ticks（1 秒） | 检测背包内是否有便携监测终端 |
 | 半透明背景色 | 0x80000000 | 50% 透明黑 |
 | 字体缩放 | Config.hudScale | 以 (hudX, hudY) 为原点缩放 |

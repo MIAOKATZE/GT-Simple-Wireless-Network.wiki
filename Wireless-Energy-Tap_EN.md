@@ -4,16 +4,16 @@
 
 The **Wireless Energy Tap** is a portable item used to **connect any machine to the wireless EU network**. When the player right-clicks a GT machine with it, the corresponding link terminal cover (energy or power) is automatically attached, eliminating the need to craft covers manually. Supports Energy (energy link) and Power (power link) dual-mode switching, with dynamic textures reflecting the current mode.
 
-![Wireless Energy Tap appearance](images/README-Portable_Wireless_Network_Tap.jpg)
+<img src="images/README-Portable_Wireless_Network_Tap.jpg" width="400" alt="Wireless Energy Tap appearance">
 
 - Portable item, connects any machine to the wireless EU network
 - **Shift + Right-click** to switch Energy / Power modes
 - Right-click a machine to auto-attach the corresponding cover
 - Dynamic texture reflects current mode (Energy yellow / Power purple)
 
-![Energy mode texture](images/Portable_Wireless_Network_Tap_E.png)
+<img src="images/Portable_Wireless_Network_Tap_E.png" width="200" alt="Energy mode texture">
 
-![Power mode texture](images/Portable_Wireless_Network_Tap_P.png)
+<img src="images/Portable_Wireless_Network_Tap_P.png" width="200" alt="Power mode texture">
 
 ## 2. Crafting Recipe
 
@@ -90,7 +90,3 @@ Item NBT fields of the Wireless Energy Tap:
 | OutputMode | boolean | Current mode (false = Energy / true = Power) |
 | LastUseTime | long | Last use timestamp, used for anti-repeat interval check |
 | BindNotifyCount | int | Bind notification count, stops notifying after reaching MAX_BIND_NOTIFY (10) |
-
----
-
-Version v1.5.13 ｜ GTNH 2.9.0 beta-2 ｜ Unofficial Mod

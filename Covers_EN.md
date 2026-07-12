@@ -123,7 +123,3 @@ The Energy Cover and Dynamo Cover share a common base class. The following 6 boo
 The cover removal logic is lifted to the base class for unified handling:
 
 > **Return formula:** `actualAdded = storedEU × (1 - uplinkLossEU)`, when actualAdded > 0, the remaining buffer is returned to the grid.
-
----
-
-Version v1.5.13 ｜ GTNH 2.9.0 beta-2 ｜ Unofficial Mod

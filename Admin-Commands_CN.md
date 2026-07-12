@@ -1,5 +1,16 @@
 # 管理员命令
 
+> ⚠️ **重要警告 / Important Warning**
+>
+> 本页命令**仅限极端特殊情况**下由管理员（OP 等级 4）使用，**普通游玩请勿使用**。
+>
+> These commands are **for extreme edge cases only** and should be used by admins (OP level 4). **Do not use them during normal gameplay.**
+>
+> - `global_energy_trans` 仅用于玩家换账户（正版转第三方等）导致 UUID 变化后迁移 EU——日常游玩请使用游戏内正常机制。
+> - `global_energy_join` 仅用于多人共享电网的明确需求——单机或普通多人游玩无需使用。
+
+---
+
 # 1. 命令概览
 
 GTSWN 提供一个管理员命令根节点 `/gtswn`，含 2 个子命令：
@@ -27,6 +38,10 @@ GTSWN 提供一个管理员命令根节点 `/gtswn`，含 2 个子命令：
 
 玩家换账户（正版转第三方等）导致 UUID 变化后迁移 EU。
 
+> ⚠️ **极端特殊情况专用 / For Extreme Edge Cases Only**
+>
+> 此命令**仅用于 UUID 变更**（如换账户）导致 EU 余额无法找回的极端情况。**普通游玩（包括换设备、重装游戏、服务器迁移等）请勿使用**——这些情况下 UUID 不变，EU 余额会自动保留。误用可能导致 EU 数据丢失或重复。
+
 ### 参数
 
 | 参数 | 说明 |
@@ -34,7 +49,7 @@ GTSWN 提供一个管理员命令根节点 `/gtswn`，含 2 个子命令：
 | fromUUID | 源玩家 UUID |
 | toUUID | 目标玩家 UUID |
 
-### 执行逻辑（v1.2.1 修复版）
+### 执行逻辑
 
 1. 读取源网络 EU 余额
 2. 先扣除源网络 EU（`setUserEU(fromUUID, sourceEU.subtract(eu))`）

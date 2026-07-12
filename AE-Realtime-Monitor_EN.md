@@ -4,7 +4,7 @@
 
 **AE Realtime Monitor** is the tab 3 feature of the Network Info Panel, capable of **simultaneously monitoring multiple AE items/fluids** in a scrollable list. Each row displays an item's icon, name, amount, real-time change, and 300s average change, with a remove button for easy management of key resources in the AE network.
 
-![AE Realtime Monitor interface](images/Network Info Panel_AE2.png)
+<img src="images/Network Info Panel_AE2.png" width="600" alt="AE Realtime Monitor interface">
 
 - Simultaneously monitor multiple AE items/fluids in a scrollable list
 - Located in Network Info Panel **tab 3**
@@ -107,7 +107,3 @@ GUI geometry parameters for the AE Realtime Monitor list (used for layout calcul
 | Amount | listLeft + 110 | Amount column start X |
 | Real-time | listLeft + 170 | Real-time change column start X |
 | Average | listLeft + 260 | 300s average change column start X |
-
----
-
-Version v1.5.13 ｜ GTNH 2.9.0 beta-2 ｜ Unofficial Mod

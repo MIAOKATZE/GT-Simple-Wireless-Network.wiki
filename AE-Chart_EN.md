@@ -4,7 +4,7 @@
 
 **AE Chart** is the tab 2 feature of the Network Info Panel, used to bind specific items or fluids from an AE (Applied Energistics) network and **visualize amount and rate trends**. The dual Y-axis chart simultaneously displays the current stored amount and the real-time change rate, with 4 time windows for viewing trends across different time spans.
 
-![AE Chart interface](images/Network Info Panel_AE1.png)
+<img src="images/Network Info Panel_AE1.png" width="600" alt="AE Chart interface">
 
 - Bind specific items or fluids from the AE network to visualize amount and rate trends
 - Located in Network Info Panel **tab 2** (click the "AE Chart" tab to switch)
@@ -102,7 +102,3 @@ Color constants used by the AE Chart:
 | Rate line | 0xFF7A18 | Orange | Right axis rate trend line; same color as EU/t line |
 | Axis | 0x4E5964 | Dark gray | Chart axis lines |
 | Tick marks | 0x6A7680 | Gray | Axis tick labels |
-
----
-
-Version v1.5.13 ｜ GTNH 2.9.0 beta-2 ｜ Unofficial Mod

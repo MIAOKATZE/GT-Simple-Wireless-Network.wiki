@@ -72,7 +72,7 @@
 - **进入输出：**锚定值 < 参数2 → 输出
 - **退出输出：**输出后，锚定值 > 参数1 → 取消输出
 
-> **v1.2.1 修复：**`getGeneralRS`（用于 GUI 预览/查询）与 `updateRedstoneOutput`（用于实际红石输出更新）此前逻辑不一致，已统一为同一套滞后判定逻辑，确保 GUI 预览与实际输出行为完全一致。
+> **逻辑统一说明：**`getGeneralRS`（用于 GUI 预览/查询）与 `updateRedstoneOutput`（用于实际红石输出更新）此前逻辑不一致，已统一为同一套滞后判定逻辑，确保 GUI 预览与实际输出行为完全一致。
 
 # 6. 重载延迟
 
@@ -89,4 +89,4 @@
 
 无线能量监视器 GUI 界面（含红石模式与参数配置区域）：
 
-![无线能量监视器 GUI 界面](images/Wireless_Energy_Monitor_UI_CN.png)
+<img src="images/Wireless_Energy_Monitor_UI_CN.png" width="500" alt="无线能量监视器 GUI 界面">

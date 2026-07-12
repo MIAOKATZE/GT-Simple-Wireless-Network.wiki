@@ -72,7 +72,7 @@ Modes 3 and 4 introduce a dual-threshold hysteresis mechanism to prevent the red
 - **Enter output:** anchor value < param2 → output
 - **Exit output:** once outputting, anchor value > param1 → cancel output
 
-> **v1.2.1 fix:** `getGeneralRS` (used for GUI preview/queries) and `updateRedstoneOutput` (used for actual redstone output updates) previously diverged in logic. They have been unified into a single hysteresis decision logic so the GUI preview matches the actual output behavior exactly.
+> **Logic Unification Note:** `getGeneralRS` (used for GUI preview/queries) and `updateRedstoneOutput` (used for actual redstone output updates) previously diverged in logic. They have been unified into a single hysteresis decision logic so the GUI preview matches the actual output behavior exactly.
 
 # 6. Reload Delay
 
@@ -89,4 +89,4 @@ When the grid undergoes a **long reload (> 10 s)** that triggers a cold start, t
 
 Wireless Energy Monitor GUI (including redstone mode and parameter configuration area):
 
-![Wireless Energy Monitor GUI](images/Wireless_Energy_Monitor_UI_EN.png)
+<img src="images/Wireless_Energy_Monitor_UI_EN.png" width="500" alt="Wireless Energy Monitor GUI">

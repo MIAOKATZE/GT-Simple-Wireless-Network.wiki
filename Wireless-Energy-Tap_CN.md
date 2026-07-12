@@ -4,16 +4,16 @@
 
 **无线网络链路终端**是一个便携物品，用于将**任意机器连接到无线 EU 网络**。玩家手持它右键 GT 机器时，会自动附着对应的链路终端覆盖板（能源或动力），无需手动合成覆盖板。支持 Energy（能源链接）与 Power（动力链接）双模式切换，动态纹理反映当前模式。
 
-![无线网络链路终端外观](images/README-Portable_Wireless_Network_Tap.jpg)
+<img src="images/README-Portable_Wireless_Network_Tap.jpg" width="400" alt="无线网络链路终端外观">
 
 - 便携物品，将任意机器连接到无线 EU 网络
 - **Shift + 右键**切换 Energy / Power 模式
 - 右键机器自动附着对应覆盖板
 - 动态纹理反映当前模式（Energy 黄色 / Power 紫色）
 
-![Energy 模式纹理](images/Portable_Wireless_Network_Tap_E.png)
+<img src="images/Portable_Wireless_Network_Tap_E.png" width="200" alt="Energy 模式纹理">
 
-![Power 模式纹理](images/Portable_Wireless_Network_Tap_P.png)
+<img src="images/Portable_Wireless_Network_Tap_P.png" width="200" alt="Power 模式纹理">
 
 ## 2. 合成配方
 
@@ -90,7 +90,3 @@
 | OutputMode | boolean | 当前模式（false = Energy 能源 / true = Power 动力） |
 | LastUseTime | long | 上次使用时间，用于防重复触发间隔判断 |
 | BindNotifyCount | int | 绑定提示计数，达到 MAX_BIND_NOTIFY (10) 后不再提示 |
-
----
-
-版本 v1.5.13 ｜ GTNH 2.9.0 beta-2 ｜ 非官方模组

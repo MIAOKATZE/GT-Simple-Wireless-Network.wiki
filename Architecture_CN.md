@@ -8,7 +8,6 @@
 |---|---|
 | modId | `gtswn` |
 | modName | `GTSimpleWirelessNetwork` |
-| 版本 | 1.5.13 |
 | Minecraft | 1.7.10 |
 | Forge | 10.13.4.1614 |
 | Java | 17 → 8（jvmDowngrader 降级） |
@@ -216,15 +215,14 @@ GTSWN 使用 Gradle Kotlin DSL + GTNH Convention 插件（`com.gtnewhorizons.gtn
 
 | 文件名 | 说明 |
 |---|---|
-| `gtswn-1.5.13.jar` | 主 jar（发布版，Java 8 字节码） |
-| `gtswn-1.5.13-dev.jar` | 开发 jar（含源码与调试信息） |
-| `gtswn-1.5.13-sources.jar` | 源码 jar |
+| `gtswn-<version>.jar` | 主 jar（发布版，Java 8 字节码） |
+| `gtswn-<version>-dev.jar` | 开发 jar（含源码与调试信息） |
+| `gtswn-<version>-sources.jar` | 源码 jar |
 
 ### 6.2 构建配置关键项
 
 | 配置项 | 值 | 说明 |
 |---|---|---|
 | `enableModernJavaSyntax` | `jvmDowngrader` | 用 Java 17 语法编写，降级到 Java 8 字节码 |
-| `RELEASE_VERSION` | 1.5.13 | 强制版本号（优先于 git 派生） |
 | `gtnh.modules.gitVersion` | false | 禁用 gitVersion 模块 |
 | `generateGradleTokenClass` | `com.miaokatze.gtswn.Tags` | 生成版本 token 类 |

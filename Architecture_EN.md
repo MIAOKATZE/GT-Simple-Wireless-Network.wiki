@@ -8,7 +8,6 @@ This section lists the core metadata of the GTSWN mod for quick version and depe
 |---|---|
 | modId | `gtswn` |
 | modName | `GTSimpleWirelessNetwork` |
-| Version | 1.5.13 |
 | Minecraft | 1.7.10 |
 | Forge | 10.13.4.1614 |
 | Java | 17 → 8 (jvmDowngrader downgrade) |
@@ -216,15 +215,14 @@ Build artifacts are located in the `build/libs/` directory:
 
 | Filename | Description |
 |---|---|
-| `gtswn-1.5.13.jar` | Main jar (release, Java 8 bytecode) |
-| `gtswn-1.5.13-dev.jar` | Dev jar (includes source and debug info) |
-| `gtswn-1.5.13-sources.jar` | Sources jar |
+| `gtswn-<version>.jar` | Main jar (release, Java 8 bytecode) |
+| `gtswn-<version>-dev.jar` | Dev jar (includes source and debug info) |
+| `gtswn-<version>-sources.jar` | Sources jar |
 
 ### 6.2 Key Build Configuration
 
 | Config Item | Value | Description |
 |---|---|---|
 | `enableModernJavaSyntax` | `jvmDowngrader` | Written in Java 17 syntax, downgraded to Java 8 bytecode |
-| `RELEASE_VERSION` | 1.5.13 | Forced version (overrides git-derived version) |
 | `gtnh.modules.gitVersion` | false | Disable gitVersion module |
 | `generateGradleTokenClass` | `com.miaokatze.gtswn.Tags` | Generate version token class |
