@@ -77,7 +77,7 @@ GT-Simple-Wireless-Network (GTSWN) is a GregTech New Horizons mod that adds **wi
 1. **Craft Portable Monitor**: See [Recipes](Recipes_EN) to get the Portable Wireless Network Monitor; place in inventory for HUD display
 2. **Craft Wireless Energy Monitor**: Place the block machine for real-time grid monitoring with 5 redstone modes
 3. **Craft Wireless Energy Tap**: Right-click machines to install covers and connect them to the wireless grid
-4. **Craft Network Info Panel**: Multi-block display panel visualizing energy trends (5m/1h/8h/24h)
+4. **Craft Network Info Panel**: Multi-block display panel visualizing energy trends (5m/1h/8h/24h/7d/1M/3M/1Y)
 
 ---
 
@@ -87,7 +87,7 @@ GT-Simple-Wireless-Network (GTSWN) is a GregTech New Horizons mod that adds **wi
 |---|---|
 | 📊 实时监控 / Real-time Monitoring | 每 5 秒采样电网能量，显示 EU/t 变化率与 GT 电压等级 / Sample grid energy every 5s, display EU/t rate and GT voltage tier |
 | 🔴 红石控制 / Redstone Control | 5 种模式（关闭/高电平/低电平/正向滞后/反向滞后），参数化阈值 / 5 modes (Off/High/Low/High-Hysteresis/Low-Hysteresis) with parametric thresholds |
-| 📈 趋势图表 / Trend Charts | 4 时间窗口（5m/1h/8h/24h），Fritsch-Carlson 单调三次 Hermite 样条曲线 / 4 time windows, Fritsch-Carlson monotone cubic Hermite spline |
+| 📈 趋势图表 / Trend Charts | 8 时间窗口（5m/1h/8h/24h/7d/1M/3M/1Y），自然比例流入计数链 12→8→3→7→4→3→4，Fritsch-Carlson 单调三次 Hermite 样条曲线 / 8 time windows, natural-ratio inflow chain 12→8→3→7→4→3→4, Fritsch-Carlson monotone cubic Hermite spline |
 | 🔗 无线接入 / Wireless Tap | 将任意机器接入无线电网，能源/动力两种模式 / Connect any machine to wireless grid, Energy/Power modes |
 | 🎒 便携 HUD / Portable HUD | 背包内自动显示，支持 Baubles 饰品栏 / Auto-display in inventory, supports Baubles |
 | 📦 AE2 集成 / AE2 Integration | AE 物品/流体走势图与实时监控列表 / AE item/fluid trend chart and realtime monitor list |
