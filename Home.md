@@ -40,6 +40,7 @@ GT-Simple-Wireless-Network (GTSWN) is a GregTech New Horizons mod that adds **wi
 | 12 | 配置文件 | [Configuration_CN](Configuration_CN) |
 | 13 | 合成配方 | [Recipes_CN](Recipes_CN) |
 | 14 | 架构与接口 | [Architecture_CN](Architecture_CN) |
+| 15 | ME 量子网络 | [ME-Quantum-Network_CN](ME-Quantum-Network_CN) |
 
 ### English Version / 英文版
 
@@ -60,6 +61,7 @@ GT-Simple-Wireless-Network (GTSWN) is a GregTech New Horizons mod that adds **wi
 | 12 | Configuration | [Configuration_EN](Configuration_EN) |
 | 13 | Recipes | [Recipes_EN](Recipes_EN) |
 | 14 | Architecture | [Architecture_EN](Architecture_EN) |
+| 15 | ME Quantum Network | [ME-Quantum-Network_EN](ME-Quantum-Network_EN) |
 
 ---
 
