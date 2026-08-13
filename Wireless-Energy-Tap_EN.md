@@ -10,6 +10,7 @@ The **Wireless Energy Tap** is a portable item used to **connect any machine to 
 - **Shift + Right-click** to switch Energy / Power modes
 - Right-click a machine to auto-attach the corresponding cover
 - Dynamic texture reflects current mode (Energy yellow / Power purple)
+- Binding a Laser Source/Target Hatch consumes 1 Laser Vacuum Pipe
 
 <img src="images/Portable_Wireless_Network_Tap_E.png" width="200" alt="Energy mode texture">
 

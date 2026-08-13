@@ -10,6 +10,7 @@
 - **Shift + 右键**切换 Energy / Power 模式
 - 右键机器自动附着对应覆盖板
 - 动态纹理反映当前模式（Energy 黄色 / Power 紫色）
+- 绑定激光源仓/靶仓时需消耗 1 根激光真空管
 
 <img src="images/Portable_Wireless_Network_Tap_E.png" width="200" alt="Energy 模式纹理">
 
