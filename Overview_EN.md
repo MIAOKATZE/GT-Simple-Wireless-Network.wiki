@@ -42,7 +42,7 @@ Required dependencies (runtime / compile-time) are listed below:
 
 ## 4. Module Navigation
 
-The wiki contains 15 module documents. Click a card to open the corresponding detail page:
+The wiki contains 18 module documents. Click a card to open the corresponding detail page:
 
 - **00** [Project Overview](Overview_EN) — Mod positioning, dependencies, quick start (this page)
 - **01** [Wireless Energy Monitor](Wireless-Energy-Monitor_EN) — LV single-block machine, real-time grid monitoring, 5 redstone modes
@@ -57,8 +57,11 @@ The wiki contains 15 module documents. Click a card to open the corresponding de
 - **10** [Grid Status Mechanism](Grid-Status-Mechanism_EN) — Sampling, window, silent, reload mechanism
 - **11** [Admin Commands](Admin-Commands_EN) — /gtswn EU transfer and join commands
 - **12** [Configuration](Configuration_EN) — 3 config files detailed
-- **13** [Recipes](Recipes_EN) — 5 crafting recipes
+- **13** [Recipes](Recipes_EN) — 7 crafting recipes
 - **14** [Architecture](Architecture_EN) — Packets, data structures (agent preview)
+- **15** [ME Quantum Network](ME-Quantum-Network_EN) — Quantum Terminal and Quantum Node
+- **16** [Device Info Terminal](Device-Info-Terminal_EN) — Machine-ledger monitoring terminal
+- **17** [BQ Quest Pack](BQ-Quest-Pack_EN) — 13 BetterQuesting quests
 
 ## 5. Quick Start
 

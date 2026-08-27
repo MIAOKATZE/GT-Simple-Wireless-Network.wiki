@@ -11,13 +11,13 @@ The **ME Network Quantum Terminal** (item) and **ME Network Quantum Node** (bloc
 
 <img src="images/ME_Network_Quantum_Node.png" width="400" alt="ME Network Quantum Node">
 
-> ⚠️ Both the Quantum Terminal and Quantum Node have **no crafting recipe** — obtain via Creative; Quantum Nodes can only be placed by right-clicking ground with a bound terminal.
+> The Quantum Terminal has an LV-tier shaped crafting recipe (Fluix block ×4 + LV Emitter ×4 + ME Controller ×1); the Quantum Node has no standalone recipe and is placed by right-clicking ground with a bound terminal. See [Recipes_EN](Recipes_EN) for the recipe.
 
 ## 2. How to Obtain
 
 | Item/Block | How to obtain |
 |---|---|
-| ME Network Quantum Terminal | Creative inventory / `/give` command |
+| ME Network Quantum Terminal | LV-tier shaped crafting (see Recipes); Creative fallback |
 | ME Network Quantum Node | Place by right-clicking ground with a bound terminal (the block has no item-form drop; Shift+right-click destroys without returning) |
 
 ## 3. Quantum Terminal Interactions (Five Gestures)

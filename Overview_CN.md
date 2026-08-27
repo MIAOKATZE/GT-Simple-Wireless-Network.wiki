@@ -42,7 +42,7 @@ GTSWN 围绕无线 EU 网络提供三大核心功能：
 
 ## 4. 模块导航
 
-Wiki 共 15 个模块文档，点击卡片进入对应模块详情：
+Wiki 共 18 个模块文档，点击卡片进入对应模块详情：
 
 - **00** [项目总览](Overview_CN) — 项目定位、依赖、快速上手（本页）
 - **01** [无线能量监视器](Wireless-Energy-Monitor_CN) — LV 单方块机器，实时监控电网能量，5 种红石模式
@@ -57,8 +57,11 @@ Wiki 共 15 个模块文档，点击卡片进入对应模块详情：
 - **10** [电网状态计算机制](Grid-Status-Mechanism_CN) — 采样、窗口、静默、重载机制
 - **11** [管理员命令](Admin-Commands_CN) — /gtswn EU 迁移与网络加入命令
 - **12** [配置文件](Configuration_CN) — 3 个配置文件详解
-- **13** [合成配方](Recipes_CN) — 5 个工作台合成配方
+- **13** [合成配方](Recipes_CN) — 7 个工作台合成配方
 - **14** [架构与接口](Architecture_CN) — 网络包、数据结构、MTE ID（agent 预览）
+- **15** [ME 量子网络](ME-Quantum-Network_CN) — 量子终端与量子节点
+- **16** [设备信息终端](Device-Info-Terminal_CN) — 机器总账监控终端
+- **17** [BQ 任务包](BQ-Quest-Pack_CN) — 13 个 BetterQuesting 任务
 
 ## 5. 快速上手
 

@@ -2,17 +2,17 @@
 
 ## 1. Overview
 
-GTSWN has **5 shaped crafting recipes**, all registered during the mod's `postInit` phase via the `CraftingRecipes` class. All recipes use GTNH's `ShapedOreRecipe` (OreDict-compatible) form, supporting Ore Dictionary substitution.
+GTSWN has **7 shaped crafting recipes**, all registered during the mod's `postInit` phase via the `CraftingRecipes` class. All recipes use GTNH's `ShapedOreRecipe` (OreDict-compatible) form, supporting Ore Dictionary substitution.
 
-Recipe registration entry: `CraftingRecipes.registerRecipes()`, called by `CommonProxy.postInit`. Each recipe is encapsulated in a separate `add***Recipe` method for maintainability.
+Recipe registration entry: `CraftingRecipes.init()` (called by `CommonProxy.postInit`) → `registerAllRecipes()`. Each recipe is encapsulated in a separate `add***Recipe` method for maintainability.
 
 | Property | Value |
 |---|---|
 | Recipe Type | Shaped Crafting (ShapedOreRecipe) |
 | Registration Phase | `FMLPostInitializationEvent` (postInit) |
-| Total Recipes | 5 |
+| Total Recipes | 7 |
 | OreDict Support | Yes (plateSteel, screwSteel, etc.) |
-| Source Location | `com.miaokatze.gtswn.crafting.CraftingRecipes` |
+| Source Location | `com.miaokatze.gtswn.recipe.CraftingRecipes` |
 
 ## 2. Portable Wireless Network Monitor
 
@@ -22,7 +22,7 @@ Used to craft the portable wireless monitor, which displays the wireless grid EU
 
 **Output:** Portable Wireless Network Monitor × 1
 
-**Source:** `CraftingRecipes.java:60-89` (`addPortableMonitorRecipe`)
+**Source:** `CraftingRecipes.java:69` (`addPortableMonitorRecipe`)
 
 ### 2.1 Grid Layout (3×3)
 
@@ -56,7 +56,7 @@ Used to craft the wireless energy tap, which extracts EU from the wireless grid 
 
 **Output:** Wireless Energy Tap × 1
 
-**Source:** `CraftingRecipes.java:99-128` (`addWirelessEnergyTapRecipe`)
+**Source:** `CraftingRecipes.java:108` (`addWirelessEnergyTapRecipe`)
 
 ### 3.1 Grid Layout (3×3)
 
@@ -92,7 +92,7 @@ Used to craft the Wireless Energy Monitor MTE, the core block of the entire wire
 
 **Output:** Wireless Energy Monitor × 1
 
-**Source:** `CraftingRecipes.java:138-167` (`addWirelessEnergyMonitorRecipe`)
+**Source:** `CraftingRecipes.java:147` (`addWirelessEnergyMonitorRecipe`)
 
 ### 4.1 Grid Layout (3×3)
 
@@ -128,7 +128,7 @@ Used to craft the Network Info Panel, which displays wireless grid EU trend char
 
 **Output:** Network Info Panel × 1
 
-**Source:** `CraftingRecipes.java:177-200` (`addNetworkInfoPanelRecipe`)
+**Source:** `CraftingRecipes.java:186` (`addNetworkInfoPanelRecipe`)
 
 ### 5.1 Grid Layout (3×3)
 
@@ -163,7 +163,7 @@ Used to craft the Network Info Panel Extender, which expands the display area of
 
 **Output:** Network Info Panel Extender × **2** (the only recipe with output count of 2)
 
-**Source:** `CraftingRecipes.java:212-236` (`addNetworkInfoPanelExtenderRecipe`)
+**Source:** `CraftingRecipes.java:221` (`addNetworkInfoPanelExtenderRecipe`)
 
 ### 6.1 Grid Layout (3×3)
 
@@ -188,11 +188,23 @@ R | G | R
 | Glass Block | Computer Screen Cover | Glass Block |
 | LV Sensor | Glass Block | LV Sensor |
 
-> **Output Count Note:** This recipe is the only one among the 5 with an output count of 2, because extenders typically need to be combined in multiples, and the recipe appropriately reduces player crafting cost.
+> **Output Count Note:** This recipe is the only one among the 7 with an output count of 2, because extenders typically need to be combined in multiples, and the recipe appropriately reduces player crafting cost.
 
-## 7. Recipe Summary Table
+## 7. Quantum Terminal
 
-The table below summarizes the core information of the 5 recipes for quick reference.
+Output: Quantum Terminal × 1. Grid: ABA / BCB / ABA. A = Fluix block (`GameRegistry.findItem("appliedenergistics2","tile.BlockFluix")`, meta 0); B = GregTech `gt.metaitem.01`, meta 32680 (LV Emitter); C = ME Controller (`tile.BlockController`, meta 0). AE2 lookup uses defensive `findItem` null checking; meta 32680 is dynamically registered via `findItem` + meta, unlike static ItemList mappings such as 32690/17305. Linear materials: Fluix ×4 + LV Emitter ×4 + ME Controller ×1.
+
+**Source:** `CraftingRecipes.java:297` (`addQuantumTerminalRecipe`)
+
+## 8. Device Info Terminal
+
+Output: Device Info Terminal × 1. Grid: ABA / CDC / BEB. A = LV Sensor (`ItemList.Sensor_LV` = 32690); B = Steel Plate (`plateSteel`); C = LV Emitter (`ItemList.Emitter_LV` = 32680); D = Computer Screen Cover (`ItemList.Cover_Screen` = 32740); E = Ender Pearl (`new ItemStack(Items.ender_pearl,1,0)`). Linear materials: Sensor ×4 + Steel Plate ×2 + Emitter ×2 + Screen Cover ×1 + Ender Pearl ×1.
+
+**Source:** `CraftingRecipes.java:255` (`addDeviceInfoTerminalRecipe`)
+
+## 9. Recipe Summary Table
+
+The table below summarizes the core information of the 7 recipes for quick reference.
 
 | Recipe | Center Material | Output Count | Key Materials |
 |---|---|---|---|
@@ -201,10 +213,12 @@ The table below summarizes the core information of the 5 recipes for quick refer
 | Wireless Energy Monitor | LV Machine Hull | 1 | LV Sensor × 4 |
 | Network Info Panel | Wireless Energy Monitor | 1 | LV Sensor × 4 + Glass Block × 4 |
 | Network Info Panel Extender | Computer Screen Cover | 2 | LV Sensor × 4 + Glass Block × 4 |
+| Quantum Terminal | ME Controller | 1 | Fluix × 4 + LV Emitter × 4 |
+| Device Info Terminal | Computer Screen Cover | 1 | LV Sensor × 4 + Steel Plate × 2 + LV Emitter × 2 + Ender Pearl |
 
-### 7.1 Recipe Design Patterns
+### 9.1 Recipe Design Patterns
 
-- **Symmetric Layout:** All 5 recipes use a 3×3 symmetric layout, with the center material determining the product type.
+- **Symmetric Layout:** All 7 recipes use a 3×3 symmetric layout, with the center material determining the product type.
 - **Uniform LV Tier:** All recipes use LV-tier materials (Sensor/Emitter/Hull), lowering the entry barrier.
 - **OreDict Compatibility:** `plateSteel`, `screwSteel`, etc. use Ore Dictionary, supporting substitution with steel from other mods.
-- **Functional Gradient:** Monitor (Sensor) → Tap (Emitter) → Energy Monitor (Hull) → Info Panel (Monitor + Glass) → Extender (Screen + Glass), reflecting a functional progression.
+- **Functional Gradient:** Monitor (Sensor) → Tap (Emitter) → Energy Monitor (Hull) → Info Panel (Monitor + Glass) → Extender (Screen + Glass) → Quantum Terminal (AE2 materials) → Device Terminal (Ender Pearl), reflecting a functional progression.
