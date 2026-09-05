@@ -41,6 +41,7 @@ The Wireless Energy Tap supports 2 modes, switched via Shift + Right-click:
 
 - **Switch method:** Shift + Right-click (on a block or in air)
 - **Texture feedback:** Item texture updates immediately after switching to reflect the current mode
+- **Reveal scan feedback:** After a reveal scan completes, the chat reports the number of nodes revealed; when none are found, it reports “none found”.
 
 ## 4. Grid Highlight
 

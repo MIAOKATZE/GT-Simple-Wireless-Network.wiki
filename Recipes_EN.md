@@ -198,7 +198,7 @@ Output: Quantum Terminal × 1. Grid: ABA / BCB / ABA. A = Fluix block (`GameRegi
 
 ## 8. Device Info Terminal
 
-Output: Device Info Terminal × 1. Grid: ABA / CDC / BEB. A = LV Sensor (`ItemList.Sensor_LV` = 32690); B = Steel Plate (`plateSteel`); C = LV Emitter (`ItemList.Emitter_LV` = 32680); D = Computer Screen Cover (`ItemList.Cover_Screen` = 32740); E = Ender Pearl (`new ItemStack(Items.ender_pearl,1,0)`). Linear materials: Sensor ×4 + Steel Plate ×2 + Emitter ×2 + Screen Cover ×1 + Ender Pearl ×1.
+Output: Device Info Terminal × 1. Grid: ABA / CDC / BEB. A = LV Sensor (`ItemList.Sensor_LV` = 32690); B = Steel Plate (`plateSteel`); C = LV Emitter (`ItemList.Emitter_LV` = 32680); D = Computer Screen Cover (`ItemList.Cover_Screen` = 32740); E = Ender Pearl (`new ItemStack(Items.ender_pearl,1,0)`). Linear materials: Sensor ×2 + Steel Plate ×3 + Emitter ×2 + Screen Cover ×1 + Ender Pearl ×1.
 
 **Source:** `CraftingRecipes.java:255` (`addDeviceInfoTerminalRecipe`)
 
@@ -214,7 +214,7 @@ The table below summarizes the core information of the 7 recipes for quick refer
 | Network Info Panel | Wireless Energy Monitor | 1 | LV Sensor × 4 + Glass Block × 4 |
 | Network Info Panel Extender | Computer Screen Cover | 2 | LV Sensor × 4 + Glass Block × 4 |
 | Quantum Terminal | ME Controller | 1 | Fluix × 4 + LV Emitter × 4 |
-| Device Info Terminal | Computer Screen Cover | 1 | LV Sensor × 4 + Steel Plate × 2 + LV Emitter × 2 + Ender Pearl |
+| Device Info Terminal | Computer Screen Cover | 1 | LV Sensor × 2 + Steel Plate × 3 + LV Emitter × 2 + Ender Pearl |
 
 ### 9.1 Recipe Design Patterns
 
