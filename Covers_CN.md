@@ -112,7 +112,7 @@
 | 方法 | 返回值 | 说明 |
 |---|---|---|
 | isRedstoneSensitive | false | 不响应红stone信号 |
-| allowsCopyPasteTool | false | 不允许复制粘贴工具 |
+| allowsCopyPasteTool | Config.allowCopyPasteTool | 默认 false（不允许复制粘贴工具）；v1.8.14 起可经 `gtswn_network.cfg` 的 `AllowCopyPasteTool` 开启，开启后 GT5U 覆盖板工具/物质操纵者等复制工具回填链路节点配置 |
 | allowsTickRateAddition | false | 不允许调整 tick 速率 |
 | alwaysLookConnected | true | 始终显示为已连接状态 |
 | getMinimumTickRate | 1 | 最小 tick 速率为 1 |

@@ -112,7 +112,7 @@ The Energy Cover and Dynamo Cover share a common base class. The following 6 boo
 | Method | Return Value | Description |
 |---|---|---|
 | isRedstoneSensitive | false | Does not respond to redstone signals |
-| allowsCopyPasteTool | false | Does not allow copy-paste tool |
+| allowsCopyPasteTool | Config.allowCopyPasteTool | Default false (copy-paste tool not allowed); since v1.8.14 can be enabled via `AllowCopyPasteTool` in `gtswn_network.cfg`, letting copy tools (GT5U cover tool, MatterManipulator, etc.) restore link node configs |
 | allowsTickRateAddition | false | Does not allow tick rate adjustment |
 | alwaysLookConnected | true | Always displays as connected |
 | getMinimumTickRate | 1 | Minimum tick rate is 1 |
