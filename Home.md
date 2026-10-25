@@ -1,5 +1,7 @@
 # GT-Simple-Wireless-Network Wiki
 
+> v2.0.25 草稿预览：新增[工厂模式](Factory-Mode_CN)与[工程仪表盘](Engineering-Dashboard_CN)。 / v2.0.25 draft preview: [Factory Mode](Factory-Mode_EN) and [Engineering Dashboard](Engineering-Dashboard_EN).
+
 > Welcome to the GT-Simple-Wireless-Network wiki!
 >
 > 欢迎来到 GT-Simple-Wireless-Network Wiki！
@@ -43,6 +45,8 @@ GT-Simple-Wireless-Network (GTSWN) is a GregTech New Horizons mod that adds **wi
 | 15 | ME 量子网络 | [ME-Quantum-Network_CN](ME-Quantum-Network_CN) |
 | 16 | 设备信息终端 | [Device-Info-Terminal_CN](Device-Info-Terminal_CN) |
 | 17 | BQ 任务包 | [BQ-Quest-Pack_CN](BQ-Quest-Pack_CN) |
+| 18 | 工厂模式 | [Factory-Mode_CN](Factory-Mode_CN) |
+| 19 | 工程仪表盘 | [Engineering-Dashboard_CN](Engineering-Dashboard_CN) |
 
 ### English Version / 英文版
 
@@ -66,6 +70,8 @@ GT-Simple-Wireless-Network (GTSWN) is a GregTech New Horizons mod that adds **wi
 | 15 | ME Quantum Network | [ME-Quantum-Network_EN](ME-Quantum-Network_EN) |
 | 16 | Device Info Terminal | [Device-Info-Terminal_EN](Device-Info-Terminal_EN) |
 | 17 | BQ Quest Pack | [BQ-Quest-Pack_EN](BQ-Quest-Pack_EN) |
+| 18 | Factory Mode | [Factory-Mode_EN](Factory-Mode_EN) |
+| 19 | Engineering Dashboard | [Engineering-Dashboard_EN](Engineering-Dashboard_EN) |
 
 ---
 
@@ -109,6 +115,7 @@ GT-Simple-Wireless-Network (GTSWN) is a GregTech New Horizons mod that adds **wi
 | GT5-Unofficial | 5.09.54.20 (beta-2) |
 | AE2 | rv3-beta-1000 |
 | GTNHLib | 0.11.23 |
+| MiaoKatze Core | ≥ 0.1.21（v2.0.25 草稿 / draft） |
 | Java | 17 → 8 (jvmDowngrader) |
 
 详见 [架构与接口 / Architecture](Architecture_CN)。

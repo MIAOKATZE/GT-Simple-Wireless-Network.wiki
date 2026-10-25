@@ -1,5 +1,7 @@
 # Project Overview
 
+> v2.0.25 draft preview: [Factory Mode](Factory-Mode_EN) provides camera, device and grid views; the [Engineering Dashboard](Engineering-Dashboard_EN) adds editable cards and layout sharing.
+
 ## 1. Mod Introduction
 
 **GT-Simple-Wireless-Network (GTSWN)** is a GregTech New Horizons (GTNH) mod that adds **wireless energy monitoring, transfer, and redstone control** to the GTNH wireless EU network.
@@ -33,6 +35,7 @@ Required dependencies (runtime / compile-time) are listed below:
 | GT5-Unofficial | 5.09.54.20 | Required (runtime + compile) | Wireless grid API, MTE base, cover system, crafting recipes |
 | Applied Energistics 2 Unofficial | rv3-beta-1000-GTNH | Required (runtime + compile) | AE network access, AE chart, AE realtime monitor |
 | GTNHLib | 0.11.23 | Required (runtime + compile) | GTNH common utility library |
+| MiaoKatze Core | ≥ 0.1.21 | Required for the v2.0.25 draft | Factory camera and engineering interface support |
 | StructureLib | 1.4.42 | Required (runtime + compile) | Multiblock machine structure definition & build |
 | ModularUI | 1.3.4 | Required (runtime + compile) | GUI construction (monitor, info panel config) |
 | ModularUI2 | 2.3.79 | Required (runtime + compile) | Next-gen GUI framework (Flow layout, SyncValue) |
@@ -42,7 +45,7 @@ Required dependencies (runtime / compile-time) are listed below:
 
 ## 4. Module Navigation
 
-The wiki contains 18 module documents. Click a card to open the corresponding detail page:
+The wiki contains 20 module documents, including the v2.0.25 draft preview. Follow a link to open its detail page:
 
 - **00** [Project Overview](Overview_EN) — Mod positioning, dependencies, quick start (this page)
 - **01** [Wireless Energy Monitor](Wireless-Energy-Monitor_EN) — LV single-block machine, real-time grid monitoring, 5 redstone modes
@@ -62,6 +65,8 @@ The wiki contains 18 module documents. Click a card to open the corresponding de
 - **15** [ME Quantum Network](ME-Quantum-Network_EN) — Quantum Terminal and Quantum Node
 - **16** [Device Info Terminal](Device-Info-Terminal_EN) — Machine-ledger monitoring terminal
 - **17** [BQ Quest Pack](BQ-Quest-Pack_EN) — 13 BetterQuesting quests
+- **18** [Factory Mode](Factory-Mode_EN) — F12 camera, player follow, height layers, device search and grid overview
+- **19** [Engineering Dashboard](Engineering-Dashboard_EN) — F10 card layout, four themes, presets, saving and sharing
 
 ## 5. Quick Start
 

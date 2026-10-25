@@ -1,5 +1,7 @@
 # 项目总览
 
+> v2.0.25 草稿预览：[工厂模式](Factory-Mode_CN)提供相机、设备与电网视图，[工程仪表盘](Engineering-Dashboard_CN)支持可编辑卡片与布局分享。
+
 ## 1. 模组简介
 
 **GT-Simple-Wireless-Network (GTSWN)** 是一个 GregTech New Horizons (GTNH) 模组，为 GTNH 无线 EU 网络添加 **无线能量监控、传输和红石控制**。
@@ -33,6 +35,7 @@ GTSWN 围绕无线 EU 网络提供三大核心功能：
 | GT5-Unofficial | 5.09.54.20 | 必需（运行时 + 编译时） | 无线电网 API、MTE 基础、覆盖板系统、合成配方 |
 | Applied Energistics 2 Unofficial | rv3-beta-1000-GTNH | 必需（运行时 + 编译时） | AE 网络接入、AE 走势图、AE 实时监控 |
 | GTNHLib | 0.11.23 | 必需（运行时 + 编译时） | GTNH 通用工具库 |
+| MiaoKatze Core | ≥ 0.1.21 | v2.0.25 草稿必需 | 工厂相机与工程界面支持 |
 | StructureLib | 1.4.42 | 必需（运行时 + 编译时） | 多方块机器结构定义与构建 |
 | ModularUI | 1.3.4 | 必需（运行时 + 编译时） | GUI 构建（监视器、信息屏配置面板） |
 | ModularUI2 | 2.3.79 | 必需（运行时 + 编译时） | 新一代 GUI 框架（Flow 布局、SyncValue） |
@@ -42,7 +45,7 @@ GTSWN 围绕无线 EU 网络提供三大核心功能：
 
 ## 4. 模块导航
 
-Wiki 共 18 个模块文档，点击卡片进入对应模块详情：
+Wiki 共 20 个模块文档（含 v2.0.25 草稿预览），点击链接进入对应模块详情：
 
 - **00** [项目总览](Overview_CN) — 项目定位、依赖、快速上手（本页）
 - **01** [无线能量监视器](Wireless-Energy-Monitor_CN) — LV 单方块机器，实时监控电网能量，5 种红石模式
@@ -62,6 +65,8 @@ Wiki 共 18 个模块文档，点击卡片进入对应模块详情：
 - **15** [ME 量子网络](ME-Quantum-Network_CN) — 量子终端与量子节点
 - **16** [设备信息终端](Device-Info-Terminal_CN) — 机器总账监控终端
 - **17** [BQ 任务包](BQ-Quest-Pack_CN) — 13 个 BetterQuesting 任务
+- **18** [工厂模式](Factory-Mode_CN) — F12 相机、玩家跟随、高度层、设备搜索与电网概览
+- **19** [工程仪表盘](Engineering-Dashboard_CN) — F10 卡片布局、四主题、预设、保存与分享
 
 ## 5. 快速上手
 
